@@ -454,7 +454,7 @@ export default function LoadingsIndexPage() {
                             </DropdownMenuItem>
                           ) : (
                             <DropdownMenuItem onClick={() => router.push(`/supply-chain/loadings/${row.id}`)} className="cursor-pointer py-2 px-3 rounded-lg hover:bg-slate-50">
-                              <Eye className="mr-2 h-4 w-4 text-[#7a9800]" /> View
+                              <Eye className="mr-2 h-4 w-4 text-[#193A7B]" /> View
                             </DropdownMenuItem>
                           )}
                           {canDelete && (

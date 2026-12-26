@@ -118,7 +118,7 @@ export default function CustomerAccountPage() {
                   className="h-11 bg-slate-50 border-slate-100 rounded-xl text-sm font-semibold focus-visible:ring-primary"
                 />
               </div>
-              <Button type="submit" disabled={updatingProfile} className="w-full bg-[#7a9800] hover:bg-[#6c8500] text-white rounded-xl h-11 font-bold uppercase tracking-wider text-xs gap-2">
+              <Button type="submit" disabled={updatingProfile} className="w-full bg-[#193A7B] hover:bg-[#0F2552] text-white rounded-xl h-11 font-bold uppercase tracking-wider text-xs gap-2">
                 {updatingProfile ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save size={14} />} Save Details
               </Button>
             </form>
@@ -157,7 +157,7 @@ export default function CustomerAccountPage() {
                     className="h-11 bg-slate-50 border-slate-100 rounded-xl focus-visible:ring-primary"
                   />
                 </div>
-                <Button type="submit" disabled={updatingSecurity} className="w-full bg-[#7a9800] hover:bg-[#6c8500] text-white rounded-xl h-11 font-bold uppercase tracking-wider text-xs gap-2">
+                <Button type="submit" disabled={updatingSecurity} className="w-full bg-[#193A7B] hover:bg-[#0F2552] text-white rounded-xl h-11 font-bold uppercase tracking-wider text-xs gap-2">
                   {updatingSecurity ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save size={14} />} Update Password
                 </Button>
               </form>

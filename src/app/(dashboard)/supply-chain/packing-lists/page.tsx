@@ -386,7 +386,7 @@ export default function PackingListsIndexPage() {
   if (isLoading) {
     return (
       <div className="p-8 flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-12 w-12 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-12 w-12 animate-spin text-[#193A7B]" />
       </div>
     );
   }
@@ -440,7 +440,7 @@ export default function PackingListsIndexPage() {
                     setSearchTerm(e.target.value);
                     setPage(1);
                   }}
-                  className="pl-8 h-8 text-xs rounded border-gray-200 focus-visible:ring-1 focus-visible:ring-[#7a9800]"
+                  className="pl-8 h-8 text-xs rounded border-gray-200 focus-visible:ring-1 focus-visible:ring-[#193A7B]"
                   autoFocus
                 />
               </div>
@@ -526,7 +526,7 @@ export default function PackingListsIndexPage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="w-48 rounded-xl p-2 font-bold text-xs shadow-xl border-primary/5">
                           <DropdownMenuItem onClick={() => router.push(`/supply-chain/packing-lists/${row.id}`)} className="cursor-pointer py-2 px-3 rounded-lg hover:bg-slate-50">
-                            <Eye className="mr-2 h-4 w-4 text-[#7a9800]" /> View
+                            <Eye className="mr-2 h-4 w-4 text-[#193A7B]" /> View
                           </DropdownMenuItem>
                           {canUpdate && (
                             <DropdownMenuItem onClick={() => router.push(`/supply-chain/packing-lists/${row.id}/edit`)} className="cursor-pointer py-2 px-3 rounded-lg hover:bg-slate-50">
@@ -534,7 +534,7 @@ export default function PackingListsIndexPage() {
                             </DropdownMenuItem>
                           )}
                           {canUpdate && !row.invoiceGenerated && (
-                            <DropdownMenuItem onClick={() => handleGenerateInvoice(row)} className="cursor-pointer py-2 px-3 rounded-lg hover:bg-slate-50 text-[#7a9800]">
+                            <DropdownMenuItem onClick={() => handleGenerateInvoice(row)} className="cursor-pointer py-2 px-3 rounded-lg hover:bg-slate-50 text-[#193A7B]">
                               <Receipt className="mr-2 h-4 w-4" /> Generate Invoice
                             </DropdownMenuItem>
                           )}

@@ -193,7 +193,7 @@ export default function AddDecayLoadingPage() {
           <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
             <span>Profile</span><span className="opacity-40">/</span>
             <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/decay/loading')}>Decay Loadings</span><span className="opacity-40">/</span>
-            <span className="text-[#7a9800]">Add Decay Loading</span>
+            <span className="text-[#193A7B]">Add Decay Loading</span>
           </div>
           <h1 className="text-2xl font-black tracking-tight text-[#2e1d52] uppercase">Decay Loading</h1>
         </div>
@@ -203,11 +203,11 @@ export default function AddDecayLoadingPage() {
         
         {/* Card 1: Information */}
         <div className="bg-white p-6 md:p-8 rounded-[1.5rem] shadow-xl shadow-slate-100/50 border border-slate-100/80 space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#7a9800]/5 rounded-bl-full -z-10" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#193A7B]/5 rounded-bl-full -z-10" />
           
           <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-            <div className="h-10 w-10 rounded-xl bg-[#7a9800]/10 flex items-center justify-center">
-              <ClipboardList className="h-5 w-5 text-[#7a9800]" />
+            <div className="h-10 w-10 rounded-xl bg-[#193A7B]/10 flex items-center justify-center">
+              <ClipboardList className="h-5 w-5 text-[#193A7B]" />
             </div>
             <h2 className="text-sm font-black text-[#2e1d52] uppercase tracking-[0.1em]">Decay Loading Information</h2>
           </div>
@@ -247,7 +247,7 @@ export default function AddDecayLoadingPage() {
                       placeholder="Search supplier..."
                       value={customerSearch}
                       onChange={e => setCustomerSearch(e.target.value)}
-                      className="h-9 focus-visible:ring-[#7a9800]"
+                      className="h-9 focus-visible:ring-[#193A7B]"
                     />
                   </div>
                   <div className="max-h-60 overflow-y-auto p-1 space-y-0.5">
@@ -261,7 +261,7 @@ export default function AddDecayLoadingPage() {
                         }}
                         className={cn(
                           "p-2 rounded-lg cursor-pointer text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center justify-between",
-                          customerId === c.id && "bg-[#7a9800]/5 text-[#7a9800]"
+                          customerId === c.id && "bg-[#193A7B]/5 text-[#193A7B]"
                         )}
                       >
                         {c.name}
@@ -304,15 +304,15 @@ export default function AddDecayLoadingPage() {
           
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 gap-4">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-[#7a9800]/10 flex items-center justify-center">
-                <Package className="h-5 w-5 text-[#7a9800]" />
+              <div className="h-10 w-10 rounded-xl bg-[#193A7B]/10 flex items-center justify-center">
+                <Package className="h-5 w-5 text-[#193A7B]" />
               </div>
               <h2 className="text-sm font-black text-[#2e1d52] uppercase tracking-[0.1em]">Dynamic Product Rows</h2>
             </div>
             <Button 
               type="button" 
               onClick={handleAddItem} 
-              className="h-10 px-4 bg-[#7a9800] hover:bg-[#6c8500] text-white rounded-xl shadow-md shadow-[#7a9800]/20 flex items-center gap-2 transition-transform hover:scale-105"
+              className="h-10 px-4 bg-[#193A7B] hover:bg-[#0F2552] text-white rounded-xl shadow-md shadow-[#193A7B]/20 flex items-center gap-2 transition-transform hover:scale-105"
             >
               <Plus size={16} className="stroke-[3]" />
               <span className="text-[10px] font-black uppercase tracking-widest">Add new row</span>
@@ -367,7 +367,7 @@ export default function AddDecayLoadingPage() {
                           placeholder="Search product..."
                           value={productSearch}
                           onChange={e => setProductSearch(e.target.value)}
-                          className="h-9 focus-visible:ring-[#7a9800]"
+                          className="h-9 focus-visible:ring-[#193A7B]"
                         />
                       </div>
                       <div className="max-h-60 overflow-y-auto p-1 space-y-0.5">
@@ -384,7 +384,7 @@ export default function AddDecayLoadingPage() {
                             }}
                             className={cn(
                               "p-2 rounded-lg cursor-pointer text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center justify-between",
-                              item.productId === p.id && "bg-[#7a9800]/5 text-[#7a9800]"
+                              item.productId === p.id && "bg-[#193A7B]/5 text-[#193A7B]"
                             )}
                           >
                             <span>{p.productName} - {p.category || ''} {p.type || ''}</span>
@@ -453,7 +453,7 @@ export default function AddDecayLoadingPage() {
           <Button 
             type="submit" 
             disabled={isSubmitting || items.length === 0} 
-            className="h-14 px-10 rounded-2xl bg-[#7a9800] hover:bg-[#6c8500] text-white font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-[#7a9800]/20 gap-3 transition-transform hover:scale-105 active:scale-95"
+            className="h-14 px-10 rounded-2xl bg-[#193A7B] hover:bg-[#0F2552] text-white font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-[#193A7B]/20 gap-3 transition-transform hover:scale-105 active:scale-95"
           >
             {isSubmitting ? <><Loader2 className="h-5 w-5 animate-spin" /> Saving...</> : <><Save size={18} /> Add Decay Loading</>}
           </Button>

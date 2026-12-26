@@ -251,13 +251,13 @@ export default function DecayLoadingListPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 whitespace-nowrap cursor-pointer select-none transition-colors hover:text-primary",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSort(field)}
       >
         <div className="flex items-center gap-1.5 justify-start">
           {label}
-          <ArrowUpDown className={cn("h-3 w-3 transition-opacity", isActive ? "opacity-100 text-[#7a9800]" : "opacity-35")} />
+          <ArrowUpDown className={cn("h-3 w-3 transition-opacity", isActive ? "opacity-100 text-[#193A7B]" : "opacity-35")} />
         </div>
       </TableHead>
     );
@@ -281,7 +281,7 @@ export default function DecayLoadingListPage() {
           <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">
             <span className="hover:text-slate-600 cursor-pointer">Profile</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black uppercase">Decay Loading</span>
+            <span className="text-[#193A7B] font-black uppercase">Decay Loading</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Decay Loading
@@ -292,7 +292,7 @@ export default function DecayLoadingListPage() {
           <div>
             <Button 
               asChild
-              className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+              className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
             >
               <Link href="/decay/loading/add">
                 <Plus size={20} className="stroke-[3]" />
@@ -313,7 +313,7 @@ export default function DecayLoadingListPage() {
               <Input
                 type="text"
                 placeholder="Search..."
-                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
+                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
               />
@@ -328,7 +328,7 @@ export default function DecayLoadingListPage() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -370,7 +370,7 @@ export default function DecayLoadingListPage() {
                   <TableRow>
                     <TableCell colSpan={12} className="h-64 text-center">
                       <div className="flex flex-col items-center justify-center gap-3">
-                        <Loader2 className="h-8 w-8 animate-spin text-[#7a9800]" />
+                        <Loader2 className="h-8 w-8 animate-spin text-[#193A7B]" />
                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Loading...</p>
                       </div>
                     </TableCell>
@@ -403,7 +403,7 @@ export default function DecayLoadingListPage() {
                                   onClick={() => router.push(`/decay/loading/${record.parentId}`)}
                                   className="font-bold gap-2 cursor-pointer py-2 px-3 text-xs text-slate-700 hover:text-slate-900 hover:bg-slate-50 rounded-lg"
                                 >
-                                  <Banknote size={13} className="text-[#7a9800]" /> Set Prices & Billing
+                                  <Banknote size={13} className="text-[#193A7B]" /> Set Prices & Billing
                                 </DropdownMenuItem>
                                 <DropdownMenuItem 
                                   onClick={() => router.push(`/decay/loading/${record.parentId}/edit`)}
@@ -430,7 +430,7 @@ export default function DecayLoadingListPage() {
 
                       {/* Date */}
                       <TableCell 
-                        className={cn("font-bold text-slate-600 whitespace-nowrap cursor-pointer hover:text-[#7a9800] hover:underline decoration-2", densityPaddingClass)}
+                        className={cn("font-bold text-slate-600 whitespace-nowrap cursor-pointer hover:text-[#193A7B] hover:underline decoration-2", densityPaddingClass)}
                         onClick={(e) => {
                           e.stopPropagation();
                           router.push(`/decay/loading/${record.parentId}`);
@@ -445,7 +445,7 @@ export default function DecayLoadingListPage() {
                       </TableCell>
                       
                       {/* Product */}
-                      <TableCell className={cn("font-bold text-[#7a9800] whitespace-nowrap", densityPaddingClass)}>
+                      <TableCell className={cn("font-bold text-[#193A7B] whitespace-nowrap", densityPaddingClass)}>
                         {record.productName || '—'}
                       </TableCell>
 
@@ -543,7 +543,7 @@ export default function DecayLoadingListPage() {
                     className={cn(
                       "h-8 w-8 rounded-lg font-black text-[10px] p-0 flex items-center justify-center transition-all duration-200",
                       isActive 
-                        ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20 scale-105" 
+                        ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20 scale-105" 
                         : "bg-transparent text-slate-600 hover:bg-slate-100"
                     )}
                   >

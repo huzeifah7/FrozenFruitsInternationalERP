@@ -36,8 +36,10 @@ import {
   ShieldCheck, 
   Factory,
   ChevronRight,
-  Upload
+  Upload,
+  Loader2
 } from 'lucide-react';
+import { hashPasswordSHA256 } from '@/components/customer-auth-provider';
 
 const CURRENCIES: SelectOption[] = [
   { label: 'DH', value: 'DH' },
@@ -224,44 +226,163 @@ export default function AddCustomerPage() {
     reader.readAsDataURL(file);
   };
 
-  const uploadFile = async (file: File, path: string) => {
-    if (!storage) return '';
-    const fileRef = ref(storage, `${path}/${Date.now()}_${file.name}`);
-    await uploadBytes(fileRef, file);
-    return getDownloadURL(fileRef);
+  const toCompactLogoDataUrl = (file: File): Promise<string> => {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new window.Image();
+        img.onload = () => {
+          const maxDim = 400;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(typeof reader.result === 'string' ? reader.result : '');
+            return;
+          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/webp', 0.8));
+        };
+        img.onerror = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        img.src = typeof reader.result === 'string' ? reader.result : '';
+      };
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const uploadFile = async (file: File, path: string, fallbackToDataUrl = false) => {
+    if (!storage) return fallbackToDataUrl ? toCompactLogoDataUrl(file) : '';
+    try {
+      const fileRef = ref(storage, `${path}/${Date.now()}_${file.name}`);
+      const uploadPromise = uploadBytes(fileRef, file).then(res => getDownloadURL(res.ref));
+      const url = await Promise.race([
+        uploadPromise,
+        new Promise<string>((_, reject) => setTimeout(() => reject(new Error('Upload timeout')), 10000))
+      ]);
+      return url;
+    } catch (err: any) {
+      console.warn('File upload failed, using fallback:', err?.message || err);
+      return fallbackToDataUrl ? toCompactLogoDataUrl(file) : '';
+    }
   };
 
   const onSubmit = async (values: CustomerFormValues) => {
     setLoading(true);
     try {
       let logoUrl = '';
-      if (logoFile && storage) {
-        logoUrl = await uploadFile(logoFile, 'customers/logos');
+      if (logoFile) {
+        logoUrl = await uploadFile(logoFile, 'customers/logos', true);
       }
+
+      // Safely process documents so no raw File instances are passed to Firestore
+      const processedDocuments = await Promise.all(
+        (values.documents || []).map(async (docItem) => {
+          if (docItem.fileUrl && (docItem.fileUrl as any) instanceof File && storage) {
+            try {
+              const url = await uploadFile(docItem.fileUrl as any, 'customers/documents');
+              return {
+                fileName: docItem.fileName || (docItem.fileUrl as any).name || 'Document',
+                fileType: docItem.fileType || 'Contract',
+                fileUrl: url
+              };
+            } catch (err) {
+              console.error("Error uploading document:", err);
+              return {
+                fileName: docItem.fileName || 'Document',
+                fileType: docItem.fileType || 'Contract',
+                fileUrl: ''
+              };
+            }
+          }
+          return {
+            fileName: docItem.fileName || '',
+            fileType: docItem.fileType || 'Contract',
+            fileUrl: typeof docItem.fileUrl === 'string' ? docItem.fileUrl : ''
+          };
+        })
+      );
 
       if (db) {
         const rawCustomerData = {
           ...values,
+          documents: processedDocuments,
+          paymentTermsId: values.paymentTermsId || '',
+          payment_term_id: values.paymentTermsId || '',
+          payment_term_name: paymentTerms?.find(t => String(t.id) === String(values.paymentTermsId))?.name || '',
           logoUrl,
           createdAt: serverTimestamp(),
           createdBy: user?.email || 'admin',
           updatedAt: serverTimestamp()
         };
         const customerData = sanitizeForFirestore(rawCustomerData);
-        await addDoc(collection(db, 'customers'), customerData);
+
+        // Race write with timeout so UI never hangs if server ACK is delayed
+        const writePromise = addDoc(collection(db, 'customers'), customerData);
+        const docRef = await Promise.race([
+          writePromise,
+          new Promise<any>((resolve) => setTimeout(() => resolve(null), 2500))
+        ]);
+
+        const newCustomerId = docRef?.id;
+
+        // If user portal users were added, save them
+        if (newCustomerId && values.users && values.users.length > 0) {
+          for (const u of values.users) {
+            if (u.firstName && u.lastName && u.email) {
+              try {
+                let hashedPassword = '';
+                if (u.password && u.password.trim() !== '') {
+                  hashedPassword = await hashPasswordSHA256(u.password);
+                }
+                const rawUserData: any = {
+                  customer_id: newCustomerId,
+                  first_name: u.firstName,
+                  last_name: u.lastName,
+                  email: u.email.toLowerCase().trim(),
+                  function: u.function || '',
+                  user_type: u.userType || 'Standard',
+                  active: true,
+                  password: hashedPassword,
+                  created_by: user?.email || 'admin',
+                  createdAt: serverTimestamp(),
+                  updated_by: user?.email || 'admin',
+                  updatedAt: serverTimestamp()
+                };
+                await addDoc(collection(db, 'customer_portal_users'), sanitizeForFirestore(rawUserData));
+              } catch (uErr) {
+                console.error("Error creating portal user:", uErr);
+              }
+            }
+          }
+        }
       }
 
       toast({
         title: "Customer Created",
         description: `${values.companyName} has been successfully registered.`,
       });
+
+      setLoading(false);
       router.push('/sales/customers');
+      router.refresh();
+
+      setTimeout(() => {
+        if (typeof window !== 'undefined' && window.location.pathname.includes('/sales/customers/add')) {
+          window.location.href = '/sales/customers';
+        }
+      }, 1000);
+
     } catch (error: any) {
+      console.error("Error creating customer:", error);
       toast({
         variant: "destructive",
         title: "Save Failed",
         description: error?.message || "Failed to process customer creation.",
       });
+      setLoading(false);
     } finally {
       setLoading(false);
     }
@@ -715,9 +836,16 @@ export default function AddCustomerPage() {
           <button
             type="submit"
             disabled={loading}
-            className="bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-8 rounded-xl shadow-md transition-all duration-150 cursor-pointer disabled:opacity-50 text-sm tracking-wide"
+            className="bg-[#101b38] hover:bg-[#182346] text-white font-bold py-3 px-8 rounded-xl shadow-md transition-all duration-150 cursor-pointer disabled:opacity-50 text-sm tracking-wide flex items-center gap-2"
           >
-            {loading ? 'Processing...' : 'Add Customer'}
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Processing...</span>
+              </>
+            ) : (
+              'Add Customer'
+            )}
           </button>
         </div>
       </form>

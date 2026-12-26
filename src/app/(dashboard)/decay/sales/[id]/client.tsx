@@ -108,7 +108,7 @@ export default function ViewDecaySalePage() {
   if (isFetching) {
     return (
       <div className="w-full h-screen flex flex-col items-center justify-center gap-3 bg-[#F8F9FB]">
-        <Loader2 className="h-8 w-8 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#193A7B]" />
         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Loading invoice details...</p>
       </div>
     );
@@ -139,7 +139,7 @@ export default function ViewDecaySalePage() {
               <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
                 <span>Profile</span><span className="opacity-40">/</span>
                 <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/decay/sales')}>Decay Sale</span><span className="opacity-40">/</span>
-                <span className="text-[#7a9800]">View Decay Sale</span>
+                <span className="text-[#193A7B]">View Decay Sale</span>
               </div>
               <h1 className="text-2xl font-black tracking-tight text-[#2e1d52] uppercase">Decay Sale</h1>
             </div>
@@ -147,7 +147,7 @@ export default function ViewDecaySalePage() {
 
           <Button 
             onClick={() => generateDecaySalePDF(record, invoiceNumber)}
-            className="h-12 px-6 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black uppercase text-xs tracking-widest rounded-xl shadow-lg shadow-[#7a9800]/20 flex items-center gap-2"
+            className="h-12 px-6 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black uppercase text-xs tracking-widest rounded-xl shadow-lg shadow-[#193A7B]/20 flex items-center gap-2"
           >
             <Download size={16} /> Download Invoice
           </Button>
@@ -208,7 +208,7 @@ export default function ViewDecaySalePage() {
             </div>
             <div>
               <Label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1.5"><DollarSign size={14} /> Total Amount</Label>
-              <div className="font-black text-[#7a9800] bg-[#7a9800]/5 border border-[#7a9800]/10 rounded-xl px-4 py-2.5 text-xs">
+              <div className="font-black text-[#193A7B] bg-[#193A7B]/5 border border-[#193A7B]/10 rounded-xl px-4 py-2.5 text-xs">
                 {Number(record.totalAmount || 0).toLocaleString()} <span className="text-[9px] uppercase">dh</span>
               </div>
             </div>
@@ -241,8 +241,8 @@ export default function ViewDecaySalePage() {
         {/* Items Table */}
         <div className="bg-white rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 overflow-hidden">
           <div className="p-4 md:p-6 bg-slate-50/50 border-b border-slate-100 flex items-center gap-3">
-            <div className="h-8 w-8 rounded-lg bg-[#7a9800]/10 flex items-center justify-center">
-              <Layers className="h-4 w-4 text-[#7a9800]" />
+            <div className="h-8 w-8 rounded-lg bg-[#193A7B]/10 flex items-center justify-center">
+              <Layers className="h-4 w-4 text-[#193A7B]" />
             </div>
             <h2 className="text-xs font-black text-[#2e1d52] uppercase tracking-[0.1em]">Items Detail</h2>
           </div>
@@ -262,7 +262,7 @@ export default function ViewDecaySalePage() {
                     <td className="py-4 px-6 font-bold text-slate-700">{item.productName}</td>
                     <td className="py-4 px-6 text-right font-black text-slate-600">{Number(item.price || 0).toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">dh/kg</span></td>
                     <td className="py-4 px-6 text-right font-black text-slate-700">{Number(item.netWeight || 0).toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">kg</span></td>
-                    <td className="py-4 px-6 text-right font-black text-[#7a9800]">{(Number(item.netWeight || 0) * Number(item.price || 0)).toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">dh</span></td>
+                    <td className="py-4 px-6 text-right font-black text-[#193A7B]">{(Number(item.netWeight || 0) * Number(item.price || 0)).toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">dh</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -278,7 +278,7 @@ export default function ViewDecaySalePage() {
         {/* Invoice Logo & Header */}
         <div className="flex justify-between items-start border-b border-gray-300 pb-6 mb-8">
           <div>
-            <h1 className="text-xl font-bold uppercase tracking-widest text-[#7a9800]">Export Optimum</h1>
+            <h1 className="text-xl font-bold uppercase tracking-widest text-[#193A7B]">Export Optimum</h1>
             <p className="text-[10px] text-gray-500 mt-1">Export de Fruits et Légumes</p>
             <p className="text-[10px] text-gray-500">Route de Marrakech, Agadir, Maroc</p>
             <p className="text-[10px] text-gray-500">ICE: 001524389000054</p>
@@ -342,7 +342,7 @@ export default function ViewDecaySalePage() {
               <span className="text-gray-400">Total Quantité:</span>
               <span className="text-gray-800">{totalQuantity.toLocaleString()} kg</span>
             </div>
-            <div className="flex justify-between font-black text-sm border-t border-gray-100 pt-2 text-[#7a9800]">
+            <div className="flex justify-between font-black text-sm border-t border-gray-100 pt-2 text-[#193A7B]">
               <span>Montant Totale:</span>
               <span>{Number(record.totalAmount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })} dh</span>
             </div>

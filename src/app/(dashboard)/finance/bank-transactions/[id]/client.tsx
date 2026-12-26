@@ -126,7 +126,7 @@ export default function BankAccountTransactionFormPage() {
   if (fetching) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-[#f3f3f3] gap-4">
-        <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+        <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading...</p>
       </div>
     );
@@ -150,7 +150,7 @@ export default function BankAccountTransactionFormPage() {
             <Button 
               onClick={handleSave} 
               disabled={loading}
-              className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
+              className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
             >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Save size={18} className="mr-2" />}
               {isAdd ? 'Add Transaction' : 'Save Changes'}
@@ -170,7 +170,7 @@ export default function BankAccountTransactionFormPage() {
               <select
                 value={bank}
                 onChange={(e) => setBank(e.target.value)}
-                className={`w-full h-12 px-4 rounded-xl border ${errors.bank ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                className={`w-full h-12 px-4 rounded-xl border ${errors.bank ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
               >
                 <option value="">Select...</option>
                 <option value="BMCE EO">BMCE EO</option>
@@ -212,7 +212,7 @@ export default function BankAccountTransactionFormPage() {
               <select
                 value={expenseType}
                 onChange={(e) => setExpenseType(e.target.value)}
-                className="w-full h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20"
+                className="w-full h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20"
               >
                 <option value="">Select...</option>
                 {/* Assuming options exist, putting some generic ones or leaving to user to type if it was input, but instruction says select. Using generic defaults. */}
@@ -252,7 +252,7 @@ export default function BankAccountTransactionFormPage() {
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className={`w-full h-12 px-4 rounded-xl border ${errors.currency ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                className={`w-full h-12 px-4 rounded-xl border ${errors.currency ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
               >
                 <option value="EUR">EUR</option>
                 <option value="USD">USD</option>
@@ -267,7 +267,7 @@ export default function BankAccountTransactionFormPage() {
               <select
                 value={transactionType}
                 onChange={(e) => setTransactionType(e.target.value)}
-                className={`w-full h-12 px-4 rounded-xl border ${errors.transactionType ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                className={`w-full h-12 px-4 rounded-xl border ${errors.transactionType ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
               >
                 <option value="">Select...</option>
                 <option value="DEBIT">DEBIT</option>

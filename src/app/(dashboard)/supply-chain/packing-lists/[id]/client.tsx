@@ -164,7 +164,7 @@ export default function PackingListDetailPage() {
   if (loading) {
     return (
       <div className="p-8 flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-12 w-12 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-12 w-12 animate-spin text-[#193A7B]" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-4">Loading Packing List...</p>
       </div>
     );

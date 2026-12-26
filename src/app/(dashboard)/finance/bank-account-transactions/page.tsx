@@ -121,7 +121,7 @@ export default function BankAccountTransactionsPage() {
       { 
         header: 'Transaction Amount', 
         accessorKey: 'transactionAmount',
-        render: (row: any) => <span className="font-black text-[#7a9800]">{Number(row.transactionAmount).toLocaleString()} {row.currency || 'MAD'}</span>
+        render: (row: any) => <span className="font-black text-[#193A7B]">{Number(row.transactionAmount).toLocaleString()} {row.currency || 'MAD'}</span>
       },
       { header: 'Paid To', accessorKey: 'paidTo' },
       { 
@@ -180,7 +180,7 @@ export default function BankAccountTransactionsPage() {
           <div className="flex items-center gap-3">
             {canAdd && (
               <Button 
-                className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-4 flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
+                className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-4 flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
                 onClick={() => router.push('/finance/bank-account-transactions/add')}
               >
                 <Plus size={20} className="stroke-[2.5]" />
@@ -206,7 +206,7 @@ export default function BankAccountTransactionsPage() {
         <ERPStatisticCard
           title="Credit Agricole EO"
           value={`${(bankBalances['Credit Agricole EO'] || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MAD`}
-          icon={<Landmark className="text-[#7a9800]" size={18} />}
+          icon={<Landmark className="text-[#193A7B]" size={18} />}
           description="Available balance"
         />
         <ERPStatisticCard
@@ -225,7 +225,7 @@ export default function BankAccountTransactionsPage() {
             onClick={() => setActiveTab('DEBIT')}
             className={`px-6 py-4 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2 ${
               activeTab === 'DEBIT'
-                ? 'border-[#7a9800] text-[#7a9800]'
+                ? 'border-[#193A7B] text-[#193A7B]'
                 : 'border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-200'
             }`}
           >
@@ -235,7 +235,7 @@ export default function BankAccountTransactionsPage() {
             onClick={() => setActiveTab('CREDIT')}
             className={`px-6 py-4 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2 ${
               activeTab === 'CREDIT'
-                ? 'border-[#7a9800] text-[#7a9800]'
+                ? 'border-[#193A7B] text-[#193A7B]'
                 : 'border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-200'
             }`}
           >
@@ -254,7 +254,7 @@ export default function BankAccountTransactionsPage() {
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+            <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Records...</p>
           </div>
         ) : (

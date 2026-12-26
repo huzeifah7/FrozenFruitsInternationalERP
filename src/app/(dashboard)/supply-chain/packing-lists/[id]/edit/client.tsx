@@ -445,7 +445,7 @@ export default function EditPackingListPage() {
   if (loading) {
     return (
       <div className="p-8 flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-12 w-12 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-12 w-12 animate-spin text-[#193A7B]" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-4">Loading Packing List...</p>
       </div>
     );
@@ -562,7 +562,7 @@ export default function EditPackingListPage() {
 
           {watchProductionType === 'Prestation' && (
             <div className="mb-4 px-2">
-              <Button type="button" onClick={() => append({ pallet: '', productId: '', productName: '', lotNumber: '', caliber: '', ggnNumber: orderGgns[0] || '', packagingTypeId: '', packagingTypeName: '', numberOfBoxes: 0, netWeight: 0, grossWeight: 0 })} size="icon" className="h-8 w-8 rounded-sm bg-[#7a9800] hover:bg-[#6c8500]">
+              <Button type="button" onClick={() => append({ pallet: '', productId: '', productName: '', lotNumber: '', caliber: '', ggnNumber: orderGgns[0] || '', packagingTypeId: '', packagingTypeName: '', numberOfBoxes: 0, netWeight: 0, grossWeight: 0 })} size="icon" className="h-8 w-8 rounded-sm bg-[#193A7B] hover:bg-[#0F2552]">
                 <Plus className="h-5 w-5 text-white" />
               </Button>
             </div>
@@ -709,7 +709,7 @@ export default function EditPackingListPage() {
 
         <div className="flex justify-end pt-4 gap-4">
           <Button type="button" variant="outline" onClick={() => router.push('/supply-chain/packing-lists')} className="h-10 px-6 border-slate-200 bg-white font-bold text-slate-500 rounded-sm hover:bg-slate-50 shadow-sm">Cancel</Button>
-          <Button type="submit" disabled={saving} className="h-10 px-6 rounded-sm bg-[#7a9800] hover:bg-[#6c8500] text-white font-bold gap-2">
+          <Button type="submit" disabled={saving} className="h-10 px-6 rounded-sm bg-[#193A7B] hover:bg-[#0F2552] text-white font-bold gap-2">
             {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Save Changes
           </Button>

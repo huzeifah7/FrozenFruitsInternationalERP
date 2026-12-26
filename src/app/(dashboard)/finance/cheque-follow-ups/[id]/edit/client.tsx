@@ -225,7 +225,7 @@ export default function EditChequeFollowUpPage() {
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+            <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Record...</p>
           </div>
         ) : (
@@ -352,7 +352,7 @@ export default function EditChequeFollowUpPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white rounded-xl px-8 font-bold uppercase tracking-widest text-xs shadow-lg shadow-[#7a9800]/20 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+                className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white rounded-xl px-8 font-bold uppercase tracking-widest text-xs shadow-lg shadow-[#193A7B]/20 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
               >
                 {isSubmitting ? <Loader2 className="animate-spin" size={16} /> : <Save size={16} />}
                 Update Cheque FollowUp

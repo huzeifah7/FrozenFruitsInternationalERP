@@ -2,653 +2,457 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { useForm, useFieldArray } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import {
-  collection,
-  doc,
-  getDoc,
-  updateDoc,
+import Link from 'next/link';
+import { 
+  collection, 
+  doc, 
+  getDoc, 
+  updateDoc, 
   serverTimestamp,
+  getDocs
 } from '@/firebase/firestore-override';
-import {
-  useFirestore,
-  useCollection,
-  useMemoFirebase,
-  useUser,
-  errorEmitter,
-  FirestorePermissionError
-} from '@/firebase';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { useFirestore, useStorage, useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { SearchableSelect } from '@/components/ui/searchable-select';
-import { cn, sortProducts } from '@/lib/utils';
-import { FieldError } from '@/components/ui/field-error';
-
-const STATUS_OPTIONS = [
-  { label: 'PENDING', value: 'Pending' },
-  { label: 'IN-PRODUCTION', value: 'In-Production' },
-  { label: 'CONFIRMED', value: 'Confirmed' },
-  { label: 'SHIPPED', value: 'Shipped' },
-  { label: 'CANCELLED', value: 'Canceled' },
-  { label: 'PRODUCED', value: 'Produced' },
-  { label: 'DELIVERED', value: 'Delivered' }
-];
-
-const STATIC_PACKAGING_OPTIONS = [
-  { label: 'Carton 4kg Mavocado', value: 'Carton 4kg Mavocado' },
-  { label: 'carton 10kg black', value: 'carton 10kg black' },
-  { label: 'carton 4kg customized', value: 'carton 4kg customized' },
-  { label: 'Plastic 10kg', value: 'Plastic 10kg' },
-  { label: 'Plastic 14kg', value: 'Plastic 14kg' },
-  { label: 'Plastic 16kg', value: 'Plastic 16kg' },
-  { label: 'Carton 10kg Lidl', value: 'Carton 10kg Lidl' },
-  { label: 'Wooden Boxes', value: 'Wooden Boxes' }
-];
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from '@/components/ui/select';
+import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import {
-  Plus,
-  Trash2,
-  ChevronLeft,
-  Truck,
-  Package,
-  Layers,
-  CheckCircle2,
-  Loader2,
-  FileText,
-  AlertCircle
-} from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useAuthContext } from '@/components/auth-provider';
+import { Loader2, FileText, ArrowLeft } from 'lucide-react';
+import { CONTRACT_STATUS_OPTIONS } from '../../page';
+import {
+  buildOrderStatusUpdatePayload,
+  computeOrderTotals,
+  normalizeOrderStatus,
+  resolveCustomerCurrency,
+} from '@/lib/orders-logic';
 
-const orderSchema = z.object({
-  customerId: z.string().min(1, "Customer is required"),
-  productionLocationId: z.string().min(1, "Production location is required"),
-  gpsLocation: z.string().optional(),
-  description: z.string().optional(),
-  etaWeek: z.coerce.number().min(1).max(53),
-  status: z.string().min(1, "Status is required"),
-  exportatorNumber: z.string().optional(),
-  remarks: z.string().optional(),
-  shippingAddressIndex: z.string().min(1, "Shipping address is required"),
-  shippingMethod: z.string().min(1, "Shipping method is required"),
-  brokerIndex: z.string().optional(),
-  items: z.array(z.object({
-    pallets: z.coerce.number().min(1),
-    productId: z.string().min(1, "Product is required"),
-    caliber: z.string().min(1, "Caliber is required"),
-    packagingType: z.string().min(1, "Packaging is required"),
-    palletType: z.string().min(1, "Pallet type is required"),
-    price: z.coerce.number().min(0)
-  })).min(1, "At least one item is required")
-});
-
-type OrderFormValues = z.infer<typeof orderSchema>;
-
-export default function EditOrderPage() {
+export default function EditContractPage() {
   const router = useRouter();
   const params = useParams();
-  const orderId = params.id as string;
+  const contractId = (params?.id as string) || '';
+
   const db = useFirestore();
+  const storage = useStorage();
   const { user } = useUser();
   const { toast } = useToast();
-  const { role: userRole } = useAuthContext();
-  const [loading, setLoading] = useState(false);
-  const [fetching, setFetching] = useState(true);
-  const [fetchError, setFetchError] = useState(false);
-  const [originalPoNumber, setOriginalPoNumber] = useState('');
 
-  const isProduction = userRole === 'production';
-  const canEditAll = userRole === 'sales' || userRole === 'admin';
+  const [initialLoading, setInitialLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [customers, setCustomers] = useState<any[]>([]);
+  const [products, setProducts] = useState<any[]>([]);
 
-  // Data Collections
-  const customersQuery = useMemoFirebase(() => {
-    if (!db || !user) return null;
-    return collection(db, 'customers');
-  }, [db, user]);
-
-  const processingLinesQuery = useMemoFirebase(() => {
-    if (!db || !user) return null;
-    return collection(db, 'processing_lines');
-  }, [db, user]);
-
-  const productsQuery = useMemoFirebase(() => {
-    if (!db || !user) return null;
-    return collection(db, 'products');
-  }, [db, user]);
-
-  const consumablesQuery = useMemoFirebase(() => {
-    if (!db || !user) return null;
-    return collection(db, 'consumables');
-  }, [db, user]);
-
-  const { data: customers } = useCollection(customersQuery);
-  const { data: processingLines } = useCollection(processingLinesQuery);
-  const { data: products } = useCollection(productsQuery);
-  const { data: consumables } = useCollection(consumablesQuery);
-
-  const customerOptions = React.useMemo(() => {
-    if (!customers) return [];
-    return customers.map(c => ({
-      label: c.companyName || 'Unknown Partner',
-      value: c.id
-    }));
-  }, [customers]);
-
-  const packagingOptions = consumables?.filter(c => c.is_packaging === true) || [];
-
-  const form = useForm<OrderFormValues>({
-    resolver: zodResolver(orderSchema),
-    defaultValues: {
-      status: 'Pending',
-      shippingMethod: 'Truck',
-      gpsLocation: '',
-      description: '',
-      items: [{ pallets: 1, productId: '', caliber: '', packagingType: '', palletType: 'International', price: 0 }]
-    }
+  const [formData, setFormData] = useState({
+    contractNumber: '',
+    customerId: '',
+    customerName: '',
+    productId: '',
+    productName: '',
+    price: '',
+    quantity: '',
+    status: 'Confirmed',
+    quantityLoaded: 0,
+    pdfUrl: '',
+    fileName: '',
   });
 
-  // Watch for processing line changes to auto-populate GPS and Description
-  const selectedLineId = form.watch('productionLocationId');
+  const [pdfFile, setPdfFile] = useState<File | null>(null);
+
+  // Fetch contract data and dropdowns
   useEffect(() => {
-    if (selectedLineId && processingLines) {
-      const line = processingLines.find(l => l.id === selectedLineId);
-      if (line) {
-        form.setValue('gpsLocation', line.gpsLocation || '');
-        form.setValue('description', line.description || '');
-        form.setValue('exportatorNumber', line.exportatorNumber || '');
+    if (!db || !contractId) return;
+
+    const loadData = async () => {
+      try {
+        setInitialLoading(true);
+
+        const [contractDoc, customerSnap, productSnap] = await Promise.all([
+          getDoc(doc(db, 'orders', contractId)),
+          getDocs(collection(db, 'customers')),
+          getDocs(collection(db, 'products'))
+        ]);
+
+        // Dropdowns
+        const custList = customerSnap.docs.map(d => ({
+          id: d.id,
+          ...d.data()
+        })).sort((a: any, b: any) => 
+          (a.companyName || a.name || '').localeCompare(b.companyName || b.name || '')
+        );
+        setCustomers(custList);
+
+        const prodList = productSnap.docs.map(d => {
+          const data = d.data();
+          const pName = data.productName || data.name || '';
+          const pType = data.type || data.productType || '';
+          const displayName = pType ? `${pName} - ${pType}` : pName;
+          return {
+            id: d.id,
+            displayName: displayName || d.id,
+            ...data
+          };
+        }).sort((a: any, b: any) => a.displayName.localeCompare(b.displayName));
+        setProducts(prodList);
+
+        // Contract Doc
+        if (contractDoc.exists()) {
+          const data = contractDoc.data();
+          setFormData({
+            contractNumber: data.contractNumber || data.poNumber || '',
+            customerId: data.customerId || '',
+            customerName: data.customerName || data.customer || '',
+            productId: data.productId || '',
+            productName: data.productName || data.product || '',
+            price: data.price !== undefined ? String(data.price) : '',
+            quantity: data.quantity !== undefined ? String(data.quantity) : '',
+            status: data.status || 'Confirmed',
+            quantityLoaded: Number(data.quantityLoaded) || 0,
+            pdfUrl: data.pdfUrl || '',
+            fileName: data.fileName || '',
+          });
+        } else {
+          toast({ variant: "destructive", title: "Error", description: "Contract not found." });
+          router.push('/sales/orders');
+        }
+      } catch (err: any) {
+        console.error("Error loading contract details:", err);
+        toast({ variant: "destructive", title: "Error", description: "Failed to load contract details." });
+      } finally {
+        setInitialLoading(false);
       }
-    }
-  }, [selectedLineId, processingLines, form]);
+    };
 
-  const { fields, append, remove } = useFieldArray({
-    control: form.control,
-    name: 'items'
-  });
+    loadData();
+  }, [db, contractId, router, toast]);
 
-  const selectedCustomerId = form.watch('customerId');
-  const selectedCustomer = customers?.find(c => c.id === selectedCustomerId);
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
 
-  const getCurrencySymbol = (currency?: string) => {
-    if (!currency) return '';
-    const code = currency.toUpperCase();
-    switch (code) {
-      case 'EUR': return '€';
-      case 'USD': return '$';
-      case 'MAD':
-      case 'DH': return 'DH';
-      case 'GBP': return '£';
-      default: return code;
+  const handleCustomerChange = (customerId: string) => {
+    const selected = customers.find(c => c.id === customerId);
+    setFormData(prev => ({
+      ...prev,
+      customerId,
+      customerName: selected ? (selected.companyName || selected.name || '') : ''
+    }));
+  };
+
+  const handleProductChange = (productId: string) => {
+    const selected = products.find(p => p.id === productId);
+    setFormData(prev => ({
+      ...prev,
+      productId,
+      productName: selected ? selected.displayName : ''
+    }));
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setPdfFile(e.target.files[0]);
     }
   };
 
-  const currencySymbol = getCurrencySymbol(selectedCustomer?.currency);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!db || !contractId) return;
 
-  // Fetch existing order and populate form
-  useEffect(() => {
-    if (!db || !orderId) return;
-    const fetchOrder = async () => {
-      setFetching(true);
-      try {
-        const docRef = doc(db, 'orders', orderId);
-        const snap = await getDoc(docRef);
-        if (!snap.exists()) {
-          setFetchError(true);
-          return;
-        }
-        const data = snap.data();
-        setOriginalPoNumber(data.poNumber || '');
+    if (!formData.contractNumber.trim()) {
+      toast({ variant: "destructive", title: "Validation Error", description: "Contract Number is required." });
+      return;
+    }
+    if (!formData.customerId) {
+      toast({ variant: "destructive", title: "Validation Error", description: "Please select a Customer." });
+      return;
+    }
+    if (!formData.productId) {
+      toast({ variant: "destructive", title: "Validation Error", description: "Please select a Product." });
+      return;
+    }
+    if (!formData.price) {
+      toast({ variant: "destructive", title: "Validation Error", description: "Price is required." });
+      return;
+    }
+    if (!formData.quantity) {
+      toast({ variant: "destructive", title: "Validation Error", description: "Quantity is required." });
+      return;
+    }
 
-        form.reset({
-          customerId: data.customerId || '',
-          productionLocationId: data.productionLocationId || '',
-          etaWeek: data.etaWeek || 1,
-          status: data.status || 'Pending',
-          exportatorNumber: data.exportatorNumber || '',
-          remarks: data.remarks || '',
-          shippingAddressIndex: data.shippingAddressIndex?.toString() || '0',
-          shippingMethod: data.shippingMethod || 'Truck',
-          brokerIndex: data.brokerIndex?.toString() || '',
-          items: data.items?.map((item: any) => ({
-            pallets: item.pallets || 1,
-            productId: item.productId || '',
-            caliber: item.caliber || '',
-            packagingType: item.packagingType || '',
-            palletType: item.palletType || 'International',
-            price: item.price || 0,
-          })) || [{ pallets: 1, productId: '', caliber: '', packagingType: '', palletType: 'International', price: 0 }]
-        });
-      } catch (error) {
-        console.error('Error fetching order:', error);
-        setFetchError(true);
-      } finally {
-        setFetching(false);
-      }
-    };
-    fetchOrder();
-  }, [db, orderId]);
-
-  const onSubmit = async (values: OrderFormValues) => {
-    if (!db || !user) return;
-    setLoading(true);
-
+    setSubmitting(true);
     try {
-      let updateData: any = {};
+      let pdfUrl = formData.pdfUrl;
+      let fileName = formData.fileName;
 
-      if (isProduction) {
-        updateData = {
-          status: values.status,
-          updatedAt: serverTimestamp(),
-          updatedBy: user.email,
-          updatedByName: user.displayName || user.email?.split('@')[0],
-        };
-      } else {
-        const shippingAddr = selectedCustomer?.addresses?.[Number(values.shippingAddressIndex)];
-        const brokerObj = values.brokerIndex ? selectedCustomer?.brokers?.[Number(values.brokerIndex)] : null;
-
-        const processedItems = values.items.map(item => {
-          const product = products?.find(p => p.id === item.productId);
-          return {
-            ...item,
-            productName: product?.productName || 'Unknown',
-            variety: product?.variety || ''
-          };
-        });
-
-        updateData = {
-          ...values,
-          customerName: selectedCustomer?.companyName || 'Unknown',
-          productionLocationName: processingLines?.find(l => l.id === values.productionLocationId)?.title || 'Unknown',
-          shippingAddress: shippingAddr || {},
-          broker: brokerObj || null,
-          currency: selectedCustomer?.currency || 'DH',
-          currencySymbol,
-          items: processedItems,
-          updatedAt: serverTimestamp(),
-          updatedBy: user.email,
-          updatedByName: user.displayName || user.email?.split('@')[0],
-        };
+      if (pdfFile && storage) {
+        fileName = pdfFile.name;
+        const storageRef = ref(storage, `contracts/pdfs/${Date.now()}_${fileName}`);
+        const snapshot = await uploadBytes(storageRef, pdfFile);
+        pdfUrl = await getDownloadURL(snapshot.ref);
       }
 
-      const docRef = doc(db, 'orders', orderId);
-      await updateDoc(docRef, updateData).catch(err => {
-        errorEmitter.emit('permission-error', new FirestorePermissionError({
-          path: docRef.path,
-          operation: 'update',
-        }));
-        throw err;
+      const selectedCustomer = customers.find((c) => c.id === formData.customerId);
+      const currencyInfo = resolveCustomerCurrency(selectedCustomer);
+      const qty = Number(formData.quantity) || 0;
+      const prc = Number(formData.price) || 0;
+      const { totalAmount } = computeOrderTotals(null, qty, prc);
+      const loaded = formData.quantityLoaded || 0;
+      const remaining = Math.max(0, qty - loaded);
+      const progress = qty > 0 ? `${((loaded / qty) * 100).toFixed(2)}%` : '0.00%';
+      const canonicalStatus = normalizeOrderStatus(formData.status || 'Confirmed');
+      const statusPayload = buildOrderStatusUpdatePayload(canonicalStatus);
+
+      await updateDoc(doc(db, 'orders', contractId), {
+        contractNumber: formData.contractNumber.trim(),
+        poNumber: formData.contractNumber.trim(),
+        customerId: formData.customerId,
+        customerName: formData.customerName,
+        customer: formData.customerName,
+        currency: currencyInfo.code,
+        currencySymbol: currencyInfo.symbol,
+        productId: formData.productId,
+        productName: formData.productName,
+        product: formData.productName,
+        price: prc,
+        quantity: qty,
+        totalAmount,
+        remainingQuantity: remaining,
+        progressStatus: progress,
+        ...statusPayload,
+        pdfUrl: pdfUrl,
+        fileName: fileName,
+        updatedAt: serverTimestamp(),
+        updatedBy: user?.uid || 'Admin',
+        updatedByDisplayName: user?.displayName || user?.email?.split('@')[0] || 'Admin',
       });
 
       toast({
-        title: "Order Updated",
-        description: `${originalPoNumber} has been successfully updated.`,
+        title: "Contract Updated",
+        description: `Contract ${formData.contractNumber} has been updated successfully.`
       });
+
       router.push('/sales/orders');
-    } catch (error) {
-      console.error("Error updating order:", error);
+    } catch (err: any) {
+      console.error("Error updating contract:", err);
       toast({
         variant: "destructive",
         title: "Update Failed",
-        description: "An error occurred while saving the changes.",
+        description: err.message || "Failed to update contract."
       });
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
-  const onInvalid = (errors: any) => {
-    console.warn("Form Validation Warnings:", errors);
-    toast({
-      variant: "destructive",
-      title: "Validation Error",
-      description: "Please check the required fields and try again.",
-    });
-  };
-
-  if (fetchError) {
+  if (initialLoading) {
     return (
-      <div className="p-12 flex flex-col items-center justify-center gap-4 text-center">
-        <AlertCircle className="h-16 w-16 text-rose-400" />
-        <h2 className="text-xl font-bold text-primary">Order Not Found</h2>
-        <p className="text-muted-foreground">The order you are trying to edit does not exist or has been deleted.</p>
-        <Button onClick={() => router.push('/sales/orders')} className="mt-4">Back to Orders</Button>
-      </div>
-    );
-  }
-
-  if (fetching) {
-    return (
-      <div className="p-6 max-w-7xl mx-auto space-y-6">
-        <Skeleton className="h-10 w-64 rounded-2xl" />
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <Skeleton className="h-80 rounded-3xl" />
-          <Skeleton className="h-80 rounded-3xl" />
-        </div>
-        <Skeleton className="h-64 rounded-3xl" />
+      <div className="p-6 md:p-8 space-y-6 max-w-4xl">
+        <Skeleton className="h-8 w-48" />
+        <Skeleton className="h-4 w-64" />
+        <Skeleton className="h-96 w-full rounded-xl" />
       </div>
     );
   }
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
-      <div className="flex items-center gap-4 mb-8">
-        <Button variant="ghost" size="icon" onClick={() => router.push('/sales/orders')} className="rounded-full hover:bg-primary/10">
-          <ChevronLeft className="h-5 w-5 text-primary" />
-        </Button>
+    <div className="p-6 md:p-8 space-y-6 animate-in fade-in duration-300">
+      
+      {/* 1. HEADER & BREADCRUMBS */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-primary uppercase tracking-tight">
-            {isProduction ? 'Production Status' : 'Modify Order'} <span className="text-primary/50">— {originalPoNumber}</span>
+          <h1 className="text-2xl font-semibold text-slate-800 tracking-tight">
+            Contracts
           </h1>
-          <p className="text-sm text-muted-foreground font-medium">Update fulfillment parameters, items, and logistics details.</p>
+          <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mt-1">
+            <Link href="/profile" className="hover:text-slate-600 transition-colors">Profile</Link>
+            <span>/</span>
+            <Link href="/sales/orders" className="hover:text-slate-600 transition-colors">Contracts</Link>
+            <span>/</span>
+            <span className="text-slate-500 font-semibold">Edit Contract</span>
+          </div>
         </div>
+
+        <Button
+          variant="outline"
+          asChild
+          className="text-xs h-9 gap-1.5 border-slate-200 text-slate-700 hover:bg-slate-100 self-start sm:self-auto cursor-pointer"
+        >
+          <Link href="/sales/orders">
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to Contracts
+          </Link>
+        </Button>
       </div>
 
-      <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          {/* Left Column: Core Details */}
-          <div className="space-y-6">
-            <Card className="border-none shadow-sm rounded-3xl bg-white overflow-hidden">
-            <CardHeader className="bg-primary/5 pb-4">
-              <CardTitle className="text-xs font-bold text-primary flex items-center gap-2 uppercase tracking-widest">
-                <FileText size={14} /> {isProduction ? 'Production Status' : 'Basic Order Details'}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="grid grid-cols-1 gap-6 pt-6">
-              {canEditAll && (
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase tracking-tight text-muted-foreground">Select Customer</Label>
-                  <SearchableSelect
-                    value={form.watch('customerId') || ''}
-                    onValueChange={(val) => form.setValue('customerId', val, { shouldValidate: true })}
-                    options={customerOptions}
-                    placeholder="Choose a partner..."
-                    triggerClassName={cn(
-                      "h-11 rounded-xl bg-muted/30 border-none font-medium text-primary focus:ring-2 focus:ring-primary/10",
-                      form.formState.errors.customerId && "ring-2 ring-rose-500"
-                    )}
+      {/* 2. FORM CARD (MATCHING SCREENSHOT 3) */}
+      <Card className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <CardContent className="p-6 md:p-8">
+          <h2 className="text-lg font-bold text-[#101b38] mb-6">
+            Edit Contract
+          </h2>
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+              
+              {/* Row 1, Col 1: Contract Number */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-normal text-slate-500">Contract Number</Label>
+                <Input
+                  name="contractNumber"
+                  value={formData.contractNumber}
+                  onChange={handleInputChange}
+                  placeholder="Enter Contract Number"
+                  className="h-10 text-xs rounded-md border-slate-200 bg-white placeholder:text-slate-400 focus-visible:ring-[#101b38]"
+                  required
+                />
+              </div>
+
+              {/* Row 1, Col 2: Customer */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-normal text-slate-500">Customer</Label>
+                <Select value={formData.customerId} onValueChange={handleCustomerChange}>
+                  <SelectTrigger className="h-10 text-xs rounded-md border-slate-200 bg-white placeholder:text-slate-400">
+                    <SelectValue placeholder="Select" />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-60">
+                    {customers.map(c => (
+                      <SelectItem key={c.id} value={c.id} className="text-xs">
+                        {c.companyName || c.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Row 2, Col 1: Product */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-normal text-slate-500">Product</Label>
+                <Select value={formData.productId} onValueChange={handleProductChange}>
+                  <SelectTrigger className="h-10 text-xs rounded-md border-slate-200 bg-white placeholder:text-slate-400">
+                    <SelectValue placeholder="Select" />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-60">
+                    {products.map(p => (
+                      <SelectItem key={p.id} value={p.id} className="text-xs">
+                        {p.displayName}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Row 2, Col 2: Price */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-normal text-slate-500">Price</Label>
+                <Input
+                  name="price"
+                  type="number"
+                  step="0.01"
+                  value={formData.price}
+                  onChange={handleInputChange}
+                  placeholder="0.00"
+                  className="h-10 text-xs rounded-md border-slate-200 bg-white placeholder:text-slate-400 focus-visible:ring-[#101b38]"
+                  required
+                />
+              </div>
+
+              {/* Row 3, Col 1: Quantity */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-normal text-slate-500">Quantity</Label>
+                <Input
+                  name="quantity"
+                  type="number"
+                  step="any"
+                  value={formData.quantity}
+                  onChange={handleInputChange}
+                  placeholder="0"
+                  className="h-10 text-xs rounded-md border-slate-200 bg-white placeholder:text-slate-400 focus-visible:ring-[#101b38]"
+                  required
+                />
+              </div>
+
+              {/* Row 3, Col 2: Status */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-normal text-slate-500">Status</Label>
+                <Select 
+                  value={formData.status} 
+                  onValueChange={(val) => setFormData(prev => ({ ...prev, status: val }))}
+                >
+                  <SelectTrigger className="h-10 text-xs rounded-md border-slate-200 bg-white">
+                    <SelectValue placeholder="Select" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CONTRACT_STATUS_OPTIONS.map(opt => (
+                      <SelectItem key={opt} value={opt} className="text-xs">
+                        {opt}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Row 4, Col 1: PDF File */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-normal text-slate-500">PDF</Label>
+                <div className="border border-slate-200 rounded-md p-2 bg-white space-y-2">
+                  <input
+                    type="file"
+                    accept=".pdf,.doc,.docx"
+                    onChange={handleFileChange}
+                    className="text-xs text-slate-600 file:mr-4 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer"
                   />
-                  <FieldError message={form.formState.errors.customerId?.message} />
+                  {formData.pdfUrl && (
+                    <div className="flex items-center gap-2 pt-1 text-xs text-slate-500">
+                      <FileText className="w-4 h-4 text-blue-600" />
+                      <span>Current File:</span>
+                      <a 
+                        href={formData.pdfUrl} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="text-blue-600 font-semibold hover:underline truncate max-w-xs"
+                      >
+                        {formData.fileName || 'View uploaded PDF'}
+                      </a>
+                    </div>
+                  )}
                 </div>
-              )}
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-tight text-muted-foreground">Status</Label>
-                    <SearchableSelect
-                      value={form.watch('status') || 'Pending'}
-                      onValueChange={(val) => form.setValue('status', val)}
-                      options={STATUS_OPTIONS}
-                      placeholder="Select"
-                      triggerClassName="h-11 rounded-xl bg-muted/30 border-none font-medium text-primary focus:ring-2 focus:ring-primary/10"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-tight text-muted-foreground">Exportator Number</Label>
-                    <Input {...form.register('exportatorNumber')} placeholder="ID-9922..." className="h-11 rounded-xl bg-muted/30 border-none font-medium" />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase tracking-tight text-muted-foreground">Internal Remarks</Label>
-                  <Textarea {...form.register('remarks')} placeholder="Logistics notes or production specifics..." className="min-h-[100px] rounded-2xl bg-muted/30 border-none font-medium" />
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Processing Lines Section */}
-            <Card className="border-none shadow-sm rounded-3xl bg-white overflow-hidden">
-              <CardHeader className="bg-primary/5 pb-4">
-                <CardTitle className="text-xs font-bold text-primary flex items-center gap-2 uppercase tracking-widest">
-                  <FileText size={14} /> Add Processing Lines
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="grid grid-cols-1 gap-6 pt-6">
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase tracking-tight text-muted-foreground">Select Location</Label>
-                  <Select
-                    value={form.watch('productionLocationId')}
-                    onValueChange={(val) => form.setValue('productionLocationId', val, { shouldValidate: true })}
-                  >
-                    <SelectTrigger error={!!form.formState.errors.productionLocationId} className={`h-11 rounded-xl bg-muted/30 border-none font-medium ${form.formState.errors.productionLocationId ? 'ring-2 ring-rose-500' : ''}`}>
-                      <SelectValue placeholder="Select facility" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {processingLines?.map(l => <SelectItem key={l.id} value={l.id}>{l.title}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                  <FieldError message={form.formState.errors.productionLocationId?.message} />
-                </div>
-
-
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Right Column: Logistics */}
-          <Card className="border-none shadow-sm rounded-3xl bg-white overflow-hidden">
-            <CardHeader className="bg-accent/5 pb-4">
-              <CardTitle className="text-xs font-bold text-primary flex items-center gap-2 uppercase tracking-widest">
-                <Truck size={14} /> Shipping & Logistics
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="grid grid-cols-1 gap-6 pt-6">
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase tracking-tight text-muted-foreground">Shipping Address</Label>
-                <Select
-                  value={form.watch('shippingAddressIndex')}
-                  onValueChange={(val) => form.setValue('shippingAddressIndex', val, { shouldValidate: true })}
-                >
-                  <SelectTrigger error={!!form.formState.errors.shippingAddressIndex} className={`h-11 rounded-xl bg-muted/30 border-none font-medium ${form.formState.errors.shippingAddressIndex ? 'ring-2 ring-rose-500' : ''}`}>
-                    <SelectValue placeholder={selectedCustomerId ? "Select from customer addresses" : "Select a customer first"} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {selectedCustomer?.addresses?.map((addr: any, idx: number) => (
-                      addr.type === 'Shipping' ? (
-                        <SelectItem key={idx} value={idx.toString()}>
-                          {addr.name || 'Site'} - {addr.street}, {addr.city}, {addr.country}
-                        </SelectItem>
-                      ) : null
-                    ))}
-                    {!selectedCustomer?.addresses?.length && <SelectItem value="none" disabled>No addresses available</SelectItem>}
-                  </SelectContent>
-                </Select>
-                <FieldError message={form.formState.errors.shippingAddressIndex?.message || (form.formState.errors.shippingAddressIndex ? 'Address is required' : '')} />
               </div>
-
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase tracking-tight text-muted-foreground">Shipping Method</Label>
-                <Select
-                  value={form.watch('shippingMethod')}
-                  onValueChange={(val) => form.setValue('shippingMethod', val)}
-                >
-                  <SelectTrigger className="h-11 rounded-xl bg-muted/30 border-none font-medium">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {['Truck', 'Container', 'Freight'].map(m => <SelectItem key={m} value={m}>{m}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase tracking-tight text-muted-foreground">Authorized Broker</Label>
-                <Select
-                  value={form.watch('brokerIndex')}
-                  onValueChange={(val) => form.setValue('brokerIndex', val)}
-                >
-                  <SelectTrigger className="h-11 rounded-xl bg-muted/30 border-none font-medium">
-                    <SelectValue placeholder={selectedCustomerId ? "Select from customer brokers" : "Select a customer first"} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {selectedCustomer?.brokers?.map((broker: any, idx: number) => (
-                      <SelectItem key={idx} value={idx.toString()}>{broker.name}</SelectItem>
-                    ))}
-                    {!selectedCustomer?.brokers?.length && <SelectItem value="none" disabled>No brokers available</SelectItem>}
-                  </SelectContent>
-                </Select>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Items Table Section - Only for sales/admin */}
-        {canEditAll && (
-        <Card className="border-none shadow-sm rounded-3xl bg-white overflow-hidden">
-          <CardHeader className="flex flex-row items-center justify-between bg-primary/5 pb-4">
-            <CardTitle className="text-xs font-bold text-primary flex items-center gap-2 uppercase tracking-widest">
-              <Package size={14} /> Order Items
-            </CardTitle>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                const currentItems = form.getValues('items') || [];
-                const lastItem = currentItems[currentItems.length - 1] || { pallets: 1, productId: '', caliber: '', packagingType: '', palletType: 'International', price: 0 };
-                append({
-                  pallets: '' as any,
-                  productId: lastItem.productId,
-                  caliber: lastItem.caliber,
-                  packagingType: lastItem.packagingType,
-                  palletType: lastItem.palletType,
-                  price: lastItem.price
-                });
-              }}
-              className="gap-2 border-primary/20 text-primary hover:bg-primary/5 rounded-full px-4 h-9 font-bold"
-            >
-              <Plus size={14} /> ADD ITEM
-            </Button>
-          </CardHeader>
-          <CardContent className="pt-6 px-0">
-            <div className="overflow-x-auto px-6">
-              <table className="w-full text-left border-collapse min-w-[1000px]">
-                <thead>
-                  <tr className="border-b border-muted/50">
-                    <th className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest p-3">Count Pallet</th>
-                    <th className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest p-3">Product Variety</th>
-                    <th className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest p-3">Caliber</th>
-                    <th className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest p-3">Packaging</th>
-                    <th className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest p-3">Pallet Type</th>
-                    <th className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest p-3">Unit Price</th>
-                    <th className="w-[50px]"></th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-muted/30">
-                  {fields.map((field, index) => (
-                    <tr key={field.id} className="group hover:bg-muted/5 transition-colors">
-                      <td className="p-2 w-[120px]">
-                        <Input type="number" {...form.register(`items.${index}.pallets`)} error={!!form.formState.errors.items?.[index]?.pallets} className="h-10 rounded-xl bg-muted/20 border-none font-bold" />
-                        <FieldError message={form.formState.errors.items?.[index]?.pallets?.message} />
-                      </td>
-                      <td className="p-2 min-w-[200px]">
-                        <Select
-                          value={form.watch(`items.${index}.productId`)}
-                          onValueChange={(val) => form.setValue(`items.${index}.productId`, val, { shouldValidate: true })}
-                        >
-                          <SelectTrigger error={!!form.formState.errors.items?.[index]?.productId} className={`h-10 rounded-xl bg-muted/20 border-none shadow-none font-medium ${form.formState.errors.items?.[index]?.productId ? 'ring-2 ring-rose-500' : ''}`}>
-                            <SelectValue placeholder="Select" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {sortProducts(products || [])?.map(p => <SelectItem key={p.id} value={p.id}>{p.productName} - {p.category} - {p.type}</SelectItem>)}
-                          </SelectContent>
-                        </Select>
-                        <FieldError message={form.formState.errors.items?.[index]?.productId?.message || (form.formState.errors.items?.[index]?.productId ? 'Required' : '')} />
-                      </td>
-                      <td className="p-2 w-[120px]">
-                        <Input {...form.register(`items.${index}.caliber`)} error={!!form.formState.errors.items?.[index]?.caliber} placeholder="e.g. 12" className={`h-10 rounded-xl bg-muted/20 border-none ${form.formState.errors.items?.[index]?.caliber ? 'ring-2 ring-rose-500' : ''}`} />
-                        <FieldError message={form.formState.errors.items?.[index]?.caliber?.message} />
-                      </td>
-                      <td className="p-2 min-w-[180px]">
-                        <SearchableSelect
-                          value={form.watch(`items.${index}.packagingType`)}
-                          onValueChange={(val) => form.setValue(`items.${index}.packagingType`, val, { shouldValidate: true })}
-                          options={STATIC_PACKAGING_OPTIONS}
-                          placeholder="Select"
-                          triggerClassName={cn(
-                            "h-10 rounded-xl bg-muted/20 border-none shadow-none font-medium text-primary w-full focus:ring-2 focus:ring-primary/10",
-                            form.formState.errors.items?.[index]?.packagingType ? 'ring-2 ring-rose-500' : ''
-                          )}
-                        />
-                        <FieldError message={form.formState.errors.items?.[index]?.packagingType?.message || (form.formState.errors.items?.[index]?.packagingType ? 'Required' : '')} />
-                      </td>
-                      <td className="p-2 w-[150px]">
-                        <Select
-                          value={form.watch(`items.${index}.palletType`)}
-                          onValueChange={(val) => form.setValue(`items.${index}.palletType`, val)}
-                        >
-                          <SelectTrigger className="h-10 rounded-xl bg-muted/20 border-none shadow-none"><SelectValue /></SelectTrigger>
-                          <SelectContent>
-                            {['International', 'Euro', 'Standards'].map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
-                          </SelectContent>
-                        </Select>
-                      </td>
-                      <td className="p-2 w-[150px]">
-                        <div className="relative">
-                          <Input type="number" step="0.01" {...form.register(`items.${index}.price`)} error={!!form.formState.errors.items?.[index]?.price} className="h-10 rounded-xl bg-muted/20 border-none font-bold pr-10" />
-                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-muted-foreground opacity-60 uppercase">
-                            {currencySymbol || 'DH'}
-                          </span>
-                        </div>
-                        <FieldError message={form.formState.errors.items?.[index]?.price?.message} />
-                      </td>
-                      <td className="p-2">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => remove(index)}
-                          className="h-9 w-9 text-rose-500 hover:bg-rose-50 rounded-full"
-                          disabled={fields.length === 1}
-                        >
-                          <Trash2 size={16} />
-                        </Button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
             </div>
-          </CardContent>
-        </Card>
-        )}
 
-        {/* Action Bar */}
-        <div className="flex items-center justify-between p-6 bg-blue-50 rounded-3xl border border-blue-100 shadow-sm">
-          <div className="flex items-center gap-3">
-            <CheckCircle2 className="text-blue-500 h-5 w-5" />
-            <p className="text-sm font-bold text-blue-800 uppercase tracking-tight">
-              {isProduction ? 'Updating production status' : 'Reviewing changes'} - {originalPoNumber}
-            </p>
-          </div>
-          <div className="flex items-center gap-6">
-            <Button type="button" variant="ghost" onClick={() => router.push('/sales/orders')} className="font-bold text-muted-foreground uppercase tracking-widest hover:bg-blue-100">
-              Discard Changes
-            </Button>
-            <Button
-              type="submit"
-              disabled={loading}
-              className="h-14 px-12 bg-primary hover:bg-primary/90 text-white font-bold shadow-2xl shadow-primary/30 rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] uppercase tracking-widest min-w-[240px]"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  Saving Changes...
-                </>
-              ) : 'Save Changes'}
-            </Button>
-          </div>
-        </div>
-      </form>
+            {/* Bottom Right Submit Button */}
+            <div className="flex justify-end gap-3 pt-4">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => router.push('/sales/orders')}
+                className="text-xs h-10 px-5 rounded-md border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="submit"
+                disabled={submitting}
+                className="bg-[#101b38] hover:bg-[#182346] text-white px-6 h-10 rounded-md font-bold text-xs cursor-pointer shadow-sm transition-all"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...
+                  </>
+                ) : (
+                  "Update Contract"
+                )}
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }

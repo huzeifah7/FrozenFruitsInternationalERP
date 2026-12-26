@@ -37,7 +37,8 @@ import {
 import Link from 'next/link';
 
 export default function CustomerDetailsPage() {
-  const { customerId } = useParams();
+  const params = useParams<{ customerId: string }>();
+  const customerId = params?.customerId;
   const router = useRouter();
   const db = useFirestore();
   const { user } = useUser();
@@ -166,7 +167,7 @@ export default function CustomerDetailsPage() {
               }
             }}
             variant="outline" 
-            className="gap-2 border-[#709506] text-[#709506] hover:bg-[#709506]/10 h-12 px-6 rounded-xl font-bold uppercase tracking-widest transition-all bg-transparent shadow-none"
+            className="gap-2 border-[#101b38] text-[#101b38] hover:bg-[#101b38]/10 h-12 px-6 rounded-xl font-bold uppercase tracking-widest transition-all bg-transparent shadow-none"
           >
             <ExternalLink size={18} /> View Customer Portal
           </Button>

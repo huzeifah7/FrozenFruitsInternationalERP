@@ -1,6 +1,27 @@
 import * as firestore from 'firebase/firestore';
+import type { FirebaseApp } from 'firebase/app';
 
 export * from 'firebase/firestore';
+
+export const FIRESTORE_DATABASE_ID = 'ffidb';
+
+// Initialize Firestore with forced long polling so WebChannel stalls/blocks don't hang reads or writes
+export function getFirestore(app?: FirebaseApp): firestore.Firestore {
+  if (!app) {
+    return firestore.getFirestore(FIRESTORE_DATABASE_ID);
+  }
+  try {
+    return firestore.initializeFirestore(
+      app,
+      {
+        experimentalForceLongPolling: true,
+      },
+      FIRESTORE_DATABASE_ID
+    );
+  } catch {
+    return firestore.getFirestore(app, FIRESTORE_DATABASE_ID);
+  }
+}
 
 // Define the global and seasonal collections
 const GLOBAL_COLLECTIONS = [
@@ -39,7 +60,8 @@ const GLOBAL_COLLECTIONS = [
   'suppliers_situation_payments',
   'finance_suppliers',
   'customer_portal_users',
-  'quality_consumables'
+  'quality_consumables',
+  'exchange_rates'
 ];
 
 function isSeasonal(path: string): boolean {

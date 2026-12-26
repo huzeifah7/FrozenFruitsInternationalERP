@@ -279,7 +279,7 @@ export default function DecayStockFollowUpPage() {
             e.stopPropagation();
             router.push(`/decay/stock-follow-up/weekly/${row.weekKey}`);
           }}
-          className="text-[#7a9800] font-black cursor-pointer hover:underline decoration-2 whitespace-nowrap"
+          className="text-[#193A7B] font-black cursor-pointer hover:underline decoration-2 whitespace-nowrap"
         >
           {row.label}
         </span>
@@ -310,7 +310,7 @@ export default function DecayStockFollowUpPage() {
       accessorKey: 'decaySale',
       align: 'right' as const,
       render: (row: WeekData) => (
-        <span className="font-black text-[#7a9800]">
+        <span className="font-black text-[#193A7B]">
           {row.decaySale.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KG
         </span>
       )
@@ -354,7 +354,7 @@ export default function DecayStockFollowUpPage() {
     return (
       <div className="flex items-center justify-center min-h-screen bg-[#F8F9FB]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#7a9800]" />
+          <Loader2 className="h-10 w-10 animate-spin text-[#193A7B]" />
           <p className="text-xs font-black uppercase tracking-widest text-slate-400">Loading stock follow ups...</p>
         </div>
       </div>
@@ -374,7 +374,7 @@ export default function DecayStockFollowUpPage() {
             <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">
               <span className="hover:text-slate-600 cursor-pointer">Profile</span>
               <span className="opacity-40">/</span>
-              <span className="text-[#7a9800] font-black">Decay Stock Follow Ups</span>
+              <span className="text-[#193A7B] font-black">Decay Stock Follow Ups</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
               Decay Stock Follow Ups

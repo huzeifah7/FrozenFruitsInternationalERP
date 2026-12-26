@@ -218,7 +218,7 @@ export default function EditInvoicePaymentPage() {
   if (loadingInvoice) {
     return (
       <div className="flex flex-col items-center justify-center py-40 gap-4 bg-[#f3f3f3] min-h-screen">
-        <Loader2 className="h-12 w-12 text-[#7a9800] animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#193A7B] animate-spin" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading invoice details...</p>
       </div>
     );
@@ -359,7 +359,7 @@ export default function EditInvoicePaymentPage() {
                   <textarea
                     rows={3}
                     placeholder="E.g. Bank transfer ref, transaction note..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-4 font-bold text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#7a9800] placeholder:text-slate-400 placeholder:font-normal"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-4 font-bold text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#193A7B] placeholder:text-slate-400 placeholder:font-normal"
                     {...register('note')}
                   />
                 </div>
@@ -377,7 +377,7 @@ export default function EditInvoicePaymentPage() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#7a9800] hover:bg-[#6c8500] text-white font-black uppercase tracking-widest text-[10px] h-12 px-8 rounded-xl shadow-lg shadow-[#7a9800]/20 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50"
+                  className="bg-[#193A7B] hover:bg-[#0F2552] text-white font-black uppercase tracking-widest text-[10px] h-12 px-8 rounded-xl shadow-lg shadow-[#193A7B]/20 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>

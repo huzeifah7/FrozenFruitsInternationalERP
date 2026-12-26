@@ -406,7 +406,7 @@ export default function TransportSituationDetailsPage() {
             <span className="opacity-40">/</span>
             <span className="hover:text-slate-600 cursor-pointer" onClick={() => router.push('/procurement/transport-situation')}>Transport Situation</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black uppercase">Raw Material Group By Driver</span>
+            <span className="text-[#193A7B] font-black uppercase">Raw Material Group By Driver</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Raw Material Group By Driver
@@ -434,14 +434,14 @@ export default function TransportSituationDetailsPage() {
               soldeRows: allSoldes,
               paymentRows: allPayments
             })}
-            className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+            className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
             title="Export PDF"
           >
             <FileText size={20} className="stroke-[2.5]" />
           </Button>
           <Button 
             onClick={handleExportExcel}
-            className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+            className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
             title="Export Excel"
           >
             <Download size={20} className="stroke-[2.5]" />
@@ -457,7 +457,7 @@ export default function TransportSituationDetailsPage() {
             <CalendarDays size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <Input 
               type="date"
-              className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 pl-10 focus-visible:ring-[#7a9800]"
+              className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 pl-10 focus-visible:ring-[#193A7B]"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
             />
@@ -469,14 +469,14 @@ export default function TransportSituationDetailsPage() {
             <CalendarDays size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <Input 
               type="date"
-              className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 pl-10 focus-visible:ring-[#7a9800]"
+              className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 pl-10 focus-visible:ring-[#193A7B]"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
             />
           </div>
         </div>
         <div className="flex gap-2 w-full md:w-auto">
-          <Button onClick={handleFilter} className="h-12 px-6 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-lg shadow-[#7a9800]/20 uppercase tracking-widest text-xs flex-1 md:flex-none">
+          <Button onClick={handleFilter} className="h-12 px-6 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-lg shadow-[#193A7B]/20 uppercase tracking-widest text-xs flex-1 md:flex-none">
             <Filter size={16} className="mr-2" /> Filter
           </Button>
           <Button 
@@ -526,7 +526,7 @@ export default function TransportSituationDetailsPage() {
             </div>
             <div>
               <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1">Total Payment</p>
-              <p className="text-sm font-black text-[#7a9800]">{calculatedInfo.totalPayment.toLocaleString(undefined, {minimumFractionDigits: 2})} DH</p>
+              <p className="text-sm font-black text-[#193A7B]">{calculatedInfo.totalPayment.toLocaleString(undefined, {minimumFractionDigits: 2})} DH</p>
             </div>
             <div>
               <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1">Open Amount</p>
@@ -546,7 +546,7 @@ export default function TransportSituationDetailsPage() {
               className={cn(
                 "px-6 py-4 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2",
                 activeTab === 'solde'
-                  ? "border-[#7a9800] text-[#7a9800]"
+                  ? "border-[#193A7B] text-[#193A7B]"
                   : "border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-200"
               )}
             >
@@ -557,7 +557,7 @@ export default function TransportSituationDetailsPage() {
               className={cn(
                 "px-6 py-4 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2",
                 activeTab === 'payments'
-                  ? "border-[#7a9800] text-[#7a9800]"
+                  ? "border-[#193A7B] text-[#193A7B]"
                   : "border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-200"
               )}
             >
@@ -600,7 +600,7 @@ export default function TransportSituationDetailsPage() {
                               <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400"><MoreVertical size={16} /></Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="w-32 rounded-xl">
-                              <DropdownMenuItem onClick={() => handleOpenEditModal(row.record)} className="text-xs font-bold text-[#7a9800]"><Edit2 size={14} className="mr-2"/> Edit</DropdownMenuItem>
+                              <DropdownMenuItem onClick={() => handleOpenEditModal(row.record)} className="text-xs font-bold text-[#193A7B]"><Edit2 size={14} className="mr-2"/> Edit</DropdownMenuItem>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem onClick={() => { setRecordToDelete(row.record); setIsDeleteConfirmOpen(true); }} className="text-xs font-bold text-rose-600"><Trash2 size={14} className="mr-2"/> Delete</DropdownMenuItem>
                             </DropdownMenuContent>
@@ -609,7 +609,7 @@ export default function TransportSituationDetailsPage() {
                           <span className="text-slate-300 pl-3">—</span>
                         )}
                       </TableCell>
-                      <TableCell className="font-bold text-[#7a9800] whitespace-nowrap">{row.lotNumber}</TableCell>
+                      <TableCell className="font-bold text-[#193A7B] whitespace-nowrap">{row.lotNumber}</TableCell>
                       <TableCell className="text-xs font-semibold text-slate-600 whitespace-nowrap">{row.date}</TableCell>
                       <TableCell className="text-xs font-bold text-[#2e1d52] whitespace-nowrap">{row.driverName}</TableCell>
                       <TableCell className="text-xs font-semibold text-slate-500 whitespace-nowrap">{row.plateNumber}</TableCell>
@@ -658,14 +658,14 @@ export default function TransportSituationDetailsPage() {
                             <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400"><MoreVertical size={16} /></Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-32 rounded-xl">
-                            <DropdownMenuItem onClick={() => handleOpenEditModal(row.record)} className="text-xs font-bold text-[#7a9800]"><Edit2 size={14} className="mr-2"/> Edit</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleOpenEditModal(row.record)} className="text-xs font-bold text-[#193A7B]"><Edit2 size={14} className="mr-2"/> Edit</DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={() => { setRecordToDelete(row.record); setIsDeleteConfirmOpen(true); }} className="text-xs font-bold text-rose-600"><Trash2 size={14} className="mr-2"/> Delete</DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </TableCell>
                       <TableCell className="text-xs font-semibold text-slate-600">{row.date}</TableCell>
-                      <TableCell className="text-xs font-black text-[#7a9800]">{row.amount.toLocaleString(undefined, {minimumFractionDigits: 2})} DH</TableCell>
+                      <TableCell className="text-xs font-black text-[#193A7B]">{row.amount.toLocaleString(undefined, {minimumFractionDigits: 2})} DH</TableCell>
                       <TableCell className="text-xs font-bold text-[#2e1d52]">{row.paymentType}</TableCell>
                       <TableCell className="text-xs font-semibold text-slate-600">{row.note}</TableCell>
                       <TableCell className="text-xs font-semibold text-slate-500">{row.created_at}</TableCell>
@@ -751,7 +751,7 @@ export default function TransportSituationDetailsPage() {
               <Button type="button" variant="outline" className="h-12 flex-1 rounded-xl font-bold border-slate-200 hover:bg-slate-50 text-slate-600 uppercase text-xs tracking-widest" onClick={() => setIsPaymentModalOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" disabled={isSubmitting} className="h-12 flex-1 rounded-xl font-bold bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 uppercase text-xs tracking-widest transition-all hover:scale-105 active:scale-95">
+              <Button type="submit" disabled={isSubmitting} className="h-12 flex-1 rounded-xl font-bold bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 uppercase text-xs tracking-widest transition-all hover:scale-105 active:scale-95">
                 {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Submit'}
               </Button>
             </div>

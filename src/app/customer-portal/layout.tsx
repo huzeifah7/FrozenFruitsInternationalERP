@@ -123,7 +123,7 @@ function CustomerPortalLayoutContent({ children }: { children: React.ReactNode }
             <div className="relative h-11 w-11 bg-white rounded-2xl p-1 flex items-center justify-center border border-slate-200/60 shrink-0 group-hover:scale-105 transition-transform shadow-xs">
               <img 
                 src="/FFI_main.png" 
-                alt="Export Optimum Logo" 
+                alt="Frozen Fruits Logo" 
                 className="object-contain max-h-full max-w-full"
               />
             </div>
@@ -135,11 +135,11 @@ function CustomerPortalLayoutContent({ children }: { children: React.ReactNode }
                 className="flex flex-col min-w-0"
               >
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-black uppercase text-[#0284C7] tracking-widest leading-none">OPTIMUM PORTAL</span>
+                  <span className="text-[10px] font-black uppercase text-[#0284C7] tracking-widest leading-none">FROZEN FRUITS PORTAL</span>
                   <ShieldCheck className="h-3.5 w-3.5 text-[#0284C7]" />
                 </div>
                 <span className="text-sm font-extrabold tracking-tight truncate text-slate-900 mt-0.5">
-                  Export Optimum
+                  Frozen Fruits
                 </span>
               </motion.div>
             )}
@@ -217,9 +217,9 @@ function CustomerPortalLayoutContent({ children }: { children: React.ReactNode }
               <div className="h-20 flex items-center justify-between px-6 border-b border-slate-100">
                 <div className="flex items-center gap-3">
                   <div className="relative h-9 w-9 bg-white rounded-xl p-1 flex items-center justify-center border border-slate-200 shadow-xs">
-                    <img src="/FFI_main.png" alt="Export Optimum Logo" className="object-contain max-h-full max-w-full" />
+                    <img src="/FFI_main.png" alt="Frozen Fruits Logo" className="object-contain max-h-full max-w-full" />
                   </div>
-                  <span className="text-sm font-extrabold tracking-tight truncate max-w-[140px]">Export Optimum</span>
+                  <span className="text-sm font-extrabold tracking-tight truncate max-w-[140px]">Frozen Fruits</span>
                 </div>
                 <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)} className="rounded-full h-8 w-8">
                   <X size={18} />

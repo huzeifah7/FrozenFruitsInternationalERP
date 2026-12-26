@@ -42,7 +42,7 @@ export const generateDecayCustomerSituationPDF = async ({
   };
 
   const primaryColor = [0, 0, 0]; // Black as requested
-  const headerGreen = [122, 152, 0]; // #7a9800
+  const headerGreen = [122, 152, 0]; // #193A7B
 
   // Header Section
   if (logoData) {

@@ -115,7 +115,7 @@ export default function EditLocalCustomerPage() {
   if (isFetching) {
     return (
       <div className="w-full h-screen flex flex-col items-center justify-center gap-3 bg-[#F8F9FB]">
-        <Loader2 className="h-8 w-8 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#193A7B]" />
         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Loading Customer Details...</p>
       </div>
     );
@@ -138,7 +138,7 @@ export default function EditLocalCustomerPage() {
           <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
             <span>Profile</span><span className="opacity-40">/</span>
             <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/decay/local-customers')}>Local Customers</span><span className="opacity-40">/</span>
-            <span className="text-[#7a9800]">Edit Customer</span>
+            <span className="text-[#193A7B]">Edit Customer</span>
           </div>
           <h1 className="text-2xl font-black tracking-tight text-[#2e1d52] uppercase">Local Customers</h1>
         </div>
@@ -148,11 +148,11 @@ export default function EditLocalCustomerPage() {
         
         {/* Card: Customer Information */}
         <div className="bg-white p-6 md:p-8 rounded-[1.5rem] shadow-xl shadow-slate-100/50 border border-slate-100/80 space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#7a9800]/5 rounded-bl-full -z-10" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#193A7B]/5 rounded-bl-full -z-10" />
           
           <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-            <div className="h-10 w-10 rounded-xl bg-[#7a9800]/10 flex items-center justify-center">
-              <UserCheck className="h-5 w-5 text-[#7a9800]" />
+            <div className="h-10 w-10 rounded-xl bg-[#193A7B]/10 flex items-center justify-center">
+              <UserCheck className="h-5 w-5 text-[#193A7B]" />
             </div>
             <h2 className="text-sm font-black text-[#2e1d52] uppercase tracking-[0.1em]">Customer Information</h2>
           </div>
@@ -169,7 +169,7 @@ export default function EditLocalCustomerPage() {
                 }}
                 placeholder="Enter customer name"
                 className={cn(
-                  "h-12 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#7a9800]",
+                  "h-12 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#193A7B]",
                   errors.name && "border-rose-400 focus-visible:ring-rose-200 bg-rose-50/10"
                 )} 
               />
@@ -187,7 +187,7 @@ export default function EditLocalCustomerPage() {
                 }}
                 placeholder="e.g. +1 555-0199"
                 className={cn(
-                  "h-12 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#7a9800]",
+                  "h-12 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#193A7B]",
                   errors.phone && "border-rose-400 focus-visible:ring-rose-200 bg-rose-50/10"
                 )} 
               />
@@ -201,7 +201,7 @@ export default function EditLocalCustomerPage() {
                 value={address} 
                 onChange={e => setAddress(e.target.value)}
                 placeholder="Enter customer address"
-                className="h-12 rounded-xl bg-slate-50/50 border-slate-200 font-medium text-slate-600 focus-visible:ring-[#7a9800]" 
+                className="h-12 rounded-xl bg-slate-50/50 border-slate-200 font-medium text-slate-600 focus-visible:ring-[#193A7B]" 
               />
             </div>
           </div>
@@ -212,7 +212,7 @@ export default function EditLocalCustomerPage() {
           <Button 
             type="submit" 
             disabled={isSubmitting} 
-            className="h-14 px-10 rounded-2xl bg-[#7a9800] hover:bg-[#6c8500] text-white font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-[#7a9800]/20 gap-3 transition-transform hover:scale-105 active:scale-95"
+            className="h-14 px-10 rounded-2xl bg-[#193A7B] hover:bg-[#0F2552] text-white font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-[#193A7B]/20 gap-3 transition-transform hover:scale-105 active:scale-95"
           >
             {isSubmitting ? <><Loader2 className="h-5 w-5 animate-spin" /> Updating...</> : <><Save size={18} /> Update Customer</>}
           </Button>

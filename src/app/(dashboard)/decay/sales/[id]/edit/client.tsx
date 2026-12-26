@@ -163,7 +163,7 @@ export default function EditDecaySalePage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#f3f3f3] flex items-center justify-center">
-        <Loader2 className="h-12 w-12 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-12 w-12 animate-spin text-[#193A7B]" />
       </div>
     );
   }
@@ -179,7 +179,7 @@ export default function EditDecaySalePage() {
             <span className="opacity-40">/</span>
             <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/decay/sales')}>Decay Sale</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black">Edit</span>
+            <span className="text-[#193A7B] font-black">Edit</span>
           </div>
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={() => router.push('/decay/sales')} className="rounded-full h-10 w-10 hover:bg-slate-200">
@@ -205,14 +205,14 @@ export default function EditDecaySalePage() {
                     required
                     value={date}
                     onChange={e => setDate(e.target.value)}
-                    className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#7a9800]"
+                    className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#193A7B]"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Select Decay Customer</Label>
                   <select
-                    className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#7a9800] outline-none transition-all"
+                    className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#193A7B] outline-none transition-all"
                     required
                     value={customerId}
                     onChange={e => setCustomerId(e.target.value)}
@@ -227,7 +227,7 @@ export default function EditDecaySalePage() {
                 <div className="space-y-2">
                   <Label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Select Payment Status</Label>
                   <select
-                    className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#7a9800] outline-none transition-all"
+                    className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#193A7B] outline-none transition-all"
                     value={paymentStatus}
                     onChange={e => setPaymentStatus(e.target.value)}
                   >
@@ -242,7 +242,7 @@ export default function EditDecaySalePage() {
                 <div className="space-y-2">
                   <Label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Select Currency</Label>
                   <select
-                    className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#7a9800] outline-none transition-all"
+                    className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#193A7B] outline-none transition-all"
                     value={currency}
                     onChange={e => setCurrency(e.target.value)}
                   >
@@ -256,7 +256,7 @@ export default function EditDecaySalePage() {
                 <div className="space-y-2">
                   <Label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Select Payment Method</Label>
                   <select
-                    className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#7a9800] outline-none transition-all"
+                    className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#193A7B] outline-none transition-all"
                     value={paymentMethod}
                     onChange={e => setPaymentMethod(e.target.value)}
                   >
@@ -273,7 +273,7 @@ export default function EditDecaySalePage() {
                     type="text"
                     value={note}
                     onChange={e => setNote(e.target.value)}
-                    className="h-12 rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#7a9800]"
+                    className="h-12 rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#193A7B]"
                   />
                 </div>
               </div>
@@ -281,7 +281,7 @@ export default function EditDecaySalePage() {
 
             {/* Dynamic Items Array */}
             <div className="mt-8 space-y-4">
-              <Button type="button" onClick={handleAddItem} className="h-10 w-10 bg-[#7a9800] hover:bg-[#6c8500] text-white p-0 rounded-xl shadow-lg shadow-[#7a9800]/20">
+              <Button type="button" onClick={handleAddItem} className="h-10 w-10 bg-[#193A7B] hover:bg-[#0F2552] text-white p-0 rounded-xl shadow-lg shadow-[#193A7B]/20">
                 <Plus size={20} className="stroke-[3]" />
               </Button>
 
@@ -290,7 +290,7 @@ export default function EditDecaySalePage() {
                   <div key={item.id} className="flex flex-col sm:flex-row items-center gap-3">
                     <div className="flex-1 w-full relative">
                       <select
-                        className="w-full h-12 pl-4 pr-10 rounded-xl bg-slate-50 border border-slate-100 font-bold text-slate-800 focus:ring-2 focus:ring-[#7a9800] outline-none transition-all appearance-none"
+                        className="w-full h-12 pl-4 pr-10 rounded-xl bg-slate-50 border border-slate-100 font-bold text-slate-800 focus:ring-2 focus:ring-[#193A7B] outline-none transition-all appearance-none"
                         value={item.productId}
                         onChange={e => handleItemChange(item.id, 'productId', e.target.value)}
                         required
@@ -310,13 +310,13 @@ export default function EditDecaySalePage() {
                       min="0"
                       step="0.01"
                       placeholder="Qty"
-                      className="h-12 w-full sm:w-24 rounded-xl bg-slate-50 border border-slate-100 font-bold text-slate-800 focus-visible:ring-[#7a9800]"
+                      className="h-12 w-full sm:w-24 rounded-xl bg-slate-50 border border-slate-100 font-bold text-slate-800 focus-visible:ring-[#193A7B]"
                       value={item.netWeight || ''}
                       onChange={e => handleItemChange(item.id, 'netWeight', e.target.value)}
                       required
                     />
 
-                    <div className="relative w-full sm:w-40 flex items-center h-12 rounded-xl bg-slate-50 border border-slate-100 focus-within:ring-2 focus-within:ring-[#7a9800] overflow-hidden">
+                    <div className="relative w-full sm:w-40 flex items-center h-12 rounded-xl bg-slate-50 border border-slate-100 focus-within:ring-2 focus-within:ring-[#193A7B] overflow-hidden">
                       <div className="h-full px-3 flex items-center bg-slate-100 border-r border-slate-200">
                         <span className="text-[10px] font-black uppercase text-slate-500">dh</span>
                       </div>
@@ -341,7 +341,7 @@ export default function EditDecaySalePage() {
             </div>
 
             <div className="mt-8 flex justify-end">
-              <Button type="submit" disabled={isSaving} className="h-12 px-8 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-lg shadow-[#7a9800]/20 uppercase tracking-widest text-[10px]">
+              <Button type="submit" disabled={isSaving} className="h-12 px-8 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-lg shadow-[#193A7B]/20 uppercase tracking-widest text-[10px]">
                 {isSaving ? <><Loader2 size={16} className="animate-spin mr-2" /> Saving...</> : 'Update Decay Sale'}
               </Button>
             </div>

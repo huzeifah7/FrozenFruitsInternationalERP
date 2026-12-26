@@ -468,7 +468,7 @@ export default function TransportSituationPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-[#2e1d52]/40 whitespace-nowrap cursor-pointer select-none transition-colors hover:text-[#2e1d52]",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSortTab1(field)}
       >
@@ -476,7 +476,7 @@ export default function TransportSituationPage() {
           {label}
           <ArrowUpDown className={cn(
             "h-3 w-3 transition-opacity", 
-            isActive ? "opacity-100 text-[#7a9800]" : "opacity-35"
+            isActive ? "opacity-100 text-[#193A7B]" : "opacity-35"
           )} />
         </div>
       </TableHead>
@@ -489,7 +489,7 @@ export default function TransportSituationPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-[#2e1d52]/40 whitespace-nowrap cursor-pointer select-none transition-colors hover:text-[#2e1d52]",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSortTab2(field)}
       >
@@ -497,7 +497,7 @@ export default function TransportSituationPage() {
           {label}
           <ArrowUpDown className={cn(
             "h-3 w-3 transition-opacity", 
-            isActive ? "opacity-100 text-[#7a9800]" : "opacity-35"
+            isActive ? "opacity-100 text-[#193A7B]" : "opacity-35"
           )} />
         </div>
       </TableHead>
@@ -521,7 +521,7 @@ export default function TransportSituationPage() {
           <td style="padding: 10px; border-bottom: 1px solid #eee; color: #64748b;">${row.plateNumber}</td>
           <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: center; font-weight: bold;">${row.receptionsCount}</td>
           <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: right;">${formatCurrency(row.totalAmount)}</td>
-          <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: right; color: #7a9800; font-weight: bold;">${formatCurrency(row.paidAmount)}</td>
+          <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: right; color: #193A7B; font-weight: bold;">${formatCurrency(row.paidAmount)}</td>
           <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: right; color: #e11d48; font-weight: bold;">${formatCurrency(row.openAmount)}</td>
         </tr>
       `).join('');
@@ -529,9 +529,9 @@ export default function TransportSituationPage() {
       tableRowsHtml = activeData.map((row: any) => `
         <tr>
           <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold; color: #2e1d52;">${row.driverName}</td>
-          <td style="padding: 10px; border-bottom: 1px solid #eee; color: #7a9800; font-weight: bold;">${row.lotNumber}</td>
+          <td style="padding: 10px; border-bottom: 1px solid #eee; color: #193A7B; font-weight: bold;">${row.lotNumber}</td>
           <td style="padding: 10px; border-bottom: 1px solid #eee;">${row.shiftDate}</td>
-          <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: right; font-weight: bold; color: #7a9800;">${formatCurrency(row.transportCost)}</td>
+          <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: right; font-weight: bold; color: #193A7B;">${formatCurrency(row.transportCost)}</td>
           <td style="padding: 10px; border-bottom: 1px solid #eee;">${row.origin}</td>
           <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: 500;">${row.supplierName}</td>
         </tr>
@@ -566,7 +566,7 @@ export default function TransportSituationPage() {
             </div>
             <div class="kpi">
               <div class="kpi-title">Total Payment</div>
-              <div class="kpi-value" style="color: #7a9800;">${formatCurrency(summaryKpis.totalPayment)}</div>
+              <div class="kpi-value" style="color: #193A7B;">${formatCurrency(summaryKpis.totalPayment)}</div>
             </div>
             <div class="kpi">
               <div class="kpi-title">Open Amount</div>
@@ -672,7 +672,7 @@ export default function TransportSituationPage() {
           <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">
             <span className="hover:text-slate-600 cursor-pointer" onClick={() => router.push('/procurement/transports')}>Profile</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black uppercase">Transport Situation Listing</span>
+            <span className="text-[#193A7B] font-black uppercase">Transport Situation Listing</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Transport Situation
@@ -682,14 +682,14 @@ export default function TransportSituationPage() {
         <div className="flex items-center gap-3">
           <Button 
             onClick={handleExportPDF}
-            className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+            className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95"
             title="Export to PDF"
           >
             <FileText size={20} className="stroke-[2.5]" />
           </Button>
           <Button 
             onClick={handleExportExcel}
-            className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+            className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95"
             title="Export to Excel"
           >
             <Download size={20} className="stroke-[2.5]" />
@@ -708,7 +708,7 @@ export default function TransportSituationPage() {
                 Select Driver
               </Label>
               <Select value={tempDriver} onValueChange={setTempDriver}>
-                <SelectTrigger id="driver-filter" className="h-10 rounded-xl border-slate-200 bg-[#F5F7FA] font-bold text-slate-700 text-xs focus:ring-[#7a9800] transition-all">
+                <SelectTrigger id="driver-filter" className="h-10 rounded-xl border-slate-200 bg-[#F5F7FA] font-bold text-slate-700 text-xs focus:ring-[#193A7B] transition-all">
                   <SelectValue placeholder="All Drivers" />
                 </SelectTrigger>
                 <SelectContent className="bg-white rounded-xl border-slate-100 shadow-xl max-h-60 overflow-y-auto">
@@ -731,7 +731,7 @@ export default function TransportSituationPage() {
                 <Input
                   id="start-date"
                   type="date"
-                  className="h-10 rounded-xl border-slate-200 bg-[#F5F7FA] font-bold text-slate-700 text-xs focus-visible:ring-[#7a9800] transition-all pl-10"
+                  className="h-10 rounded-xl border-slate-200 bg-[#F5F7FA] font-bold text-slate-700 text-xs focus-visible:ring-[#193A7B] transition-all pl-10"
                   value={tempDateStart}
                   onChange={e => setTempDateStart(e.target.value)}
                 />
@@ -748,7 +748,7 @@ export default function TransportSituationPage() {
                 <Input
                   id="end-date"
                   type="date"
-                  className="h-10 rounded-xl border-slate-200 bg-[#F5F7FA] font-bold text-slate-700 text-xs focus-visible:ring-[#7a9800] transition-all pl-10"
+                  className="h-10 rounded-xl border-slate-200 bg-[#F5F7FA] font-bold text-slate-700 text-xs focus-visible:ring-[#193A7B] transition-all pl-10"
                   value={tempDateEnd}
                   onChange={e => setTempDateEnd(e.target.value)}
                 />
@@ -762,7 +762,7 @@ export default function TransportSituationPage() {
           <div className="flex items-center gap-3 sm:w-auto w-full">
             <Button 
               onClick={handleFilter}
-              className="h-10 px-6 bg-[#7a9800] hover:bg-[#6c8500] text-white font-bold text-xs rounded-xl shadow-md shadow-[#7a9800]/25 transition-all hover:scale-105 active:scale-95 flex-1 md:flex-initial"
+              className="h-10 px-6 bg-[#193A7B] hover:bg-[#0F2552] text-white font-bold text-xs rounded-xl shadow-md shadow-[#193A7B]/25 transition-all hover:scale-105 active:scale-95 flex-1 md:flex-initial"
             >
               <Filter size={14} className="mr-2" /> Filter
             </Button>
@@ -788,7 +788,7 @@ export default function TransportSituationPage() {
               {loading ? '—' : formatCurrency(summaryKpis.totalCost)}
             </span>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-[#7a9800]/10 flex items-center justify-center text-[#7a9800]">
+          <div className="h-12 w-12 rounded-2xl bg-[#193A7B]/10 flex items-center justify-center text-[#193A7B]">
             <Truck size={22} className="stroke-[2.5]" />
           </div>
         </Card>
@@ -797,11 +797,11 @@ export default function TransportSituationPage() {
         <Card className="bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-100/50 p-6 flex items-center justify-between transition-all hover:scale-[1.02] duration-300">
           <div className="flex flex-col gap-1">
             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Payment</span>
-            <span className="text-2xl md:text-3xl font-black text-[#7a9800]">
+            <span className="text-2xl md:text-3xl font-black text-[#193A7B]">
               {loading ? '—' : formatCurrency(summaryKpis.totalPayment)}
             </span>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-[#7a9800]/10 flex items-center justify-center text-[#7a9800]">
+          <div className="h-12 w-12 rounded-2xl bg-[#193A7B]/10 flex items-center justify-center text-[#193A7B]">
             <DollarSign size={22} className="stroke-[2.5]" />
           </div>
         </Card>
@@ -861,7 +861,7 @@ export default function TransportSituationPage() {
                 <Input
                   type="text"
                   placeholder="Search by driver name or plate..."
-                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-semibold placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
+                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-semibold placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
                   value={tab1Search}
                   onChange={e => setTab1Search(e.target.value)}
                 />
@@ -869,7 +869,7 @@ export default function TransportSituationPage() {
                 <Input
                   type="text"
                   placeholder="Search by driver, lot, origin, supplier..."
-                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-semibold placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
+                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-semibold placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
                   value={tab2Search}
                   onChange={e => setTab2Search(e.target.value)}
                 />
@@ -891,7 +891,7 @@ export default function TransportSituationPage() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -972,7 +972,7 @@ export default function TransportSituationPage() {
                     <TableRow>
                       <TableCell colSpan={6} className="h-64 text-center">
                         <div className="flex flex-col items-center justify-center gap-3">
-                          <Loader2 className="h-8 w-8 animate-spin text-[#7a9800]" />
+                          <Loader2 className="h-8 w-8 animate-spin text-[#193A7B]" />
                           <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Loading aggregates...</p>
                         </div>
                       </TableCell>
@@ -995,7 +995,7 @@ export default function TransportSituationPage() {
                           <TableCell className={cn(densityPaddingClass)}>
                             <button
                               onClick={() => handleDriverClick(row.driverName)}
-                              className="font-bold text-[#7a9800] hover:text-[#6c8500] text-left hover:underline focus:outline-none flex items-center gap-2"
+                              className="font-bold text-[#193A7B] hover:text-[#0F2552] text-left hover:underline focus:outline-none flex items-center gap-2"
                             >
                               <User size={14} className="opacity-60" />
                               {row.driverName}
@@ -1026,7 +1026,7 @@ export default function TransportSituationPage() {
 
                         {/* Paid Amount */}
                         {tab1Columns.paidAmount && (
-                          <TableCell className={cn("font-black text-[#7a9800]", densityPaddingClass)}>
+                          <TableCell className={cn("font-black text-[#193A7B]", densityPaddingClass)}>
                             {formatCurrency(row.paidAmount)}
                           </TableCell>
                         )}
@@ -1062,7 +1062,7 @@ export default function TransportSituationPage() {
                     <TableRow>
                       <TableCell colSpan={6} className="h-64 text-center">
                         <div className="flex flex-col items-center justify-center gap-3">
-                          <Loader2 className="h-8 w-8 animate-spin text-[#7a9800]" />
+                          <Loader2 className="h-8 w-8 animate-spin text-[#193A7B]" />
                           <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Loading shift logs...</p>
                         </div>
                       </TableCell>
@@ -1092,7 +1092,7 @@ export default function TransportSituationPage() {
                           <TableCell className={cn(densityPaddingClass)}>
                             <Link 
                               href={`/raw-material-pricing/${row.id}/edit`}
-                              className="font-black text-[#7a9800] hover:text-[#6c8500] hover:underline"
+                              className="font-black text-[#193A7B] hover:text-[#0F2552] hover:underline"
                             >
                               {row.lotNumber}
                             </Link>
@@ -1108,7 +1108,7 @@ export default function TransportSituationPage() {
 
                         {/* Transport Cost */}
                         {tab2Columns.transportCost && (
-                          <TableCell className={cn("font-black text-[#7a9800]", densityPaddingClass)}>
+                          <TableCell className={cn("font-black text-[#193A7B]", densityPaddingClass)}>
                             {formatCurrency(row.transportCost)}
                           </TableCell>
                         )}
@@ -1160,7 +1160,7 @@ export default function TransportSituationPage() {
                         className={cn(
                           "h-8 w-8 rounded-lg font-black text-[10px] p-0 flex items-center justify-center transition-all duration-200",
                           isActive 
-                            ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20 scale-105" 
+                            ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20 scale-105" 
                             : "bg-transparent text-slate-600 hover:bg-slate-100"
                         )}
                       >
@@ -1202,7 +1202,7 @@ export default function TransportSituationPage() {
                         className={cn(
                           "h-8 w-8 rounded-lg font-black text-[10px] p-0 flex items-center justify-center transition-all duration-200",
                           isActive 
-                            ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20 scale-105" 
+                            ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20 scale-105" 
                             : "bg-transparent text-slate-600 hover:bg-slate-100"
                         )}
                       >

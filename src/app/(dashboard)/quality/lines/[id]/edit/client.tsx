@@ -75,9 +75,11 @@ const certificateSchema = z.object({
 const processingLineSchema = z.object({
   title: z.string().min(2, "Title is required"),
   gpsLocation: z.string().min(2, "GPS location is required"),
-  locationTag: z.string().max(5, "Tag must be 5 chars or less").optional(),
+  locationTag: z.string().max(10, "Tag must be 10 chars or less").optional(),
+  farmTag: z.string().max(10, "Tag must be 10 chars or less").optional(),
   stationNumber: z.coerce.number().min(1, "Station number is required"),
   description: z.string().optional(),
+  onssaNumber: z.string().optional(),
   exportatorNumber: z.string().optional(),
   certificates: z.array(certificateSchema).default([]),
 });
@@ -86,7 +88,8 @@ type ProcessingLineFormValues = z.infer<typeof processingLineSchema>;
 
 export default function EditProcessingLinePage() {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams<{ id: string }>();
+  const lineId = params?.id;
   const db = useFirestore();
   const storage = useStorage();
   const { user } = useUser();
@@ -101,18 +104,20 @@ export default function EditProcessingLinePage() {
       title: '',
       gpsLocation: '',
       locationTag: '',
+      farmTag: '',
+      onssaNumber: '',
       exportatorNumber: '',
       stationNumber: 1,
       description: '',
-      certificates: [{ fileName: '', fileUrl: '', fileType: 'Other document', expiryDate: '', note: '' }],
+      certificates: [],
     }
   });
 
   useEffect(() => {
     const fetchLine = async () => {
-      if (!db || !params.id) return;
+      if (!db || !lineId) return;
       try {
-        const docRef = doc(db, 'processing_lines', params.id as string);
+        const docRef = doc(db, 'processing_lines', lineId);
         const docSnap = await getDoc(docRef);
         if (docSnap.exists()) {
           const data = docSnap.data();
@@ -120,10 +125,12 @@ export default function EditProcessingLinePage() {
             title: data.title || '',
             gpsLocation: data.gpsLocation || '',
             locationTag: data.locationTag || '',
+            farmTag: data.farmTag || '',
+            onssaNumber: data.onssaNumber || '',
             exportatorNumber: data.exportatorNumber || '',
             stationNumber: data.stationNumber || 1,
             description: data.description || '',
-            certificates: data.certificates?.length ? data.certificates : [{ fileName: '', fileUrl: '', fileType: 'Other document', expiryDate: '', note: '' }]
+            certificates: data.certificates?.length ? data.certificates : []
           });
         }
       } catch (e) {
@@ -133,7 +140,7 @@ export default function EditProcessingLinePage() {
       }
     };
     fetchLine();
-  }, [db, params.id, form, toast]);
+  }, [db, lineId, form, toast]);
 
   const { fields, append, remove } = useFieldArray({
     control: form.control,
@@ -173,16 +180,18 @@ export default function EditProcessingLinePage() {
   };
 
   const onSubmit = async (values: ProcessingLineFormValues) => {
-    if (!db || !user || !params.id) return;
+    if (!db || !user || !lineId) return;
     setLoading(true);
     try {
       const data = {
         ...values,
+        locationTag: (values.locationTag || '').trim().toUpperCase(),
+        farmTag: (values.farmTag || '').trim().toUpperCase(),
         updatedAt: serverTimestamp(),
         updatedBy: user.uid,
       };
 
-      await updateDoc(doc(db, 'processing_lines', params.id as string), data);
+      await updateDoc(doc(db, 'processing_lines', lineId), data);
 
       toast({
         title: "Success",
@@ -277,12 +286,12 @@ export default function EditProcessingLinePage() {
             </div>
             <div className="space-y-3">
               <Label className="text-xs font-bold text-emerald-600 uppercase tracking-tighter flex items-center gap-2">
-                <Activity size={14} /> Location Tag (Optional)
+                <Activity size={14} /> Location Tag
               </Label>
               <Input 
                 {...form.register('locationTag')} 
                 error={!!form.formState.errors.locationTag}
-                placeholder="e.g. BFY" 
+                placeholder="e.g. BFY, MB" 
                 className="h-12 rounded-2xl border-emerald-100 bg-emerald-50/30 focus:bg-white font-black text-emerald-700 placeholder:text-emerald-200 uppercase" 
               />
               <FieldError message={form.formState.errors.locationTag?.message} />
@@ -290,7 +299,31 @@ export default function EditProcessingLinePage() {
             </div>
             <div className="space-y-3">
               <Label className="text-xs font-bold text-primary/70 uppercase tracking-tighter flex items-center gap-2">
-                <FileText size={14} /> Exportator Number (Optional)
+                <Hash size={14} /> Farm Tag
+              </Label>
+              <Input 
+                {...form.register('farmTag')} 
+                error={!!form.formState.errors.farmTag}
+                placeholder="e.g. A01" 
+                className="h-12 rounded-2xl border-primary/10 bg-muted/20 focus:bg-white font-black text-primary uppercase" 
+              />
+              <FieldError message={form.formState.errors.farmTag?.message} />
+            </div>
+            <div className="space-y-3">
+              <Label className="text-xs font-bold text-primary/70 uppercase tracking-tighter flex items-center gap-2">
+                <FileText size={14} /> N ONSSA
+              </Label>
+              <Input 
+                {...form.register('onssaNumber')} 
+                error={!!form.formState.errors.onssaNumber}
+                placeholder="e.g. ONSSA-123" 
+                className="h-12 rounded-2xl border-primary/10 bg-muted/20 focus:bg-white font-medium" 
+              />
+              <FieldError message={form.formState.errors.onssaNumber?.message} />
+            </div>
+            <div className="space-y-3">
+              <Label className="text-xs font-bold text-primary/70 uppercase tracking-tighter flex items-center gap-2">
+                <FileText size={14} /> N° Exportateur
               </Label>
               <Input 
                 {...form.register('exportatorNumber')} 
@@ -431,6 +464,7 @@ export default function EditProcessingLinePage() {
                       </td>
                       <td className="p-4 px-6 text-center">
                         <Button 
+                          type="button"
                           variant="ghost" 
                           size="icon" 
                           onClick={() => remove(index)}

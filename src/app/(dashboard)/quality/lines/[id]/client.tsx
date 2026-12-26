@@ -48,6 +48,7 @@ interface ProcessingLine {
   stationNumber: number;
   exportatorNumber?: string;
   locationTag?: string;
+  farmTag?: string;
   description?: string;
   certificates: Certificate[];
   createdAt: any;
@@ -56,7 +57,8 @@ interface ProcessingLine {
 }
 
 export default function ViewProcessingLinePage() {
-  const params = useParams();
+  const params = useParams<{ id: string }>();
+  const lineId = params?.id;
   const router = useRouter();
   const db = useFirestore();
   const [loading, setLoading] = useState(true);
@@ -65,9 +67,9 @@ export default function ViewProcessingLinePage() {
   const [creatorName, setCreatorName] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!db || !params.id) return;
+    if (!db || !lineId) return;
 
-    const docRef = doc(db, 'processing_lines', params.id as string);
+    const docRef = doc(db, 'processing_lines', lineId);
     
     const unsubscribe = onSnapshot(docRef, async (docSnap) => {
       if (docSnap.exists()) {
@@ -102,7 +104,7 @@ export default function ViewProcessingLinePage() {
     });
 
     return () => unsubscribe();
-  }, [db, params.id]);
+  }, [db, lineId]);
 
   const handleDownload = (url: string, fileName: string) => {
     window.open(url, '_blank');
@@ -199,6 +201,10 @@ export default function ViewProcessingLinePage() {
           <div className="space-y-1">
             <Label value="Location Tag" icon={<Activity size={14} />} />
             <p className="text-xl font-black text-emerald-600">{data.locationTag || 'N/A'}</p>
+          </div>
+          <div className="space-y-1">
+            <Label value="Farm Tag" icon={<Hash size={14} />} />
+            <p className="text-xl font-black text-primary">{data.farmTag || 'N/A'}</p>
           </div>
           <div className="space-y-1">
             <Label value="Exportator Number" icon={<Hash size={14} />} />

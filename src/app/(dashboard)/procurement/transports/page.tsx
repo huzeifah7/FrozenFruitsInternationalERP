@@ -341,7 +341,7 @@ export default function TransportsPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 whitespace-nowrap cursor-pointer select-none transition-colors hover:text-primary",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSort(field)}
       >
@@ -349,7 +349,7 @@ export default function TransportsPage() {
           {label}
           <ArrowUpDown className={cn(
             "h-3 w-3 transition-opacity", 
-            isActive ? "opacity-100 text-[#7a9800]" : "opacity-35"
+            isActive ? "opacity-100 text-[#193A7B]" : "opacity-35"
           )} />
         </div>
       </TableHead>
@@ -375,7 +375,7 @@ export default function TransportsPage() {
           <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">
             <span className="hover:text-slate-600 cursor-pointer">Profile</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black uppercase">Transports List</span>
+            <span className="text-[#193A7B] font-black uppercase">Transports List</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Transports List
@@ -389,7 +389,7 @@ export default function TransportsPage() {
                 resetForm();
                 setIsAddModalOpen(true);
               }}
-              className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+              className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95"
             >
               <Plus size={20} className="stroke-[3]" />
             </Button>
@@ -409,7 +409,7 @@ export default function TransportsPage() {
               <Input
                 type="text"
                 placeholder="Search by driver, phone, plate..."
-                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
+                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
               />
@@ -430,7 +430,7 @@ export default function TransportsPage() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -498,7 +498,7 @@ export default function TransportsPage() {
                   <TableRow>
                     <TableCell colSpan={7} className="h-64 text-center">
                       <div className="flex flex-col items-center justify-center gap-3">
-                        <Loader2 className="h-8 w-8 animate-spin text-[#7a9800]" />
+                        <Loader2 className="h-8 w-8 animate-spin text-[#193A7B]" />
                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Loading Transports...</p>
                       </div>
                     </TableCell>
@@ -565,7 +565,7 @@ export default function TransportsPage() {
                       {/* Plate Number */}
                       {visibleColumns.plateNumber && (
                         <TableCell className={cn(densityPaddingClass)}>
-                          <span className="font-black text-[#7a9800] bg-[#7a9800]/5 px-2.5 py-1 rounded-lg border border-[#7a9800]/10 tracking-widest text-[11px] uppercase">
+                          <span className="font-black text-[#193A7B] bg-[#193A7B]/5 px-2.5 py-1 rounded-lg border border-[#193A7B]/10 tracking-widest text-[11px] uppercase">
                             {record.plateNumber}
                           </span>
                         </TableCell>
@@ -633,7 +633,7 @@ export default function TransportsPage() {
                     className={cn(
                       "h-8 w-8 rounded-lg font-black text-[10px] p-0 flex items-center justify-center transition-all duration-200",
                       isActive 
-                        ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20 scale-105" 
+                        ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20 scale-105" 
                         : "bg-transparent text-slate-600 hover:bg-slate-100"
                     )}
                   >
@@ -676,7 +676,7 @@ export default function TransportsPage() {
                   id="driverName"
                   placeholder="Enter full driver name..."
                   className={cn(
-                    "h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#7a9800] pl-10",
+                    "h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#193A7B] pl-10",
                     errors.driverName && "ring-2 ring-rose-500"
                   )}
                   value={driverName}
@@ -695,7 +695,7 @@ export default function TransportsPage() {
                   id="phone"
                   placeholder="+212 600 000 000"
                   className={cn(
-                    "h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#7a9800] pl-10",
+                    "h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#193A7B] pl-10",
                     errors.phone && "ring-2 ring-rose-500"
                   )}
                   value={phone}
@@ -714,7 +714,7 @@ export default function TransportsPage() {
                   id="plateNumber"
                   placeholder="e.g. 12345-A-6"
                   className={cn(
-                    "h-12 rounded-xl bg-slate-50 border-none font-black text-slate-800 tracking-wider focus-visible:ring-[#7a9800] pl-10 uppercase",
+                    "h-12 rounded-xl bg-slate-50 border-none font-black text-slate-800 tracking-wider focus-visible:ring-[#193A7B] pl-10 uppercase",
                     errors.plateNumber && "ring-2 ring-rose-500"
                   )}
                   value={plateNumber}
@@ -732,7 +732,7 @@ export default function TransportsPage() {
                 <Textarea
                   id="note"
                   placeholder="Enter remarks, dispatch assignments, or license notes..."
-                  className="rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#7a9800] pl-10 min-h-[100px] resize-none"
+                  className="rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#193A7B] pl-10 min-h-[100px] resize-none"
                   value={note}
                   onChange={e => setNote(e.target.value)}
                 />
@@ -744,7 +744,7 @@ export default function TransportsPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-12 px-12 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-lg shadow-[#7a9800]/20 uppercase tracking-widest text-xs min-w-[160px]"
+                className="h-12 px-12 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-lg shadow-[#193A7B]/20 uppercase tracking-widest text-xs min-w-[160px]"
               >
                 {isSubmitting ? (
                   <>
@@ -779,7 +779,7 @@ export default function TransportsPage() {
                   id="editDriverName"
                   placeholder="Enter full driver name..."
                   className={cn(
-                    "h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#7a9800] pl-10",
+                    "h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#193A7B] pl-10",
                     errors.driverName && "ring-2 ring-rose-500"
                   )}
                   value={driverName}
@@ -798,7 +798,7 @@ export default function TransportsPage() {
                   id="editPhone"
                   placeholder="+212 600 000 000"
                   className={cn(
-                    "h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#7a9800] pl-10",
+                    "h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#193A7B] pl-10",
                     errors.phone && "ring-2 ring-rose-500"
                   )}
                   value={phone}
@@ -817,7 +817,7 @@ export default function TransportsPage() {
                   id="editPlateNumber"
                   placeholder="e.g. 12345-A-6"
                   className={cn(
-                    "h-12 rounded-xl bg-slate-50 border-none font-black text-slate-800 tracking-wider focus-visible:ring-[#7a9800] pl-10 uppercase",
+                    "h-12 rounded-xl bg-slate-50 border-none font-black text-slate-800 tracking-wider focus-visible:ring-[#193A7B] pl-10 uppercase",
                     errors.plateNumber && "ring-2 ring-rose-500"
                   )}
                   value={plateNumber}
@@ -835,7 +835,7 @@ export default function TransportsPage() {
                 <Textarea
                   id="editNote"
                   placeholder="Enter remarks, dispatch assignments, or license notes..."
-                  className="rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#7a9800] pl-10 min-h-[100px] resize-none"
+                  className="rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#193A7B] pl-10 min-h-[100px] resize-none"
                   value={note}
                   onChange={e => setNote(e.target.value)}
                 />
@@ -847,7 +847,7 @@ export default function TransportsPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-12 px-12 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-lg shadow-[#7a9800]/20 uppercase tracking-widest text-xs min-w-[160px]"
+                className="h-12 px-12 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-lg shadow-[#193A7B]/20 uppercase tracking-widest text-xs min-w-[160px]"
               >
                 {isSubmitting ? (
                   <>

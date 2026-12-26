@@ -216,7 +216,7 @@ export default function CustomerDetailsPage() {
       render: (row: any) => (
         <span 
           onClick={() => router.push(`/finance/invoices/payment/${row.id}`)}
-          className="font-bold text-[#2e1d52] hover:text-[#7a9800] transition-colors cursor-pointer underline"
+          className="font-bold text-[#2e1d52] hover:text-[#193A7B] transition-colors cursor-pointer underline"
         >
           {safeText(row.invoice_number || row.invoiceNumber)}
         </span>
@@ -272,7 +272,7 @@ export default function CustomerDetailsPage() {
       accessorKey: 'paid',
       align: 'right' as const,
       render: (row: any) => (
-        <span className="font-bold text-[#7a9800]">{money(row.paidAmount || row.paid_amount || row.paid, row.currency?.symbol || '')}</span>
+        <span className="font-bold text-[#193A7B]">{money(row.paidAmount || row.paid_amount || row.paid, row.currency?.symbol || '')}</span>
       )
     },
     { 
@@ -302,7 +302,7 @@ export default function CustomerDetailsPage() {
       accessorKey: 'payment_amount',
       align: 'right' as const,
       render: (row: any) => (
-        <span className="font-bold text-[#7a9800]">{money(row.payment_amount || (row.amountMAD ? row.amount : undefined) || row.amount, row.currency?.symbol || '')}</span>
+        <span className="font-bold text-[#193A7B]">{money(row.payment_amount || (row.amountMAD ? row.amount : undefined) || row.amount, row.currency?.symbol || '')}</span>
       )
     },
     { header: 'Exchange Date', accessorKey: 'exchange_date', render: (row: any) => safeText(row.exchange_date || row.exchangeDate) },
@@ -362,7 +362,7 @@ export default function CustomerDetailsPage() {
 
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-40 gap-4">
-          <Loader2 className="h-12 w-12 text-[#7a9800] animate-spin" />
+          <Loader2 className="h-12 w-12 text-[#193A7B] animate-spin" />
           <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Customer Data...</p>
         </div>
       ) : (
@@ -404,7 +404,7 @@ export default function CustomerDetailsPage() {
             <ERPStatisticCard
               title="Total Paid"
               value={money(overview?.total_paid)}
-              icon={<CreditCard className="text-[#7a9800]" size={18} />}
+              icon={<CreditCard className="text-[#193A7B]" size={18} />}
               description="Total payments received"
             />
             <ERPStatisticCard

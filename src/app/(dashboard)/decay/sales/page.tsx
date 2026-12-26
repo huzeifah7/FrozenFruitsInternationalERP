@@ -290,13 +290,13 @@ export default function DecaySalesPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 cursor-pointer select-none transition-colors hover:text-primary whitespace-nowrap",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSort(field)}
       >
         <div className="flex items-center gap-1.5">
           {label}
-          <ArrowUpDown className={cn("h-3 w-3 transition-opacity", isActive ? "opacity-100 text-[#7a9800]" : "opacity-35")} />
+          <ArrowUpDown className={cn("h-3 w-3 transition-opacity", isActive ? "opacity-100 text-[#193A7B]" : "opacity-35")} />
         </div>
       </TableHead>
     );
@@ -422,7 +422,7 @@ export default function DecaySalesPage() {
           <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">
             <span className="hover:text-slate-600 cursor-pointer">Profile</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black">Decay Sale</span>
+            <span className="text-[#193A7B] font-black">Decay Sale</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Decay Sale
@@ -432,7 +432,7 @@ export default function DecaySalesPage() {
         <div>
           <Button 
             variant="outline"
-            className="h-12 px-6 bg-white border-slate-200 text-[#7a9800] hover:text-white hover:bg-[#7a9800] rounded-xl font-bold uppercase tracking-wider flex items-center gap-2 transition-all"
+            className="h-12 px-6 bg-white border-slate-200 text-[#193A7B] hover:text-white hover:bg-[#193A7B] rounded-xl font-bold uppercase tracking-wider flex items-center gap-2 transition-all"
             onClick={handleExportExcel}
           >
             <Download size={16} /> Export Report
@@ -443,8 +443,8 @@ export default function DecaySalesPage() {
       {/* Filters Section */}
       <div className="max-w-[1600px] mx-auto mb-8 bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80">
         <div className="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
-          <div className="h-8 w-8 rounded-lg bg-[#7a9800]/10 flex items-center justify-center">
-            <Filter className="h-4 w-4 text-[#7a9800]" />
+          <div className="h-8 w-8 rounded-lg bg-[#193A7B]/10 flex items-center justify-center">
+            <Filter className="h-4 w-4 text-[#193A7B]" />
           </div>
           <h2 className="text-xs font-black text-[#2e1d52] uppercase tracking-[0.1em]">Filter Section</h2>
         </div>
@@ -455,7 +455,7 @@ export default function DecaySalesPage() {
               type="date"
               value={startDate}
               onChange={e => setStartDate(e.target.value)}
-              className="h-11 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#7a9800]"
+              className="h-11 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#193A7B]"
             />
           </div>
           <div className="space-y-1.5">
@@ -464,19 +464,19 @@ export default function DecaySalesPage() {
               type="date"
               value={endDate}
               onChange={e => setEndDate(e.target.value)}
-              className="h-11 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#7a9800]"
+              className="h-11 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#193A7B]"
             />
           </div>
           <div className="flex gap-3 md:col-span-2">
             <Button
-              className="h-11 flex-1 bg-[#7a9800] hover:bg-[#6c8500] text-white rounded-xl font-bold uppercase text-[10px] tracking-widest gap-2 shadow-lg shadow-[#7a9800]/10"
+              className="h-11 flex-1 bg-[#193A7B] hover:bg-[#0F2552] text-white rounded-xl font-bold uppercase text-[10px] tracking-widest gap-2 shadow-lg shadow-[#193A7B]/10"
               onClick={() => {}}
             >
               <Filter size={14} /> Filter
             </Button>
             <Button
               variant="outline"
-              className="h-11 flex-1 border-[#7a9800] text-[#7a9800] hover:bg-slate-50 rounded-xl font-bold uppercase text-[10px] tracking-widest gap-2"
+              className="h-11 flex-1 border-[#193A7B] text-[#193A7B] hover:bg-slate-50 rounded-xl font-bold uppercase text-[10px] tracking-widest gap-2"
               onClick={() => {
                 setStartDate('');
                 setEndDate('');
@@ -494,22 +494,22 @@ export default function DecaySalesPage() {
         
         {/* Average Price */}
         <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center justify-between relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-20 h-20 bg-[#7a9800]/5 rounded-bl-full -z-10" />
+          <div className="absolute top-0 right-0 w-20 h-20 bg-[#193A7B]/5 rounded-bl-full -z-10" />
           <div className="space-y-1">
             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Average Price</span>
             <div className="text-xl font-black text-[#2e1d52]">{isLoading ? '—' : kpis.averagePrice.toLocaleString(undefined, { maximumFractionDigits: 2 })} <span className="text-xs text-slate-400 font-bold">dh/KG</span></div>
           </div>
-          <div className="h-11 w-11 rounded-2xl bg-[#7a9800]/10 flex items-center justify-center text-[#7a9800]"><TrendingUp size={20} /></div>
+          <div className="h-11 w-11 rounded-2xl bg-[#193A7B]/10 flex items-center justify-center text-[#193A7B]"><TrendingUp size={20} /></div>
         </div>
 
         {/* Total Sales */}
         <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center justify-between relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-20 h-20 bg-[#7a9800]/5 rounded-bl-full -z-10" />
+          <div className="absolute top-0 right-0 w-20 h-20 bg-[#193A7B]/5 rounded-bl-full -z-10" />
           <div className="space-y-1">
             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Sales</span>
             <div className="text-xl font-black text-[#2e1d52]">{isLoading ? '—' : kpis.totalSales.toLocaleString(undefined, { maximumFractionDigits: 2 })} <span className="text-xs text-slate-400 font-bold">dh</span></div>
           </div>
-          <div className="h-11 w-11 rounded-2xl bg-[#7a9800]/10 flex items-center justify-center text-[#7a9800]"><DollarSign size={20} /></div>
+          <div className="h-11 w-11 rounded-2xl bg-[#193A7B]/10 flex items-center justify-center text-[#193A7B]"><DollarSign size={20} /></div>
         </div>
 
         {/* Total Quantity */}
@@ -552,13 +552,13 @@ export default function DecaySalesPage() {
         }} className="space-y-6">
           
           <TabsList className="bg-slate-100 p-1.5 rounded-2xl border border-slate-200 flex flex-wrap gap-1 max-w-lg">
-            <TabsTrigger value="by-date" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#7a9800] data-[state=active]:shadow-md">
+            <TabsTrigger value="by-date" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#193A7B] data-[state=active]:shadow-md">
               Sales by Date
             </TabsTrigger>
-            <TabsTrigger value="by-customer" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#7a9800] data-[state=active]:shadow-md">
+            <TabsTrigger value="by-customer" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#193A7B] data-[state=active]:shadow-md">
               Sales by Customer
             </TabsTrigger>
-            <TabsTrigger value="all-sales" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#7a9800] data-[state=active]:shadow-md">
+            <TabsTrigger value="all-sales" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#193A7B] data-[state=active]:shadow-md">
               Decay Sales
             </TabsTrigger>
           </TabsList>
@@ -572,7 +572,7 @@ export default function DecaySalesPage() {
                 <Input
                   type="text"
                   placeholder="Search in view..."
-                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-medium text-xs w-full shadow-sm"
+                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-medium text-xs w-full shadow-sm"
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
                 />
@@ -587,7 +587,7 @@ export default function DecaySalesPage() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                      <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                      <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -619,7 +619,7 @@ export default function DecaySalesPage() {
                     </TableHeader>
                     <TableBody>
                       {isLoading ? (
-                        <TableRow><TableCell colSpan={4} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#7a9800] mx-auto" /></TableCell></TableRow>
+                        <TableRow><TableCell colSpan={4} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#193A7B] mx-auto" /></TableCell></TableRow>
                       ) : paginatedList.length === 0 ? (
                         <TableRow><TableCell colSpan={4} className="h-64 text-center text-slate-400 font-bold uppercase tracking-wider text-[10px]">No records found</TableCell></TableRow>
                       ) : (
@@ -627,9 +627,9 @@ export default function DecaySalesPage() {
                           <TableRow key={row.date} onClick={() => router.push(`/decay/sales/date/${row.date}`)} className="hover:bg-slate-50/50 transition-all border-b border-slate-100 last:border-none cursor-pointer group">
                             <TableCell className={cn("font-bold text-slate-600", densityPaddingClass)}>{row.date}</TableCell>
                             <TableCell className={cn("font-black text-[#2e1d52]", densityPaddingClass)}>{row.quantity.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">KG</span></TableCell>
-                            <TableCell className={cn("font-black text-[#7a9800]", densityPaddingClass)}>{row.totalAmount.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">dh</span></TableCell>
+                            <TableCell className={cn("font-black text-[#193A7B]", densityPaddingClass)}>{row.totalAmount.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">dh</span></TableCell>
                             <TableCell className={cn(densityPaddingClass)}>
-                              <Button variant="ghost" size="sm" className="h-8 text-[#7a9800] hover:bg-[#7a9800]/5 font-black text-[10px] uppercase rounded-lg">View Details</Button>
+                              <Button variant="ghost" size="sm" className="h-8 text-[#193A7B] hover:bg-[#193A7B]/5 font-black text-[10px] uppercase rounded-lg">View Details</Button>
                             </TableCell>
                           </TableRow>
                         ))
@@ -652,7 +652,7 @@ export default function DecaySalesPage() {
                     </TableHeader>
                     <TableBody>
                       {isLoading ? (
-                        <TableRow><TableCell colSpan={6} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#7a9800] mx-auto" /></TableCell></TableRow>
+                        <TableRow><TableCell colSpan={6} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#193A7B] mx-auto" /></TableCell></TableRow>
                       ) : paginatedList.length === 0 ? (
                         <TableRow><TableCell colSpan={6} className="h-64 text-center text-slate-400 font-bold uppercase tracking-wider text-[10px]">No records found</TableCell></TableRow>
                       ) : (
@@ -664,7 +664,7 @@ export default function DecaySalesPage() {
                             <TableCell className={cn("font-black text-rose-600", densityPaddingClass)}>{row.openAmount.toLocaleString()} <span className="text-[9px] text-rose-400 font-bold uppercase">dh</span></TableCell>
                             <TableCell className={cn("font-black text-slate-600", densityPaddingClass)}>{row.quantity.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">KG</span></TableCell>
                             <TableCell className={cn(densityPaddingClass)}>
-                              <Button variant="ghost" size="sm" className="h-8 text-[#7a9800] hover:bg-[#7a9800]/5 font-black text-[10px] uppercase rounded-lg">Situation</Button>
+                              <Button variant="ghost" size="sm" className="h-8 text-[#193A7B] hover:bg-[#193A7B]/5 font-black text-[10px] uppercase rounded-lg">Situation</Button>
                             </TableCell>
                           </TableRow>
                         ))
@@ -690,7 +690,7 @@ export default function DecaySalesPage() {
                     </TableHeader>
                     <TableBody>
                       {isLoading ? (
-                        <TableRow><TableCell colSpan={9} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#7a9800] mx-auto" /></TableCell></TableRow>
+                        <TableRow><TableCell colSpan={9} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#193A7B] mx-auto" /></TableCell></TableRow>
                       ) : paginatedList.length === 0 ? (
                         <TableRow><TableCell colSpan={9} className="h-64 text-center text-slate-400 font-bold uppercase tracking-wider text-[10px]">No records found</TableCell></TableRow>
                       ) : (
@@ -729,7 +729,7 @@ export default function DecaySalesPage() {
                               </DropdownMenu>
                             </TableCell>
                             <TableCell 
-                              className={cn("font-bold text-slate-700 whitespace-nowrap cursor-pointer hover:text-[#7a9800] hover:underline decoration-2", densityPaddingClass)}
+                              className={cn("font-bold text-slate-700 whitespace-nowrap cursor-pointer hover:text-[#193A7B] hover:underline decoration-2", densityPaddingClass)}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 router.push(`/decay/sales/${row.id}`);
@@ -738,7 +738,7 @@ export default function DecaySalesPage() {
                               {row.invoiceNumber}
                             </TableCell>
                             <TableCell 
-                              className={cn("font-bold text-slate-600 whitespace-nowrap cursor-pointer hover:text-[#7a9800] hover:underline decoration-2", densityPaddingClass)}
+                              className={cn("font-bold text-slate-600 whitespace-nowrap cursor-pointer hover:text-[#193A7B] hover:underline decoration-2", densityPaddingClass)}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 router.push(`/decay/loading/${row.id}/edit`);
@@ -749,7 +749,7 @@ export default function DecaySalesPage() {
                             <TableCell className={cn("font-black text-[#2e1d52] whitespace-nowrap", densityPaddingClass)}>{row.customerName}</TableCell>
                             <TableCell className={cn("font-black text-slate-700 whitespace-nowrap", densityPaddingClass)}>{row.totalQuantity.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">KG</span></TableCell>
                             <TableCell className={cn("font-black text-slate-600 whitespace-nowrap", densityPaddingClass)}>{row.price.toLocaleString(undefined, { maximumFractionDigits: 2 })} <span className="text-[9px] text-slate-400 font-bold uppercase">dh/KG</span></TableCell>
-                            <TableCell className={cn("font-black text-[#7a9800] whitespace-nowrap", densityPaddingClass)}>{row.totalAmount.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">dh</span></TableCell>
+                            <TableCell className={cn("font-black text-[#193A7B] whitespace-nowrap", densityPaddingClass)}>{row.totalAmount.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">dh</span></TableCell>
                             <TableCell className={cn("font-bold text-slate-500 whitespace-nowrap", densityPaddingClass)}>{row.paymentMethod}</TableCell>
                             <TableCell className={cn("font-medium text-slate-500 whitespace-nowrap", densityPaddingClass)}>
                               {row.created_by?.split('@')[0] || row.created_by}
@@ -788,7 +788,7 @@ export default function DecaySalesPage() {
                       className={cn(
                         "h-8 w-8 rounded-lg font-black text-[10px] p-0 flex items-center justify-center transition-all duration-200",
                         isActive 
-                          ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20 scale-105" 
+                          ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20 scale-105" 
                           : "bg-transparent text-slate-600 hover:bg-slate-100"
                       )}
                     >

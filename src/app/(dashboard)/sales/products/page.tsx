@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import useRouter from 'next/navigation';
-import { useRouter as useNextRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { 
   useCollection, 
@@ -59,7 +58,7 @@ import { generateProductPDF } from '@/lib/export-product-pdf';
 export default function SalesProductsListPage() {
   const db = useFirestore();
   const { user } = useUser();
-  const router = useNextRouter();
+  const router = useRouter();
   const { toast } = useToast();
   const { canAdd, canDelete } = usePermissions('sales.products');
 

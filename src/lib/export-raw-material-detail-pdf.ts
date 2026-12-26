@@ -1,90 +1,212 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { format } from 'date-fns';
+import {
+  cleanLotCodeForPrint,
+  computeReceptionAggregates,
+  getProductDisplayName,
+} from '@/lib/raw-material-logic';
 
 export interface RawMaterialDetailData {
   lotNumber: string;
   dateTime: string;
+  shift?: string;
+  shiftDate?: string;
   locationName: string;
   driverName: string;
   plateNumber: string;
   productFamily: string;
   supplierName: string;
   boxesIn: number;
-  boxesOut?: number; // Might not be available, fallback to 0
+  boxesOut?: number;
   emptyBoxes: number;
   blNetWeight: number;
   blGrossWeight: number;
   totalNetWeight: number;
   status: string;
-  calibreDominant: string;
-  petitCalibre: number;
-  dechet: number;
-  remarks: string;
-  pallets: any[]; // Array of pallets
-  products: any[]; // Array of reference products
+  calibreDominant?: string;
+  petitCalibre?: number;
+  dechet?: number;
+  remarks?: string;
+  note?: string;
+  pallets: any[];
+  products: any[];
+  blWeights?: any[];
+  qualityChecks?: any[];
   weightDifference?: number;
 }
 
-export async function generateRawMaterialDetailPDF(data: RawMaterialDetailData) {
-  const doc = new jsPDF('p', 'mm', 'a4');
-  const pageWidth = doc.internal.pageSize.getWidth();
-  
-  // -- 1. HEADER (Logo & Title) --
+async function loadLogoDataUrl(): Promise<string> {
   try {
     const response = await fetch('/FFI_main.png');
-    if (response.ok) {
-      const blob = await response.blob();
-      const logoDataUrl: string = await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result as string);
-        reader.onerror = () => resolve('');
-        reader.readAsDataURL(blob);
-      });
-      if (logoDataUrl) {
-        doc.addImage(logoDataUrl, 'PNG', 14, 10, 34, 16, '', 'FAST');
+    if (!response.ok) return '';
+    const blob = await response.blob();
+    return await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result as string);
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(blob);
+    });
+  } catch {
+    return '';
+  }
+}
+
+function fmtDate(d?: string): string {
+  if (!d) return '-';
+  try {
+    if (d.includes('T')) return d.replace('T', ' ');
+    return format(new Date(d), 'yyyy-MM-dd HH:mm:ss');
+  } catch {
+    return d;
+  }
+}
+
+const safeNum = (val: any) => Number(val) || 0;
+const formatKg = (val: any) =>
+  `${safeNum(val).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KG`;
+
+function resolvePalletProductLabel(p: any, products: any[]): string {
+  if (p.product && String(p.product).trim()) return String(p.product).trim();
+  const prod = (products || []).find((pr) => pr.id === p.productId);
+  return getProductDisplayName(prod) || '—';
+}
+
+function renderPalletGradeTable(
+  doc: jsPDF,
+  title: string,
+  items: any[],
+  products: any[],
+  startY: number
+): number {
+  if (items.length === 0) return startY;
+
+  let currentY = startY;
+  if (currentY > doc.internal.pageSize.getHeight() - 45) {
+    doc.addPage();
+    currentY = 20;
+  }
+
+  const totalNet = items.reduce((sum, p) => sum + safeNum(p.netWeight), 0);
+  const totalGross = items.reduce((sum, p) => sum + safeNum(p.grossWeight), 0);
+  const totalBoxes = items.reduce((sum, p) => sum + safeNum(p.boxes), 0);
+
+  doc.setFontSize(11);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(25, 58, 123);
+  doc.text(`${title} — ${formatKg(totalNet)}`, 14, currentY);
+  doc.setTextColor(0, 0, 0);
+  currentY += 4;
+
+  const tableData = items.map((p) => [
+    p.barcode || '-',
+    resolvePalletProductLabel(p, products),
+    p.boxes || '0',
+    formatKg(p.grossWeight),
+    formatKg(p.boxesWeight),
+    formatKg(p.palletWeight),
+    formatKg(p.netWeight),
+  ]);
+
+  tableData.push([
+    'TOTAL',
+    `${items.length} pallet(s)`,
+    String(totalBoxes),
+    formatKg(totalGross),
+    '',
+    '',
+    formatKg(totalNet),
+  ]);
+
+  autoTable(doc, {
+    startY: currentY,
+    head: [
+      [
+        'Code-Barre',
+        'Produit',
+        'Caisses',
+        'Poids Brut',
+        'Poids Caisse',
+        'Poids Palette',
+        'Poids Net',
+      ],
+    ],
+    body: tableData,
+    theme: 'grid',
+    headStyles: {
+      fillColor: [25, 58, 123],
+      textColor: [255, 255, 255],
+      fontStyle: 'bold',
+      halign: 'center',
+      fontSize: 8.5,
+    },
+    styles: { fontSize: 8.5, cellPadding: 2, textColor: [15, 23, 42] },
+    columnStyles: {
+      0: { halign: 'center' },
+      1: { halign: 'left' },
+      2: { halign: 'center' },
+      3: { halign: 'right' },
+      4: { halign: 'right' },
+      5: { halign: 'right' },
+      6: { halign: 'right', fontStyle: 'bold' },
+    },
+    willDrawCell: (hookData: any) => {
+      if (hookData.row.index === tableData.length - 1 && hookData.section === 'body') {
+        doc.setFillColor(219, 234, 254);
+        doc.setFont('helvetica', 'bold');
       }
-    }
-  } catch (e) {
-    console.error("Failed to load logo", e);
+    },
+  });
+
+  return ((doc as any).lastAutoTable?.finalY || currentY + 20) + 8;
+}
+
+async function renderReceptionHeader(
+  doc: jsPDF,
+  data: RawMaterialDetailData,
+  subtitle?: string
+): Promise<number> {
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const logoDataUrl = await loadLogoDataUrl();
+  if (logoDataUrl) {
+    doc.addImage(logoDataUrl, 'PNG', 14, 10, 34, 16, '', 'FAST');
   }
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(16);
+  doc.setFontSize(15);
+  doc.setTextColor(25, 58, 123);
+  doc.text('Fiche de reception - Matière première', pageWidth / 2, 18, { align: 'center' });
+
+  if (subtitle) {
+    doc.setFontSize(10);
+    doc.setTextColor(100, 116, 139);
+    doc.text(subtitle, pageWidth / 2, 24, { align: 'center' });
+  }
+
   doc.setTextColor(0, 0, 0);
-  doc.text('Fiche de reception - Matière première', pageWidth / 2, 20, { align: 'center' });
-
-  // Divider Line
   doc.setLineWidth(0.5);
-  doc.line(14, 32, pageWidth - 14, 32);
+  doc.line(14, 30, pageWidth - 14, 30);
 
-  // -- 2. GENERAL INFORMATION (Left & Right columns) --
-  doc.setFontSize(10);
-  const startY = 40;
+  doc.setFontSize(9.5);
+  const startY = 38;
   const lineSpacing = 6;
   const col1X = 14;
-  const col1ValX = 55;
+  const col1ValX = 54;
   const col2X = 110;
-  const col2ValX = 145;
+  const col2ValX = 148;
 
-  const fmtDate = (d: string) => {
-    try {
-      if (!d) return '-';
-      if (d.includes('T')) return d.replace('T', ' ');
-      return format(new Date(d), 'yyyy-MM-dd HH:mm:ss');
-    } catch {
-      return d;
-    }
-  };
-
-  const safeNum = (val: any) => Number(val) || 0;
-  const formatKg = (val: any) => `${safeNum(val).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KG`;
-
-  const weightDiff = data.weightDifference !== undefined ? safeNum(data.weightDifference) : (safeNum(data.totalNetWeight) - safeNum(data.blNetWeight));
+  const cleanLot = cleanLotCodeForPrint(data.lotNumber) || data.lotNumber || '-';
+  const weightDiff =
+    data.weightDifference !== undefined
+      ? safeNum(data.weightDifference)
+      : safeNum(data.blNetWeight) - safeNum(data.totalNetWeight);
+  const totalBoxes =
+    (data.pallets || []).reduce((sum, p) => sum + safeNum(p.boxes), 0) ||
+    safeNum(data.boxesIn);
 
   // Left Column
   doc.setFont('helvetica', 'bold');
-  doc.text('Numero de Lot:', col1X, startY);
+  doc.text('Numéro de Lot:', col1X, startY);
   doc.text('Heure et Date:', col1X, startY + lineSpacing);
   doc.text('Station:', col1X, startY + lineSpacing * 2);
   doc.text('Nom du Chauffeur:', col1X, startY + lineSpacing * 3);
@@ -93,7 +215,7 @@ export async function generateRawMaterialDetailPDF(data: RawMaterialDetailData) 
   doc.text('Poids Brut BL:', col1X, startY + lineSpacing * 6);
 
   doc.setFont('helvetica', 'normal');
-  doc.text(data.lotNumber || '-', col1ValX, startY);
+  doc.text(cleanLot, col1ValX, startY);
   doc.text(fmtDate(data.dateTime), col1ValX, startY + lineSpacing);
   doc.text(data.locationName || '-', col1ValX, startY + lineSpacing * 2);
   doc.text(data.driverName || '-', col1ValX, startY + lineSpacing * 3);
@@ -109,188 +231,221 @@ export async function generateRawMaterialDetailPDF(data: RawMaterialDetailData) 
   doc.text('Caisses vides:', col2X, startY + lineSpacing * 3);
   doc.text('Poids Net Total:', col2X, startY + lineSpacing * 4);
   doc.text('Ecart de poids:', col2X, startY + lineSpacing * 5);
+  doc.text('Shift / Date:', col2X, startY + lineSpacing * 6);
 
   doc.setFont('helvetica', 'normal');
-  doc.text(data.productFamily || 'Avocado', col2ValX, startY);
+  doc.text(data.productFamily || '-', col2ValX, startY);
   doc.text(data.supplierName || '-', col2ValX, startY + lineSpacing);
-  
-  // Total boxes from all palletizations
-  const totalBoxes = (data.pallets || []).reduce((sum, p) => sum + safeNum(p.boxes), 0);
-  doc.text(totalBoxes.toString(), col2ValX, startY + lineSpacing * 2);
-  
-  doc.text(data.emptyBoxes?.toString() || '0', col2ValX, startY + lineSpacing * 3);
+  doc.text(String(totalBoxes), col2ValX, startY + lineSpacing * 2);
+  doc.text(String(data.emptyBoxes || 0), col2ValX, startY + lineSpacing * 3);
   doc.text(formatKg(data.totalNetWeight), col2ValX, startY + lineSpacing * 4);
-  doc.text(formatKg(weightDiff), col2ValX, startY + lineSpacing * 5);
+  doc.text(`${weightDiff > 0 ? '+' : ''}${formatKg(weightDiff)}`, col2ValX, startY + lineSpacing * 5);
+  doc.text(
+    [data.shift, data.shiftDate].filter(Boolean).join(' • ') || '-',
+    col2ValX,
+    startY + lineSpacing * 6
+  );
 
-  let currentY = startY + lineSpacing * 7 + 5;
+  return startY + lineSpacing * 7 + 5;
+}
 
-  // -- 3. GROUP PALLETIZATIONS --
-  // Group by: 1) Farm Decay, 2) Variety
-  const farmDecayPallets: any[] = [];
-  const varietyGroups: Record<string, {
-    name: string;
-    items: any[];
-    totalNet: number;
-    totalGross: number;
-    totalBoxes: number;
-  }> = {};
+/**
+ * Full French Reception Sheet (Print Raw Material):
+ * Header + Grade A Pallets + Grade B Pallets + BL Weight + Contrôle de Qualité
+ */
+export async function generateRawMaterialDetailPDF(data: RawMaterialDetailData) {
+  const doc = new jsPDF('p', 'mm', 'a4');
+  let currentY = await renderReceptionHeader(doc, data);
 
-  (data.pallets || []).forEach(p => {
-    const isDecay = p.type === 'Farm Decay' || p.type === 'Dechet' || p.type === 'decay';
-    
-    // Find variety info
-    const prod = (data.products || []).find(prodRef => prodRef.id === p.productId);
-    const cat = prod?.category || 'Unknown Product';
-    const pType = prod?.type || '';
-    const varietyName = pType ? `${cat} - ${pType}` : cat;
+  const pallets = data.pallets || [];
+  const gradeAPallets = pallets.filter((p) => p.type !== 'Grade B');
+  const gradeBPallets = pallets.filter((p) => p.type === 'Grade B');
 
-    if (isDecay) {
-      farmDecayPallets.push({ ...p, varietyName });
-    } else {
-      if (!varietyGroups[varietyName]) {
-        varietyGroups[varietyName] = {
-          name: varietyName,
-          items: [],
-          totalNet: 0,
-          totalGross: 0,
-          totalBoxes: 0
-        };
-      }
-      varietyGroups[varietyName].items.push({ ...p, varietyName });
-      varietyGroups[varietyName].totalNet += safeNum(p.netWeight);
-      varietyGroups[varietyName].totalGross += safeNum(p.grossWeight);
-      varietyGroups[varietyName].totalBoxes += safeNum(p.boxes);
+  currentY = renderPalletGradeTable(
+    doc,
+    'Palettisation — Grade A',
+    gradeAPallets,
+    data.products || [],
+    currentY
+  );
+  currentY = renderPalletGradeTable(
+    doc,
+    'Palettisation — Grade B',
+    gradeBPallets,
+    data.products || [],
+    currentY
+  );
+
+  // BL Weight Table
+  const blRows = data.blWeights || [];
+  if (blRows.length > 0) {
+    if (currentY > doc.internal.pageSize.getHeight() - 45) {
+      doc.addPage();
+      currentY = 20;
     }
-  });
-
-  const renderTableGroup = (title: string, items: any[], groupTotalNet: number) => {
-    if (items.length === 0) return;
 
     doc.setFontSize(11);
     doc.setFont('helvetica', 'bold');
-    doc.text(`${title} ${formatKg(groupTotalNet)}`, 14, currentY);
+    doc.setTextColor(25, 58, 123);
+    doc.text('Poids BL (Bon de Livraison)', 14, currentY);
+    doc.setTextColor(0, 0, 0);
     currentY += 4;
 
-    const tableData = items.map(p => [
-      p.barcode || '-',
-      p.varietyName || '-',
-      formatKg(p.grossWeight),
-      formatKg(p.netWeight),
-      p.boxes || '0'
+    const blBody = blRows.map((b) => [
+      resolvePalletProductLabel(b, data.products || []),
+      b.type || 'Grade A',
+      formatKg(b.grossWeight),
+      formatKg(b.netWeight),
     ]);
-
-    // Add Total Row
-    const groupTotalGross = items.reduce((sum, p) => sum + safeNum(p.grossWeight), 0);
-    const groupTotalBoxes = items.reduce((sum, p) => sum + safeNum(p.boxes), 0);
-    tableData.push([
+    blBody.push([
       'TOTAL',
       '',
-      formatKg(groupTotalGross),
-      formatKg(groupTotalNet),
-      groupTotalBoxes.toString()
+      formatKg(blRows.reduce((s, b) => s + safeNum(b.grossWeight), 0)),
+      formatKg(blRows.reduce((s, b) => s + safeNum(b.netWeight), 0)),
     ]);
 
     autoTable(doc, {
       startY: currentY,
-      head: [['Code-Barre', 'Variété', 'Poids Brut', 'Poids Net', 'Nombre de caisse']],
-      body: tableData,
+      head: [['Produit', 'Grade', 'Poids Brut BL', 'Poids Net BL']],
+      body: blBody,
       theme: 'grid',
-      headStyles: { fillColor: [200, 200, 200], textColor: [0, 0, 0], fontStyle: 'bold', halign: 'center' },
-      styles: { fontSize: 9, cellPadding: 2, textColor: [0, 0, 0] },
-      columnStyles: {
-        0: { halign: 'center' },
-        1: { halign: 'left' },
-        2: { halign: 'right' },
-        3: { halign: 'right' },
-        4: { halign: 'center' }
+      headStyles: {
+        fillColor: [25, 58, 123],
+        textColor: [255, 255, 255],
+        fontStyle: 'bold',
+        halign: 'center',
+        fontSize: 8.5,
       },
-      willDrawCell: function(data: any) {
-        if (data.row.index === tableData.length - 1 && data.section === 'body') {
-          doc.setFillColor(230, 230, 230);
+      styles: { fontSize: 8.5, cellPadding: 2 },
+      columnStyles: {
+        2: { halign: 'right' },
+        3: { halign: 'right', fontStyle: 'bold' },
+      },
+      willDrawCell: (hookData: any) => {
+        if (hookData.row.index === blBody.length - 1 && hookData.section === 'body') {
+          doc.setFillColor(219, 234, 254);
           doc.setFont('helvetica', 'bold');
         }
       },
-      didDrawPage: function(data: any) {
-        // If we overflow to a new page, update currentY so next elements start correctly
-      }
     });
 
-    currentY = (doc as any).lastAutoTable.finalY + 10;
-  };
-
-  // Group 1: Farm Decay
-  if (farmDecayPallets.length > 0) {
-    const totalDecayNet = farmDecayPallets.reduce((sum, p) => sum + safeNum(p.netWeight), 0);
-    renderTableGroup('Dechet de Ferme', farmDecayPallets, totalDecayNet);
+    currentY = ((doc as any).lastAutoTable?.finalY || currentY + 20) + 8;
   }
 
-  // Group 2+: Varieties
-  Object.values(varietyGroups).forEach(group => {
-    renderTableGroup(group.name, group.items, group.totalNet);
-  });
-
-  // Ensure enough space for QC and Crates
-  if (currentY > doc.internal.pageSize.getHeight() - 60) {
+  // Quality Control Table (Frozen Fruits samples + averages)
+  if (currentY > doc.internal.pageSize.getHeight() - 55) {
     doc.addPage();
     currentY = 20;
   }
 
-  // -- 4. QUALITY CONTROL --
   doc.setFontSize(11);
   doc.setFont('helvetica', 'bold');
-  doc.text('Controle de Qualite', 14, currentY);
-  currentY += 6;
+  doc.setTextColor(25, 58, 123);
+  doc.text('Contrôle de Qualité', 14, currentY);
+  doc.setTextColor(0, 0, 0);
+  currentY += 4;
 
-  doc.setFontSize(10);
-  const qcCol1X = 14;
-  const qcCol1ValX = 55;
-  
-  doc.setFont('helvetica', 'bold');
-  doc.text('Calibre dominant:', qcCol1X, currentY);
-  doc.text('Petit calibre %:', qcCol1X, currentY + lineSpacing);
-  doc.text('% Dechet:', qcCol1X, currentY + lineSpacing * 2);
-  doc.text('Statut:', qcCol1X, currentY + lineSpacing * 3);
-  doc.text('Remarque:', qcCol1X, currentY + lineSpacing * 4);
+  const qcRows = data.qualityChecks || [];
+  if (qcRows.length > 0) {
+    const agg = computeReceptionAggregates([], [], qcRows);
+    const qcBody = qcRows.map((q, idx) => [
+      String(q.sampleNumber || idx + 1),
+      `${safeNum(q.sampleSize)} g`,
+      `${safeNum(q.unripeFruits).toFixed(2)}%`,
+      `${safeNum(q.ripeFruits).toFixed(2)}%`,
+      `${safeNum(q.deformedFruits).toFixed(2)}%`,
+      q.decision || 'Accepted',
+      q.remarks || '-',
+    ]);
 
-  doc.setFont('helvetica', 'normal');
-  doc.text(data.calibreDominant ? String(data.calibreDominant) : '-', qcCol1ValX, currentY);
-  doc.text(data.petitCalibre ? `${data.petitCalibre}%` : '-', qcCol1ValX, currentY + lineSpacing);
-  doc.text(data.dechet ? `${data.dechet}%` : '-', qcCol1ValX, currentY + lineSpacing * 2);
-  doc.text(data.status ? String(data.status) : '-', qcCol1ValX, currentY + lineSpacing * 3);
-  
-  // Wrap remarks text
-  const remarksText = data.remarks ? doc.splitTextToSize(data.remarks, 130) : '-';
-  doc.text(remarksText, qcCol1ValX, currentY + lineSpacing * 4);
+    qcBody.push([
+      'Total / Moy.',
+      `${agg.qc.sampleSizeSum} g`,
+      `${agg.qc.unripeAvg.toFixed(2)}%`,
+      `${agg.qc.ripeAvg.toFixed(2)}%`,
+      `${agg.qc.deformedAvg.toFixed(2)}%`,
+      agg.qc.overallDecision,
+      '',
+    ]);
 
-  currentY += lineSpacing * 4 + (Array.isArray(remarksText) ? remarksText.length * 5 : 5);
-
-  // -- 5. CRATES FOLLOW UP --
-  if (currentY > doc.internal.pageSize.getHeight() - 30) {
-    doc.addPage();
-    currentY = 20;
+    autoTable(doc, {
+      startY: currentY,
+      head: [
+        [
+          'Échantillon',
+          'Poids (g)',
+          'Non mûrs %',
+          'Mûrs %',
+          'Déformés %',
+          'Décision',
+          'Remarques',
+        ],
+      ],
+      body: qcBody,
+      theme: 'grid',
+      headStyles: {
+        fillColor: [25, 58, 123],
+        textColor: [255, 255, 255],
+        fontStyle: 'bold',
+        halign: 'center',
+        fontSize: 8.5,
+      },
+      styles: { fontSize: 8.5, cellPadding: 2 },
+      columnStyles: {
+        0: { halign: 'center' },
+        1: { halign: 'right' },
+        2: { halign: 'right' },
+        3: { halign: 'right' },
+        4: { halign: 'right' },
+        5: { halign: 'center' },
+      },
+      willDrawCell: (hookData: any) => {
+        if (hookData.row.index === qcBody.length - 1 && hookData.section === 'body') {
+          doc.setFillColor(219, 234, 254);
+          doc.setFont('helvetica', 'bold');
+        }
+      },
+    });
+  } else {
+    doc.setFontSize(9.5);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`Décision: ${data.status || 'Accepted'}`, 14, currentY + 4);
+    if (data.remarks) {
+      doc.text(`Remarques: ${data.remarks}`, 14, currentY + 10);
+    }
   }
 
-  currentY += 5;
-  doc.setFontSize(11);
-  doc.setFont('helvetica', 'bold');
-  doc.text('Crates Follow Up', 14, currentY);
-  currentY += 6;
+  const cleanLot = cleanLotCodeForPrint(data.lotNumber) || data.lotNumber || 'raw_material';
+  doc.save(`${cleanLot}-raw_material.pdf`);
+}
 
-  doc.setFontSize(10);
-  doc.setFont('helvetica', 'bold');
-  doc.text('Boxes IN:', qcCol1X, currentY);
-  doc.text('Boxes OUT:', qcCol1X, currentY + lineSpacing);
-  doc.text('Difference:', qcCol1X, currentY + lineSpacing * 2);
+/**
+ * Simplified Supplier Reception PDF (RM Supplier):
+ * Header + Grade A & Grade B Pallet Tables only (omits BL Weight & Quality Check details).
+ */
+export async function generateRawMaterialSupplierPDF(data: RawMaterialDetailData) {
+  const doc = new jsPDF('p', 'mm', 'a4');
+  let currentY = await renderReceptionHeader(doc, data, 'Copie Fournisseur');
 
-  const bIn = safeNum(data.boxesIn);
-  const bOut = safeNum(data.boxesOut);
-  const bDiff = bIn - bOut;
+  const pallets = data.pallets || [];
+  const gradeAPallets = pallets.filter((p) => p.type !== 'Grade B');
+  const gradeBPallets = pallets.filter((p) => p.type === 'Grade B');
 
-  doc.setFont('helvetica', 'normal');
-  doc.text(bIn.toString(), qcCol1ValX, currentY);
-  doc.text(bOut.toString(), qcCol1ValX, currentY + lineSpacing);
-  doc.text(bDiff.toString(), qcCol1ValX, currentY + lineSpacing * 2);
+  currentY = renderPalletGradeTable(
+    doc,
+    'Palettisation — Grade A',
+    gradeAPallets,
+    data.products || [],
+    currentY
+  );
+  renderPalletGradeTable(
+    doc,
+    'Palettisation — Grade B',
+    gradeBPallets,
+    data.products || [],
+    currentY
+  );
 
-  // -- SAVE AND DOWNLOAD --
-  doc.save(`${data.lotNumber || 'raw_material_ticket'}.pdf`);
+  const cleanLot = cleanLotCodeForPrint(data.lotNumber) || data.lotNumber || 'rm_supplier';
+  doc.save(`${cleanLot}-RM_Supplier.pdf`);
 }

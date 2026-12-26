@@ -163,7 +163,8 @@ type CustomerFormValues = z.infer<typeof customerSchema>;
 
 export default function EditCustomerPage() {
   const router = useRouter();
-  const { customerId } = useParams();
+  const params = useParams<{ customerId: string }>();
+  const customerId = params?.customerId;
   const db = useFirestore();
   const storage = useStorage();
   const { user } = useUser();
@@ -350,10 +351,50 @@ export default function EditCustomerPage() {
     }
   };
 
-  const uploadFile = async (file: File, path: string) => {
-    const fileRef = ref(storage, `${path}/${Date.now()}_${file.name}`);
-    await uploadBytes(fileRef, file);
-    return getDownloadURL(fileRef);
+  const toCompactLogoDataUrl = (file: File): Promise<string> => {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new window.Image();
+        img.onload = () => {
+          const maxDim = 400;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(typeof reader.result === 'string' ? reader.result : '');
+            return;
+          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/webp', 0.8));
+        };
+        img.onerror = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        img.src = typeof reader.result === 'string' ? reader.result : '';
+      };
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const uploadFile = async (file: File, path: string, fallbackToDataUrl = false) => {
+    if (!storage) return fallbackToDataUrl ? toCompactLogoDataUrl(file) : '';
+    try {
+      const fileRef = ref(storage, `${path}/${Date.now()}_${file.name}`);
+      const url = await Promise.race([
+        uploadBytes(fileRef, file).then((res) => getDownloadURL(res.ref)),
+        new Promise<string>((_, reject) =>
+          setTimeout(() => reject(new Error('Upload timeout')), 10000)
+        ),
+      ]);
+      return url;
+    } catch (err: any) {
+      console.warn('File upload failed, using fallback:', err?.message || err);
+      return fallbackToDataUrl ? toCompactLogoDataUrl(file) : '';
+    }
+
+
   };
 
   const hashPasswordSHA256 = async (password: string): Promise<string> => {
@@ -372,7 +413,7 @@ export default function EditCustomerPage() {
     try {
       let finalLogoUrl = values.logoUrl || '';
       if (logoFile) {
-        finalLogoUrl = await uploadFile(logoFile, 'customers/logos');
+        finalLogoUrl = await uploadFile(logoFile, 'customers/logos', true);
       }
 
       // Process new document uploads
@@ -462,7 +503,7 @@ export default function EditCustomerPage() {
       router.push('/sales/customers');
 
     } catch (error: any) {
-      console.error("Error updating customer:", error);
+      console.warn("Error updating customer:", error?.message || error);
       if (error?.code === 'permission-denied') {
         errorEmitter.emit('permission-error', new FirestorePermissionError({
           path: customerRef.path,
@@ -504,7 +545,7 @@ export default function EditCustomerPage() {
 
       <form 
         onSubmit={form.handleSubmit(onSubmit, (errors) => {
-          console.error("Detailed Form validation errors:", JSON.stringify(errors, null, 2));
+          console.warn("Detailed Form validation errors:", Object.keys(errors));
           console.log("Current form values:", form.getValues());
           const errorPaths = Object.keys(errors);
           toast({

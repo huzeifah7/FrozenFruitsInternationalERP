@@ -121,7 +121,7 @@ export default function EditSupplierPage() {
   if (dataLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen space-y-4">
-        <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+        <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Supplier...</p>
       </div>
     );
@@ -138,7 +138,7 @@ export default function EditSupplierPage() {
             <Button variant="outline" onClick={() => router.push('/finance/suppliers')} className="h-12 rounded-xl px-6 font-bold text-slate-600">
               <X size={18} className="mr-2" /> Cancel
             </Button>
-            <Button onClick={handleSave} disabled={loading} className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-8 font-bold tracking-wide transition-all">
+            <Button onClick={handleSave} disabled={loading} className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-8 font-bold tracking-wide transition-all">
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Save size={18} className="mr-2" />}
               Update Supplier
             </Button>
@@ -200,7 +200,7 @@ export default function EditSupplierPage() {
         </div>
 
         <div className="flex justify-end pt-8 mt-8 border-t">
-          <Button onClick={handleSave} disabled={loading} className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-10 font-bold tracking-wide transition-all">
+          <Button onClick={handleSave} disabled={loading} className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-10 font-bold tracking-wide transition-all">
             {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Update Supplier'}
           </Button>
         </div>

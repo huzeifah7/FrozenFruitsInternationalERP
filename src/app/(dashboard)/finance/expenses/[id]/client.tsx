@@ -39,7 +39,7 @@ export default function ViewExpensePage() {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen">
-        <Loader2 className="h-10 w-10 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-10 w-10 animate-spin text-[#193A7B]" />
       </div>
     );
   }
@@ -182,7 +182,7 @@ export default function ViewExpensePage() {
                 {expense.contents && expense.contents.length > 0 ? expense.contents.map((row: any, idx: number) => (
                   <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
                     <td className="p-4 font-semibold text-slate-700">{row.tva_rate}%</td>
-                    <td className="p-4 font-bold text-[#7a9800]">
+                    <td className="p-4 font-bold text-[#193A7B]">
                       {isCreditNote && row.tva_amount ? '-' : ''}
                       {formatAmount(row.tva_amount, currencySymbol)}
                     </td>

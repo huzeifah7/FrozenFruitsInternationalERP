@@ -172,7 +172,7 @@ export default function InvoicePaymentPage() {
       header: 'Operation Type',
       accessorKey: 'operationType',
       render: (row: any) => (
-        <span className="bg-[#7a9800]/10 text-[#7a9800] text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">
+        <span className="bg-[#193A7B]/10 text-[#193A7B] text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">
           {row.operationType}
         </span>
       )
@@ -245,7 +245,7 @@ export default function InvoicePaymentPage() {
             <Button
               onClick={() => router.push(`/finance/invoices/payment/${invoiceId}/add`)}
               disabled={isLoading || !invoice}
-              className="bg-[#7a9800] hover:bg-[#637c00] text-white font-black uppercase tracking-widest text-[10px] h-12 px-6 rounded-xl shadow-lg shadow-[#7a9800]/10 transition-transform active:scale-95 flex items-center gap-2 disabled:opacity-50"
+              className="bg-[#193A7B] hover:bg-[#637c00] text-white font-black uppercase tracking-widest text-[10px] h-12 px-6 rounded-xl shadow-lg shadow-[#193A7B]/10 transition-transform active:scale-95 flex items-center gap-2 disabled:opacity-50"
             >
               <Plus size={14} className="stroke-[3]" /> Add Invoice Payment
             </Button>
@@ -255,7 +255,7 @@ export default function InvoicePaymentPage() {
 
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-40 gap-4">
-          <Loader2 className="h-12 w-12 text-[#7a9800] animate-spin" />
+          <Loader2 className="h-12 w-12 text-[#193A7B] animate-spin" />
           <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Payment Profile...</p>
         </div>
       ) : !invoice ? (
@@ -279,7 +279,7 @@ export default function InvoicePaymentPage() {
             <ERPStatisticCard
               title="Total Amount"
               value={`${(invoice.totalAmount || invoice.total_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`}
-              icon={<Euro className="text-[#7a9800]" size={18} />}
+              icon={<Euro className="text-[#193A7B]" size={18} />}
               description="Standard gross billing payable"
             />
             <ERPStatisticCard

@@ -83,7 +83,7 @@ export default function LoginPage() {
             <div className="relative w-44 h-14">
               <Image 
                 src="/FFI_main.png" 
-                alt="Export OPtimum" 
+                alt="Frozen Fruits" 
                 fill
                 className="object-contain object-left"
                 priority
@@ -190,7 +190,7 @@ export default function LoginPage() {
 
       {/* Footer */}
       <div className="w-full max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 py-2 px-2 gap-2">
-        <p>© {new Date().getFullYear()} Export Optimum. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Frozen Fruits. All rights reserved.</p>
         <p className="text-[11px]">Protected by enterprise security authentication</p>
       </div>
     </div>

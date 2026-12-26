@@ -241,7 +241,7 @@ export default function SuppliersBalanceListingPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 whitespace-nowrap cursor-pointer select-none transition-colors hover:text-primary",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSort(field)}
       >
@@ -249,7 +249,7 @@ export default function SuppliersBalanceListingPage() {
           {label}
           <ArrowUpDown className={cn(
             "h-3 w-3 transition-opacity", 
-            isActive ? "opacity-100 text-[#7a9800]" : "opacity-35"
+            isActive ? "opacity-100 text-[#193A7B]" : "opacity-35"
           )} />
         </div>
       </TableHead>
@@ -274,7 +274,7 @@ export default function SuppliersBalanceListingPage() {
           <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">
             <span className="hover:text-slate-600 cursor-pointer">Profile</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black uppercase">Supplier's Balance Listing</span>
+            <span className="text-[#193A7B] font-black uppercase">Supplier's Balance Listing</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Supplier's Balance
@@ -284,13 +284,13 @@ export default function SuppliersBalanceListingPage() {
         {/* Export Buttons */}
         <div className="flex items-center gap-3">
           <Button 
-            className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+            className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
             title="Export PDF"
           >
             <FileText size={20} className="stroke-[2.5]" />
           </Button>
           <Button 
-            className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+            className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
             title="Export Excel"
           >
             <Download size={20} className="stroke-[2.5]" />
@@ -300,9 +300,9 @@ export default function SuppliersBalanceListingPage() {
 
       {/* Summary Cards */}
       <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center gap-6 group hover:border-[#7a9800]/30 transition-all duration-300">
-          <div className="h-14 w-14 rounded-2xl bg-[#7a9800]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <BadgeDollarSign className="h-6 w-6 text-[#7a9800]" />
+        <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center gap-6 group hover:border-[#193A7B]/30 transition-all duration-300">
+          <div className="h-14 w-14 rounded-2xl bg-[#193A7B]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <BadgeDollarSign className="h-6 w-6 text-[#193A7B]" />
           </div>
           <div>
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Total Amount</p>
@@ -313,9 +313,9 @@ export default function SuppliersBalanceListingPage() {
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center gap-6 group hover:border-[#7a9800]/30 transition-all duration-300">
-          <div className="h-14 w-14 rounded-2xl bg-[#7a9800]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <CreditCard className="h-6 w-6 text-[#7a9800]" />
+        <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center gap-6 group hover:border-[#193A7B]/30 transition-all duration-300">
+          <div className="h-14 w-14 rounded-2xl bg-[#193A7B]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <CreditCard className="h-6 w-6 text-[#193A7B]" />
           </div>
           <div>
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Paid Amount</p>
@@ -326,7 +326,7 @@ export default function SuppliersBalanceListingPage() {
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center gap-6 group hover:border-[#7a9800]/30 transition-all duration-300">
+        <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center gap-6 group hover:border-[#193A7B]/30 transition-all duration-300">
           <div className="h-14 w-14 rounded-2xl bg-amber-500/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
             <CircleDollarSign className="h-6 w-6 text-amber-500" />
           </div>
@@ -351,7 +351,7 @@ export default function SuppliersBalanceListingPage() {
               className={cn(
                 "px-6 py-4 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2",
                 activeTab === 'groupBySupplier'
-                  ? "border-[#7a9800] text-[#7a9800]"
+                  ? "border-[#193A7B] text-[#193A7B]"
                   : "border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-200"
               )}
             >
@@ -362,7 +362,7 @@ export default function SuppliersBalanceListingPage() {
               className={cn(
                 "px-6 py-4 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2",
                 activeTab === 'payments'
-                  ? "border-[#7a9800] text-[#7a9800]"
+                  ? "border-[#193A7B] text-[#193A7B]"
                   : "border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-200"
               )}
             >
@@ -377,7 +377,7 @@ export default function SuppliersBalanceListingPage() {
               <Input
                 type="text"
                 placeholder="Search..."
-                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
+                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
               />
@@ -395,7 +395,7 @@ export default function SuppliersBalanceListingPage() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -435,7 +435,7 @@ export default function SuppliersBalanceListingPage() {
                     <TableRow>
                       <TableCell colSpan={6} className="h-64 text-center">
                         <div className="flex flex-col items-center justify-center gap-3">
-                          <div className="w-8 h-8 rounded-full border-2 border-[#7a9800] border-t-transparent animate-spin mx-auto" />
+                          <div className="w-8 h-8 rounded-full border-2 border-[#193A7B] border-t-transparent animate-spin mx-auto" />
                           <p className="font-bold text-slate-500 uppercase tracking-widest text-[10px]">Loading Suppliers...</p>
                         </div>
                       </TableCell>
@@ -453,14 +453,14 @@ export default function SuppliersBalanceListingPage() {
                     paginatedSuppliers.map((record) => (
                       <TableRow key={record.id} className="hover:bg-slate-50/50 transition-all border-b border-slate-100 last:border-none group">
                         <TableCell className={cn(densityPaddingClass, "font-bold text-[#2e1d52] align-middle")}>
-                          <Link href={`/procurement/suppliers-balance/${record.id}`} className="hover:text-[#7a9800] hover:underline underline-offset-4 transition-colors">
+                          <Link href={`/procurement/suppliers-balance/${record.id}`} className="hover:text-[#193A7B] hover:underline underline-offset-4 transition-colors">
                             {record.supplier}
                           </Link>
                         </TableCell>
                         <TableCell className={cn(densityPaddingClass, "font-semibold text-slate-600 align-middle")}>{record.noOfReception}</TableCell>
                         <TableCell className={cn(densityPaddingClass, "font-semibold text-slate-600 align-middle")}>{record.totalNetWeight.toLocaleString()} kg</TableCell>
                         <TableCell className={cn(densityPaddingClass, "font-black text-[#2e1d52] align-middle")}>{record.totalAmount.toLocaleString()} MAD</TableCell>
-                        <TableCell className={cn(densityPaddingClass, "font-black text-[#7a9800] align-middle")}>{record.paidAmount.toLocaleString()} MAD</TableCell>
+                        <TableCell className={cn(densityPaddingClass, "font-black text-[#193A7B] align-middle")}>{record.paidAmount.toLocaleString()} MAD</TableCell>
                         <TableCell className={cn(densityPaddingClass, "font-black text-rose-500 align-middle")}>{record.openAmount.toLocaleString()} MAD</TableCell>
                       </TableRow>
                     ))
@@ -485,7 +485,7 @@ export default function SuppliersBalanceListingPage() {
                     <TableRow>
                       <TableCell colSpan={5} className="h-64 text-center">
                         <div className="flex flex-col items-center justify-center gap-3">
-                          <div className="w-8 h-8 rounded-full border-2 border-[#7a9800] border-t-transparent animate-spin mx-auto" />
+                          <div className="w-8 h-8 rounded-full border-2 border-[#193A7B] border-t-transparent animate-spin mx-auto" />
                           <p className="font-bold text-slate-500 uppercase tracking-widest text-[10px]">Loading Payments...</p>
                         </div>
                       </TableCell>
@@ -504,7 +504,7 @@ export default function SuppliersBalanceListingPage() {
                       <TableRow key={record.id} className="hover:bg-slate-50/50 transition-all border-b border-slate-100 last:border-none group">
                         <TableCell className={cn(densityPaddingClass, "font-bold text-[#2e1d52] align-middle")}>{record.supplier}</TableCell>
                         <TableCell className={cn(densityPaddingClass, "font-semibold text-slate-600 align-middle")}>{record.date}</TableCell>
-                        <TableCell className={cn(densityPaddingClass, "font-black text-[#7a9800] align-middle")}>{record.amount.toLocaleString()} MAD</TableCell>
+                        <TableCell className={cn(densityPaddingClass, "font-black text-[#193A7B] align-middle")}>{record.amount.toLocaleString()} MAD</TableCell>
                         <TableCell className={cn(densityPaddingClass, "font-bold text-slate-600 align-middle")}>
                           <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest">
                             {record.paymentType}
@@ -529,7 +529,7 @@ export default function SuppliersBalanceListingPage() {
                     <ChevronLeft size={14} className="mr-1" /> Previous
                   </Button>
                   {Array.from({ length: totalSupplierPages }).map((_, i) => (
-                    <Button key={i + 1} onClick={() => setCurrentPage(i + 1)} className={cn("h-8 w-8 rounded-lg font-black text-[10px] p-0", i + 1 === currentPage ? "bg-[#7a9800] text-white" : "bg-transparent text-slate-600 hover:bg-slate-100")}>
+                    <Button key={i + 1} onClick={() => setCurrentPage(i + 1)} className={cn("h-8 w-8 rounded-lg font-black text-[10px] p-0", i + 1 === currentPage ? "bg-[#193A7B] text-white" : "bg-transparent text-slate-600 hover:bg-slate-100")}>
                       {i + 1}
                     </Button>
                   ))}
@@ -547,7 +547,7 @@ export default function SuppliersBalanceListingPage() {
                     <ChevronLeft size={14} className="mr-1" /> Previous
                   </Button>
                   {Array.from({ length: totalPaymentPages }).map((_, i) => (
-                    <Button key={i + 1} onClick={() => setCurrentPage(i + 1)} className={cn("h-8 w-8 rounded-lg font-black text-[10px] p-0", i + 1 === currentPage ? "bg-[#7a9800] text-white" : "bg-transparent text-slate-600 hover:bg-slate-100")}>
+                    <Button key={i + 1} onClick={() => setCurrentPage(i + 1)} className={cn("h-8 w-8 rounded-lg font-black text-[10px] p-0", i + 1 === currentPage ? "bg-[#193A7B] text-white" : "bg-transparent text-slate-600 hover:bg-slate-100")}>
                       {i + 1}
                     </Button>
                   ))}

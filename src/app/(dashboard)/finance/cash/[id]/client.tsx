@@ -181,7 +181,7 @@ export default function CaisseEspeceFormPage() {
   if (fetching) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-[#f3f3f3] gap-4">
-        <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+        <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading...</p>
       </div>
     );
@@ -205,7 +205,7 @@ export default function CaisseEspeceFormPage() {
             <Button 
               onClick={handleSave} 
               disabled={loading}
-              className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
+              className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
             >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Save size={18} className="mr-2" />}
               {isAdd ? 'Add Caisse Espece' : 'Save Changes'}
@@ -233,7 +233,7 @@ export default function CaisseEspeceFormPage() {
                   setPaymentType('Espece');
                   setErrors({});
                 }}
-                className={`w-full h-12 px-4 rounded-xl border ${errors.operation ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                className={`w-full h-12 px-4 rounded-xl border ${errors.operation ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
               >
                 <option value="">Select...</option>
                 <option value="IN">IN</option>
@@ -248,7 +248,7 @@ export default function CaisseEspeceFormPage() {
                 <select
                   value={operationType}
                   onChange={(e) => setOperationType(e.target.value)}
-                  className={`w-full h-12 px-4 rounded-xl border ${errors.operationType ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                  className={`w-full h-12 px-4 rounded-xl border ${errors.operationType ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
                 >
                   <option value="">Select...</option>
                   <option value="Vente déchets">Vente déchets</option>
@@ -282,7 +282,7 @@ export default function CaisseEspeceFormPage() {
                 <select
                   value={expenseType}
                   onChange={(e) => setExpenseType(e.target.value)}
-                  className={`w-full h-12 px-4 rounded-xl border ${errors.expenseType ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                  className={`w-full h-12 px-4 rounded-xl border ${errors.expenseType ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
                 >
                   <option value="">Select...</option>
                   <option value="Vignette">Vignette</option>
@@ -325,7 +325,7 @@ export default function CaisseEspeceFormPage() {
                 <select
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className={`w-full h-12 px-4 rounded-xl border ${errors.currency ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                  className={`w-full h-12 px-4 rounded-xl border ${errors.currency ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
                 >
                   <option value="EUR">EUR</option>
                   <option value="USD">USD</option>
@@ -388,7 +388,7 @@ export default function CaisseEspeceFormPage() {
                   <select
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className={`w-full h-12 px-4 rounded-xl border ${errors.currency ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                    className={`w-full h-12 px-4 rounded-xl border ${errors.currency ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
                   >
                     <option value="EUR">EUR</option>
                     <option value="USD">USD</option>
@@ -439,7 +439,7 @@ export default function CaisseEspeceFormPage() {
                 <select
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className={`w-full h-12 px-4 rounded-xl border ${errors.currency ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                  className={`w-full h-12 px-4 rounded-xl border ${errors.currency ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
                 >
                   <option value="EUR">EUR</option>
                   <option value="USD">USD</option>
@@ -494,7 +494,7 @@ export default function CaisseEspeceFormPage() {
                 <select
                   value={paymentType}
                   onChange={(e) => setPaymentType(e.target.value)}
-                  className={`w-full h-12 px-4 rounded-xl border ${errors.paymentType ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                  className={`w-full h-12 px-4 rounded-xl border ${errors.paymentType ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
                 >
                   <option value="Espece">Espece</option>
                 </select>

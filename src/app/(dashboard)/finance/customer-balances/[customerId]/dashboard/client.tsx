@@ -177,7 +177,7 @@ export default function CustomerDashboardPage() {
 
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-40 gap-4">
-          <Loader2 className="h-12 w-12 text-[#7a9800] animate-spin" />
+          <Loader2 className="h-12 w-12 text-[#193A7B] animate-spin" />
           <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Dashboard...</p>
         </div>
       ) : (
@@ -258,7 +258,7 @@ export default function CustomerDashboardPage() {
                           </td>
                           <td className="p-3 text-slate-600 font-medium">{safeText(inv.date)}</td>
                           <td className="p-3 font-black text-[#2e1d52] text-right">{money(inv.total_amount || inv.invoice_amount)}</td>
-                          <td className="p-3 font-bold text-[#7a9800] text-right">{money(inv.paid_amount || inv.paid)}</td>
+                          <td className="p-3 font-bold text-[#193A7B] text-right">{money(inv.paid_amount || inv.paid)}</td>
                           <td className="p-3 font-medium text-slate-500 text-right">{money(cn)}</td>
                           <td className="p-3 font-bold text-amber-500 text-right">{money(openAmt)}</td>
                           <td className="p-3 text-center">

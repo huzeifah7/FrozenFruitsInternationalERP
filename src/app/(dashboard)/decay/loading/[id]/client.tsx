@@ -142,7 +142,7 @@ export default function DecayLoadingDetailsPage() {
     return (
       <div className="flex items-center justify-center min-h-screen bg-[#F8F9FB]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#7a9800]" />
+          <Loader2 className="h-10 w-10 animate-spin text-[#193A7B]" />
           <p className="text-xs font-black uppercase tracking-widest text-slate-400">Loading details...</p>
         </div>
       </div>
@@ -166,7 +166,7 @@ export default function DecayLoadingDetailsPage() {
           <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
             <span>Profile</span><span className="opacity-40">/</span>
             <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/decay/loading')}>Decay Loading</span><span className="opacity-40">/</span>
-            <span className="text-[#7a9800]">Update Billing & Price</span>
+            <span className="text-[#193A7B]">Update Billing & Price</span>
           </div>
           <h1 className="text-2xl font-black tracking-tight text-[#2e1d52] uppercase">Decay Loading</h1>
         </div>
@@ -216,8 +216,8 @@ export default function DecayLoadingDetailsPage() {
         {/* Section 2: Update Price */}
         <div className="bg-white p-6 md:p-8 rounded-[1.5rem] shadow-xl shadow-slate-100/50 border border-slate-100/80 space-y-6 relative overflow-hidden">
           <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-            <div className="h-10 w-10 rounded-xl bg-[#7a9800]/10 flex items-center justify-center">
-              <Banknote className="h-5 w-5 text-[#7a9800]" />
+            <div className="h-10 w-10 rounded-xl bg-[#193A7B]/10 flex items-center justify-center">
+              <Banknote className="h-5 w-5 text-[#193A7B]" />
             </div>
             <h2 className="text-sm font-black text-[#2e1d52] uppercase tracking-[0.1em]">Decay Loading Update Price</h2>
           </div>
@@ -285,14 +285,14 @@ export default function DecayLoadingDetailsPage() {
                         placeholder="0.00"
                         value={item.price}
                         onChange={e => handlePriceChange(item.id, e.target.value)}
-                        className="h-11 rounded-xl border-slate-200 bg-white font-bold text-slate-700 pr-12 focus-visible:ring-[#7a9800]"
+                        className="h-11 rounded-xl border-slate-200 bg-white font-bold text-slate-700 pr-12 focus-visible:ring-[#193A7B]"
                       />
-                      <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-[#7a9800]">{currency}/KG</span>
+                      <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-black text-[#193A7B]">{currency}/KG</span>
                     </div>
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] font-black text-slate-400 uppercase mr-1">Total:</span>
-                    <span className="text-xs font-black text-[#7a9800]">
+                    <span className="text-xs font-black text-[#193A7B]">
                       {(Number(item.netWeight || 0) * Number(item.price || 0)).toLocaleString(undefined, { minimumFractionDigits: 2 })} {currency}
                     </span>
                   </div>
@@ -307,7 +307,7 @@ export default function DecayLoadingDetailsPage() {
           <Button 
             type="submit" 
             disabled={isSubmitting || items.length === 0} 
-            className="h-14 px-10 rounded-2xl bg-[#7a9800] hover:bg-[#6c8500] text-white font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-[#7a9800]/20 gap-3 transition-transform hover:scale-105 active:scale-95"
+            className="h-14 px-10 rounded-2xl bg-[#193A7B] hover:bg-[#0F2552] text-white font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-[#193A7B]/20 gap-3 transition-transform hover:scale-105 active:scale-95"
           >
             {isSubmitting ? <><Loader2 className="h-5 w-5 animate-spin" /> Saving...</> : <><Save size={18} /> Save Prices & Billing</>}
           </Button>

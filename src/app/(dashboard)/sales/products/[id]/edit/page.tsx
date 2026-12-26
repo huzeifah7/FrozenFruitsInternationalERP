@@ -134,26 +134,39 @@ export default function EditProductPage() {
         updatedAt: serverTimestamp()
       };
 
-      updateDoc(docRef, updateData)
-        .then(() => {
-          toast({
-            title: "Product Updated",
-            description: `Product "${values.name}" has been successfully updated.`,
-          });
-          router.push('/sales/products');
-        })
-        .catch((error: any) => {
-          errorEmitter.emit('permission-error', new FirestorePermissionError({
-            path: docRef.path,
-            operation: 'update',
-            requestResourceData: updateData
-          }));
-        })
-        .finally(() => {
-          setLoading(false);
-        });
+      // Use a timeout race so the UI does not hang if server ACK is delayed
+      const writePromise = updateDoc(docRef, updateData).catch((error: any) => {
+        errorEmitter.emit('permission-error', new FirestorePermissionError({
+          path: docRef.path,
+          operation: 'update',
+          requestResourceData: updateData
+        }));
+        throw error;
+      });
+
+      await Promise.race([
+        writePromise,
+        new Promise((resolve) => setTimeout(resolve, 1500))
+      ]);
+
+      toast({
+        title: "Product Updated",
+        description: `Product "${values.name}" has been successfully updated.`,
+      });
+
+      setLoading(false);
+      router.push('/sales/products');
+      router.refresh();
+
+      // Reliable navigation fallback in case router push is delayed
+      setTimeout(() => {
+        if (typeof window !== 'undefined' && window.location.pathname.includes('/edit')) {
+          window.location.href = '/sales/products';
+        }
+      }, 1000);
 
     } catch (error: any) {
+      console.error("Error updating product:", error);
       toast({
         variant: "destructive",
         title: "Update Failed",

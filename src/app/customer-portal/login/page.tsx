@@ -60,7 +60,7 @@ export default function CustomerLoginPage() {
 
  return (
  <div className="flex min-h-screen w-full items-center justify-center bg-gradient-to-tr from-slate-100 via-[#FDFDF8] to-slate-200 p-4">
- <Card className="w-full max-w-md shadow-2xl border-t-8 border-t-[#7a9800] rounded-3xl bg-white p-2">
+ <Card className="w-full max-w-md shadow-2xl border-t-8 border-t-[#193A7B] rounded-3xl bg-white p-2">
  <CardHeader className="space-y-4 text-center pb-2">
  <div className="flex justify-center mb-2">
  <div className="relative w-48 h-20">
@@ -72,7 +72,7 @@ export default function CustomerLoginPage() {
  </div>
  <div className="space-y-1">
  <CardTitle className="text-2xl font-black tracking-tight text-[#2e1d52] uppercase flex items-center justify-center gap-2">
- <ShieldCheck className="text-[#7a9800]"size={24} />
+ <ShieldCheck className="text-[#193A7B]"size={24} />
  Customer Portal
  </CardTitle>
  <CardDescription className="text-muted-foreground/80 font-medium">
@@ -88,14 +88,14 @@ export default function CustomerLoginPage() {
  id="email"type="email"placeholder="name@company.com"value={email}
  onChange={(e) => setEmail(e.target.value)}
  required
- className="h-11 bg-slate-50 border-slate-200 rounded-xl focus-visible:ring-[#7a9800] font-semibold text-sm"/>
+ className="h-11 bg-slate-50 border-slate-200 rounded-xl focus-visible:ring-[#193A7B] font-semibold text-sm"/>
  </div>
  <div className="space-y-2">
  <div className="flex justify-between items-center">
  <Label htmlFor="password"className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Password</Label>
  <button 
  type="button"onClick={handleForgotPassword}
- className="text-xs font-bold text-[#7a9800] hover:underline">
+ className="text-xs font-bold text-[#193A7B] hover:underline">
  Forgot Password?
  </button>
  </div>
@@ -103,13 +103,13 @@ export default function CustomerLoginPage() {
  id="password"type="password"placeholder="••••••••"value={password}
  onChange={(e) => setPassword(e.target.value)}
  required
- className="h-11 bg-slate-50 border-slate-200 rounded-xl focus-visible:ring-[#7a9800] font-semibold"/>
+ className="h-11 bg-slate-50 border-slate-200 rounded-xl focus-visible:ring-[#193A7B] font-semibold"/>
  </div>
  <div className="flex items-center space-x-2 pt-2">
  <Checkbox 
  id="remember"checked={rememberMe} 
  onCheckedChange={(checked) => setRememberMe(!!checked)}
- className="rounded border-slate-300 text-[#7a9800] focus:ring-[#7a9800]"/>
+ className="rounded border-slate-300 text-[#193A7B] focus:ring-[#193A7B]"/>
  <label 
  htmlFor="remember"className="text-xs font-semibold text-muted-foreground leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
  Remember Me
@@ -118,7 +118,7 @@ export default function CustomerLoginPage() {
  </CardContent>
  <CardFooter className="flex flex-col space-y-4 pt-4">
  <Button 
- type="submit"className="w-full bg-[#7a9800] hover:bg-[#6c8500] text-white font-bold py-6 text-lg transition-all duration-200 rounded-2xl shadow-lg shadow-[#7a9800]/20"disabled={loading}
+ type="submit"className="w-full bg-[#193A7B] hover:bg-[#0F2552] text-white font-bold py-6 text-lg transition-all duration-200 rounded-2xl shadow-lg shadow-[#193A7B]/20"disabled={loading}
  >
  {loading ? <Loader2 className="mr-2 h-5 w-5 animate-spin"/> : 'Login to Portal'}
  </Button>

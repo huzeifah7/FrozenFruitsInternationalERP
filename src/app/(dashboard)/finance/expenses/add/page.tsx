@@ -243,7 +243,7 @@ export default function AddExpensePage() {
           <Button 
             onClick={handleSave} 
             disabled={loading}
-            className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
+            className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
           >
             {loading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : <Save size={18} className="mr-2" />}
             {loading ? 'Adding...' : 'Add Expense'}

@@ -171,13 +171,13 @@ export default function LocalCustomersListPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 whitespace-nowrap cursor-pointer select-none transition-colors hover:text-primary",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSort(field)}
       >
         <div className="flex items-center gap-1.5 justify-start">
           {label}
-          <ArrowUpDown className={cn("h-3 w-3 transition-opacity", isActive ? "opacity-100 text-[#7a9800]" : "opacity-35")} />
+          <ArrowUpDown className={cn("h-3 w-3 transition-opacity", isActive ? "opacity-100 text-[#193A7B]" : "opacity-35")} />
         </div>
       </TableHead>
     );
@@ -201,7 +201,7 @@ export default function LocalCustomersListPage() {
           <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">
             <span className="hover:text-slate-600 cursor-pointer">Profile</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black uppercase">Local Customers</span>
+            <span className="text-[#193A7B] font-black uppercase">Local Customers</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Local Customers
@@ -212,7 +212,7 @@ export default function LocalCustomersListPage() {
           <div>
             <Button 
               asChild
-              className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+              className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
             >
               <Link href="/decay/local-customers/add">
                 <Plus size={20} className="stroke-[3]" />
@@ -233,7 +233,7 @@ export default function LocalCustomersListPage() {
               <Input
                 type="text"
                 placeholder="Search..."
-                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
+                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
               />
@@ -248,7 +248,7 @@ export default function LocalCustomersListPage() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -284,7 +284,7 @@ export default function LocalCustomersListPage() {
                   <TableRow>
                     <TableCell colSpan={6} className="h-64 text-center">
                       <div className="flex flex-col items-center justify-center gap-3">
-                        <Loader2 className="h-8 w-8 animate-spin text-[#7a9800]" />
+                        <Loader2 className="h-8 w-8 animate-spin text-[#193A7B]" />
                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Loading Customers...</p>
                       </div>
                     </TableCell>
@@ -400,7 +400,7 @@ export default function LocalCustomersListPage() {
                     className={cn(
                       "h-8 w-8 rounded-lg font-black text-[10px] p-0 flex items-center justify-center transition-all duration-200",
                       isActive 
-                        ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20 scale-105" 
+                        ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20 scale-105" 
                         : "bg-transparent text-slate-600 hover:bg-slate-100"
                     )}
                   >

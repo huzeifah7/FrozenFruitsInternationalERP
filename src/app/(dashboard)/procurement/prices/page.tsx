@@ -547,7 +547,7 @@ export default function RawMaterialPricingPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 whitespace-nowrap cursor-pointer select-none transition-colors hover:text-primary",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSort(field)}
       >
@@ -555,7 +555,7 @@ export default function RawMaterialPricingPage() {
           {label}
           <ArrowUpDown className={cn(
             "h-3 w-3 transition-opacity", 
-            isActive ? "opacity-100 text-[#7a9800]" : "opacity-35"
+            isActive ? "opacity-100 text-[#193A7B]" : "opacity-35"
           )} />
         </div>
       </TableHead>
@@ -669,7 +669,7 @@ export default function RawMaterialPricingPage() {
           <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">
             <span className="hover:text-slate-600 cursor-pointer">Profile</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black uppercase">Raw Material Pricing Listing</span>
+            <span className="text-[#193A7B] font-black uppercase">Raw Material Pricing Listing</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Raw Material Pricing
@@ -679,7 +679,7 @@ export default function RawMaterialPricingPage() {
         <div>
           <Button 
             onClick={handleExportExcel}
-            className="h-12 px-6 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 text-xs font-black uppercase tracking-wider"
+            className="h-12 px-6 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 text-xs font-black uppercase tracking-wider"
           >
             <Download size={16} className="stroke-[2.5]" /> Export / Download
           </Button>
@@ -696,10 +696,10 @@ export default function RawMaterialPricingPage() {
               {/* Supplier Select */}
               <div className="space-y-2">
                 <Label htmlFor="supplier" className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
-                  <Building size={12} className="text-[#7a9800]" /> Supplier
+                  <Building size={12} className="text-[#193A7B]" /> Supplier
                 </Label>
                 <Select value={tempSupplier} onValueChange={setTempSupplier}>
-                  <SelectTrigger id="supplier" className="h-11 rounded-xl bg-slate-50 border-none font-bold text-slate-700 focus:ring-[#7a9800]">
+                  <SelectTrigger id="supplier" className="h-11 rounded-xl bg-slate-50 border-none font-bold text-slate-700 focus:ring-[#193A7B]">
                     <SelectValue placeholder="All Suppliers" />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl border-slate-100 shadow-2xl bg-white max-h-60 overflow-y-auto">
@@ -714,28 +714,28 @@ export default function RawMaterialPricingPage() {
               {/* Start Date */}
               <div className="space-y-2">
                 <Label htmlFor="startDate" className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
-                  <Calendar size={12} className="text-[#7a9800]" /> Start Date
+                  <Calendar size={12} className="text-[#193A7B]" /> Start Date
                 </Label>
                 <Input
                   id="startDate"
                   type="date"
                   value={tempDateStart}
                   onChange={e => setTempDateStart(e.target.value)}
-                  className="h-11 rounded-xl bg-slate-50 border-none font-bold text-slate-700 focus-visible:ring-[#7a9800]"
+                  className="h-11 rounded-xl bg-slate-50 border-none font-bold text-slate-700 focus-visible:ring-[#193A7B]"
                 />
               </div>
 
               {/* End Date */}
               <div className="space-y-2">
                 <Label htmlFor="endDate" className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
-                  <Calendar size={12} className="text-[#7a9800]" /> End Date
+                  <Calendar size={12} className="text-[#193A7B]" /> End Date
                 </Label>
                 <Input
                   id="endDate"
                   type="date"
                   value={tempDateEnd}
                   onChange={e => setTempDateEnd(e.target.value)}
-                  className="h-11 rounded-xl bg-slate-50 border-none font-bold text-slate-700 focus-visible:ring-[#7a9800]"
+                  className="h-11 rounded-xl bg-slate-50 border-none font-bold text-slate-700 focus-visible:ring-[#193A7B]"
                 />
               </div>
             </div>
@@ -752,7 +752,7 @@ export default function RawMaterialPricingPage() {
                     description: "Reloaded metrics and dashboard pricing grids.",
                   });
                 }}
-                className="h-11 px-8 flex-1 lg:flex-none bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-lg shadow-[#7a9800]/20 uppercase tracking-widest text-xs transition-all active:scale-95"
+                className="h-11 px-8 flex-1 lg:flex-none bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-lg shadow-[#193A7B]/20 uppercase tracking-widest text-xs transition-all active:scale-95"
               >
                 <Filter size={14} className="mr-2" /> Filter
               </Button>
@@ -800,13 +800,13 @@ export default function RawMaterialPricingPage() {
 
         {/* Average Buying Card */}
         <div className="bg-white rounded-3xl p-6 shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center justify-between group overflow-hidden relative">
-          <div className="absolute right-0 top-0 p-6 opacity-[0.03] text-[#7a9800] group-hover:scale-110 transition-transform">
+          <div className="absolute right-0 top-0 p-6 opacity-[0.03] text-[#193A7B] group-hover:scale-110 transition-transform">
             <TrendingUp size={90} />
           </div>
           <div className="space-y-1.5">
             <span className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] block">Average Buying</span>
             <div className="flex items-baseline gap-1.5">
-              <h2 className="text-3xl font-black text-[#7a9800]">
+              <h2 className="text-3xl font-black text-[#193A7B]">
                 {kpis.avgPrice > 0 ? kpis.avgPrice.toFixed(2) : '—'}
               </h2>
               <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">MAD / KG</span>
@@ -837,8 +837,8 @@ export default function RawMaterialPricingPage() {
           className={cn(
             "px-6 py-3 rounded-t-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 border-t border-x border-transparent",
             activeTab === 'tab1' 
-              ? "bg-white text-[#7a9800] border-slate-200/80 shadow-sm relative -mb-[13px] z-10" 
-              : "text-slate-500 hover:text-[#7a9800] hover:bg-slate-100/50"
+              ? "bg-white text-[#193A7B] border-slate-200/80 shadow-sm relative -mb-[13px] z-10" 
+              : "text-slate-500 hover:text-[#193A7B] hover:bg-slate-100/50"
           )}
         >
           Raw Material Group by Shift date and Location
@@ -848,8 +848,8 @@ export default function RawMaterialPricingPage() {
           className={cn(
             "px-6 py-3 rounded-t-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 border-t border-x border-transparent",
             activeTab === 'tab2' 
-              ? "bg-white text-[#7a9800] border-slate-200/80 shadow-sm relative -mb-[13px] z-10" 
-              : "text-slate-500 hover:text-[#7a9800] hover:bg-slate-100/50"
+              ? "bg-white text-[#193A7B] border-slate-200/80 shadow-sm relative -mb-[13px] z-10" 
+              : "text-slate-500 hover:text-[#193A7B] hover:bg-slate-100/50"
           )}
         >
           Raw Material Group By Supplier
@@ -859,8 +859,8 @@ export default function RawMaterialPricingPage() {
           className={cn(
             "px-6 py-3 rounded-t-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 border-t border-x border-transparent",
             activeTab === 'tab3' 
-              ? "bg-white text-[#7a9800] border-slate-200/80 shadow-sm relative -mb-[13px] z-10" 
-              : "text-slate-500 hover:text-[#7a9800] hover:bg-slate-100/50"
+              ? "bg-white text-[#193A7B] border-slate-200/80 shadow-sm relative -mb-[13px] z-10" 
+              : "text-slate-500 hover:text-[#193A7B] hover:bg-slate-100/50"
           )}
         >
           Raw Materials
@@ -882,7 +882,7 @@ export default function RawMaterialPricingPage() {
                 <Input
                   type="text"
                   placeholder="Search shift date or location..."
-                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-medium text-xs shadow-sm"
+                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-medium text-xs shadow-sm"
                   value={tab1Search}
                   onChange={e => setTab1Search(e.target.value)}
                 />
@@ -893,7 +893,7 @@ export default function RawMaterialPricingPage() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                      <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                      <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -941,7 +941,7 @@ export default function RawMaterialPricingPage() {
                 </TableHeader>
                 <TableBody>
                   {loading ? (
-                    <TableRow><TableCell colSpan={5} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#7a9800] mx-auto" /></TableCell></TableRow>
+                    <TableRow><TableCell colSpan={5} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#193A7B] mx-auto" /></TableCell></TableRow>
                   ) : tab1Paginated.length === 0 ? (
                     <TableRow><TableCell colSpan={5} className="h-64 text-center text-slate-400 font-bold uppercase text-[10px] tracking-widest">No entries found</TableCell></TableRow>
                   ) : (
@@ -985,7 +985,7 @@ export default function RawMaterialPricingPage() {
               <div className="flex items-center gap-2">
                 <Button variant="ghost" size="sm" disabled={tab1Page === 1} onClick={() => setTab1Page(p => Math.max(1, p - 1))} className="h-8 text-[10px] font-black uppercase"><ChevronLeft size={14} /> Prev</Button>
                 {Array.from({ length: totalTab1Pages }).map((_, i) => (
-                  <Button key={i} onClick={() => setTab1Page(i + 1)} className={cn("h-8 w-8 rounded-lg text-[10px] font-black", tab1Page === i + 1 ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20" : "bg-transparent text-slate-600 hover:bg-slate-100")}>{i + 1}</Button>
+                  <Button key={i} onClick={() => setTab1Page(i + 1)} className={cn("h-8 w-8 rounded-lg text-[10px] font-black", tab1Page === i + 1 ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20" : "bg-transparent text-slate-600 hover:bg-slate-100")}>{i + 1}</Button>
                 ))}
                 <Button variant="ghost" size="sm" disabled={tab1Page === totalTab1Pages} onClick={() => setTab1Page(p => Math.min(totalTab1Pages, p + 1))} className="h-8 text-[10px] font-black uppercase">Next <ChevronRight size={14} /></Button>
               </div>
@@ -1005,7 +1005,7 @@ export default function RawMaterialPricingPage() {
                 <Input
                   type="text"
                   placeholder="Search supplier or location..."
-                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-medium text-xs shadow-sm"
+                  className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-medium text-xs shadow-sm"
                   value={tab2Search}
                   onChange={e => setTab2Search(e.target.value)}
                 />
@@ -1016,7 +1016,7 @@ export default function RawMaterialPricingPage() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                      <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                      <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -1064,7 +1064,7 @@ export default function RawMaterialPricingPage() {
                 </TableHeader>
                 <TableBody>
                   {loading ? (
-                    <TableRow><TableCell colSpan={5} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#7a9800] mx-auto" /></TableCell></TableRow>
+                    <TableRow><TableCell colSpan={5} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#193A7B] mx-auto" /></TableCell></TableRow>
                   ) : tab2Paginated.length === 0 ? (
                     <TableRow><TableCell colSpan={5} className="h-64 text-center text-slate-400 font-bold uppercase text-[10px] tracking-widest">No entries found</TableCell></TableRow>
                   ) : (
@@ -1078,7 +1078,7 @@ export default function RawMaterialPricingPage() {
                                 setAppliedSupplier(row.supplierId);
                                 toast({ title: "Filtered", description: `Showing records for ${row.supplierName}` });
                               }}
-                              className="text-[#7a9800] font-black cursor-pointer hover:underline"
+                              className="text-[#193A7B] font-black cursor-pointer hover:underline"
                             >
                               {row.supplierName}
                             </span>
@@ -1117,7 +1117,7 @@ export default function RawMaterialPricingPage() {
               <div className="flex items-center gap-2">
                 <Button variant="ghost" size="sm" disabled={tab2Page === 1} onClick={() => setTab2Page(p => Math.max(1, p - 1))} className="h-8 text-[10px] font-black uppercase"><ChevronLeft size={14} /> Prev</Button>
                 {Array.from({ length: totalTab2Pages }).map((_, i) => (
-                  <Button key={i} onClick={() => setTab2Page(i + 1)} className={cn("h-8 w-8 rounded-lg text-[10px] font-black", tab2Page === i + 1 ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20" : "bg-transparent text-slate-600 hover:bg-slate-100")}>{i + 1}</Button>
+                  <Button key={i} onClick={() => setTab2Page(i + 1)} className={cn("h-8 w-8 rounded-lg text-[10px] font-black", tab2Page === i + 1 ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20" : "bg-transparent text-slate-600 hover:bg-slate-100")}>{i + 1}</Button>
                 ))}
                 <Button variant="ghost" size="sm" disabled={tab2Page === totalTab2Pages} onClick={() => setTab2Page(p => Math.min(totalTab2Pages, p + 1))} className="h-8 text-[10px] font-black uppercase">Next <ChevronRight size={14} /></Button>
               </div>
@@ -1145,7 +1145,7 @@ export default function RawMaterialPricingPage() {
                   <Input
                     type="text"
                     placeholder="Search by lot, supplier, driver, plate..."
-                    className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-medium text-xs shadow-sm"
+                    className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-medium text-xs shadow-sm"
                     value={tab3Search}
                     onChange={e => setTab3Search(e.target.value)}
                   />
@@ -1155,7 +1155,7 @@ export default function RawMaterialPricingPage() {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                        <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                        <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -1218,7 +1218,7 @@ export default function RawMaterialPricingPage() {
                   </TableHeader>
                   <TableBody>
                     {loading ? (
-                      <TableRow><TableCell colSpan={20} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#7a9800] mx-auto" /></TableCell></TableRow>
+                      <TableRow><TableCell colSpan={20} className="h-64 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#193A7B] mx-auto" /></TableCell></TableRow>
                     ) : tab3Paginated.length === 0 ? (
                       <TableRow><TableCell colSpan={20} className="h-64 text-center text-slate-400 font-bold uppercase text-[10px] tracking-widest">No raw material lots found</TableCell></TableRow>
                     ) : (
@@ -1255,7 +1255,7 @@ export default function RawMaterialPricingPage() {
                                     onClick={() => router.push(`/raw-material-pricing/${rm.id}/edit`)}
                                     className="font-bold gap-2 cursor-pointer py-2 px-3 text-xs text-slate-700 hover:bg-slate-50 rounded-lg"
                                   >
-                                    <Edit size={13} className="text-[#7a9800]" /> Edit
+                                    <Edit size={13} className="text-[#193A7B]" /> Edit
                                   </DropdownMenuItem>
                                   <DropdownMenuItem 
                                     onClick={() => {
@@ -1274,7 +1274,7 @@ export default function RawMaterialPricingPage() {
                             {tab3Columns.lotNumber && (
                               <TableCell className={cn("font-black whitespace-nowrap", densityPaddingClass)}>
                                 <Link href={`/raw-material-pricing/${rm.id}/edit`}>
-                                  <span className="text-[#7a9800] hover:underline cursor-pointer flex items-center gap-1">
+                                  <span className="text-[#193A7B] hover:underline cursor-pointer flex items-center gap-1">
                                     {rm.lotNumber} <ExternalLink size={10} className="opacity-40" />
                                   </span>
                                 </Link>
@@ -1421,7 +1421,7 @@ export default function RawMaterialPricingPage() {
                 <div className="flex items-center gap-2">
                   <Button variant="ghost" size="sm" disabled={tab3Page === 1} onClick={() => setTab3Page(p => Math.max(1, p - 1))} className="h-8 text-[10px] font-black uppercase"><ChevronLeft size={14} /> Prev</Button>
                   {Array.from({ length: totalTab3Pages }).map((_, i) => (
-                    <Button key={i} onClick={() => setTab3Page(i + 1)} className={cn("h-8 w-8 rounded-lg text-[10px] font-black", tab3Page === i + 1 ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20" : "bg-transparent text-slate-600 hover:bg-slate-100")}>{i + 1}</Button>
+                    <Button key={i} onClick={() => setTab3Page(i + 1)} className={cn("h-8 w-8 rounded-lg text-[10px] font-black", tab3Page === i + 1 ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20" : "bg-transparent text-slate-600 hover:bg-slate-100")}>{i + 1}</Button>
                   ))}
                   <Button variant="ghost" size="sm" disabled={tab3Page === totalTab3Pages} onClick={() => setTab3Page(p => Math.min(totalTab3Pages, p + 1))} className="h-8 text-[10px] font-black uppercase">Next <ChevronRight size={14} /></Button>
                 </div>

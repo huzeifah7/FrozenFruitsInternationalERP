@@ -185,7 +185,7 @@ export default function OverviewPage() {
               value: overview.numberOfLoads,
               formatter: (val) => val.toFixed(2),
               icon: FileText,
-              iconBgClass: "bg-[#7a9800]",
+              iconBgClass: "bg-[#193A7B]",
             }}
             loading={loading}
           />
@@ -220,7 +220,7 @@ export default function OverviewPage() {
               value: saleAnalytics.totalReceived,
               formatter: (val) => val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
               icon: FileText,
-              iconBgClass: "bg-[#7a9800]",
+              iconBgClass: "bg-[#193A7B]",
             }}
             rightStat={{
               label: "Total Pending",
@@ -266,7 +266,7 @@ export default function OverviewPage() {
             cardTitle="Total Decay"
             cardIcon={Database}
             statIcon={Database}
-            statIconBgClass="bg-[#7a9800]"
+            statIconBgClass="bg-[#193A7B]"
             value={decay}
             formatter={weight}
             actionHref="/decay/stock-follow-up"
@@ -277,7 +277,7 @@ export default function OverviewPage() {
 
         {/* Charts Grid */}
         <div className="space-y-4">
-          <div className="flex items-center gap-2.5 border-l-4 border-[#7a9800] pl-3">
+          <div className="flex items-center gap-2.5 border-l-4 border-[#193A7B] pl-3">
             <h2 className="text-xs font-black uppercase tracking-[0.25em] text-[#2e1d52]">Analytics Charts</h2>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -290,7 +290,7 @@ export default function OverviewPage() {
 
         {/* Tables Section */}
         <div className="space-y-6">
-          <div className="flex items-center gap-2.5 border-l-4 border-[#7a9800] pl-3">
+          <div className="flex items-center gap-2.5 border-l-4 border-[#193A7B] pl-3">
             <h2 className="text-xs font-black uppercase tracking-[0.25em] text-[#2e1d52]">Detailed Balances & Standings</h2>
           </div>
           

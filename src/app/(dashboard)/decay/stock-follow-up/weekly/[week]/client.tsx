@@ -175,7 +175,7 @@ export default function WeeklyDetailsPage() {
     return (
       <div className="flex items-center justify-center min-h-screen bg-[#f3f3f3]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#7a9800]" />
+          <Loader2 className="h-10 w-10 animate-spin text-[#193A7B]" />
           <p className="text-xs font-black uppercase tracking-widest text-slate-400">Loading weekly details...</p>
         </div>
       </div>
@@ -205,10 +205,10 @@ export default function WeeklyDetailsPage() {
               <span className="opacity-40">/</span>
               <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/decay/stock-follow-up')}>Decay Stock Follow Ups</span>
               <span className="opacity-40">/</span>
-              <span className="text-[#7a9800] font-black">Weekly Details</span>
+              <span className="text-[#193A7B] font-black">Weekly Details</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none flex items-center gap-2.5">
-              <Calendar className="h-6 w-6 text-[#7a9800]" /> Decay Stock Follow Ups Weekly
+              <Calendar className="h-6 w-6 text-[#193A7B]" /> Decay Stock Follow Ups Weekly
             </h1>
             <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-2">{weekLabel}</p>
           </div>

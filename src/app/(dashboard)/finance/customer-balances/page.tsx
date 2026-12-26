@@ -174,7 +174,7 @@ export default function CustomersBalancePage() {
         return (
           <span 
             onClick={() => router.push(`/finance/customer-balances/${encodeURIComponent(customerId)}`)}
-            className="font-bold text-[#2e1d52] hover:text-[#7a9800] transition-colors cursor-pointer underline decoration-[#7a9800]/30 underline-offset-4"
+            className="font-bold text-[#2e1d52] hover:text-[#193A7B] transition-colors cursor-pointer underline decoration-[#193A7B]/30 underline-offset-4"
           >
             {name}
           </span>
@@ -205,7 +205,7 @@ export default function CustomersBalancePage() {
       render: (row: any) => {
         const dataObj = row.original || row;
         const symbol = dataObj.currency?.symbol || '';
-        return <span className="font-bold text-[#7a9800]">{money(dataObj.paid_amount, symbol)}</span>;
+        return <span className="font-bold text-[#193A7B]">{money(dataObj.paid_amount, symbol)}</span>;
       }
     },
     {
@@ -246,13 +246,13 @@ export default function CustomersBalancePage() {
         <ERPStatisticCard
           title="Total Credit Note"
           value={money(totals.total_credit_note)}
-          icon={<CreditCard className="text-[#7a9800]" size={18} />}
+          icon={<CreditCard className="text-[#193A7B]" size={18} />}
           description="Value of returned items & credits"
         />
         <ERPStatisticCard
           title="Paid Amounts"
           value={money(totals.paid_amount)}
-          icon={<CreditCard className="text-[#7a9800]" size={18} />}
+          icon={<CreditCard className="text-[#193A7B]" size={18} />}
           description="Total received payments"
         />
         <ERPStatisticCard
@@ -275,7 +275,7 @@ export default function CustomersBalancePage() {
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+            <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Balances...</p>
           </div>
         ) : (

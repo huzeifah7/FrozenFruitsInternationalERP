@@ -307,7 +307,7 @@ export default function EditUserPage() {
   if (fetching) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-[#f3f3f3] gap-4">
-        <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+        <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading...</p>
       </div>
     );
@@ -324,7 +324,7 @@ export default function EditUserPage() {
             <Button variant="outline" onClick={() => router.push('/settings/users')} className="h-12 rounded-xl px-6 font-bold text-slate-600">
               <X size={18} className="mr-2" /> Cancel
             </Button>
-            <Button onClick={handleSave} disabled={loading} className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-8 font-bold tracking-wide transition-all">
+            <Button onClick={handleSave} disabled={loading} className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-8 font-bold tracking-wide transition-all">
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Save size={18} className="mr-2" />}
               Update User
             </Button>
@@ -339,7 +339,7 @@ export default function EditUserPage() {
           <div className="flex justify-center mb-8">
             <div className="relative h-28 w-28 bg-slate-100 rounded-full flex items-center justify-center border-4 border-white shadow-lg">
               <UserIcon size={40} className="text-slate-400" />
-              <button className="absolute bottom-0 right-0 h-8 w-8 bg-[#7a9800] text-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform">
+              <button className="absolute bottom-0 right-0 h-8 w-8 bg-[#193A7B] text-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform">
                 <Upload size={14} />
               </button>
             </div>
@@ -445,7 +445,7 @@ export default function EditUserPage() {
         <div>
           <div className="flex items-center justify-between border-b pb-4 mb-6">
             <h2 className="text-xl font-black text-[#2e1d52] uppercase tracking-wider">Access Rights</h2>
-            <Button variant="outline" size="sm" onClick={addAccessRow} className="border-[#7a9800] text-[#7a9800] hover:bg-[#7a9800] hover:text-white">
+            <Button variant="outline" size="sm" onClick={addAccessRow} className="border-[#193A7B] text-[#193A7B] hover:bg-[#193A7B] hover:text-white">
               <Plus size={16} />
             </Button>
           </div>
@@ -494,16 +494,16 @@ export default function EditUserPage() {
                     </select>
                   </div>
                   <div className="col-span-1 flex justify-center">
-                    <input type="checkbox" checked={row.list} onChange={e => updateAccessRow(index, 'list', e.target.checked)} className="w-5 h-5 rounded border-slate-300 text-[#7a9800] focus:ring-[#7a9800]" />
+                    <input type="checkbox" checked={row.list} onChange={e => updateAccessRow(index, 'list', e.target.checked)} className="w-5 h-5 rounded border-slate-300 text-[#193A7B] focus:ring-[#193A7B]" />
                   </div>
                   <div className="col-span-1 flex justify-center">
-                    <input type="checkbox" checked={row.add} onChange={e => updateAccessRow(index, 'add', e.target.checked)} className="w-5 h-5 rounded border-slate-300 text-[#7a9800] focus:ring-[#7a9800]" />
+                    <input type="checkbox" checked={row.add} onChange={e => updateAccessRow(index, 'add', e.target.checked)} className="w-5 h-5 rounded border-slate-300 text-[#193A7B] focus:ring-[#193A7B]" />
                   </div>
                   <div className="col-span-1 flex justify-center">
-                    <input type="checkbox" checked={row.update} onChange={e => updateAccessRow(index, 'update', e.target.checked)} className="w-5 h-5 rounded border-slate-300 text-[#7a9800] focus:ring-[#7a9800]" />
+                    <input type="checkbox" checked={row.update} onChange={e => updateAccessRow(index, 'update', e.target.checked)} className="w-5 h-5 rounded border-slate-300 text-[#193A7B] focus:ring-[#193A7B]" />
                   </div>
                   <div className="col-span-1 flex justify-center">
-                    <input type="checkbox" checked={row.delete} onChange={e => updateAccessRow(index, 'delete', e.target.checked)} className="w-5 h-5 rounded border-slate-300 text-[#7a9800] focus:ring-[#7a9800]" />
+                    <input type="checkbox" checked={row.delete} onChange={e => updateAccessRow(index, 'delete', e.target.checked)} className="w-5 h-5 rounded border-slate-300 text-[#193A7B] focus:ring-[#193A7B]" />
                   </div>
                   <div className="col-span-4 flex justify-end">
                     <Button variant="destructive" size="icon" className="h-8 w-8 rounded-full" onClick={() => removeAccessRow(index)}>
@@ -516,7 +516,7 @@ export default function EditUserPage() {
           </div>
 
           <div className="flex justify-end pt-8 mt-8 border-t">
-            <Button onClick={handleSave} disabled={loading} className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-10 font-bold tracking-wide transition-all">
+            <Button onClick={handleSave} disabled={loading} className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-10 font-bold tracking-wide transition-all">
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Update User'}
             </Button>
           </div>

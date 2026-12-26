@@ -335,7 +335,7 @@ export default function AddSupplyChainLoadingPage() {
   if (ordersLoading || transportLoading || linesLoading || customersLoading) {
     return (
       <div className="p-8 flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-12 w-12 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-12 w-12 animate-spin text-[#193A7B]" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-4">Loading Master Data...</p>
       </div>
     );
@@ -362,7 +362,7 @@ export default function AddSupplyChainLoadingPage() {
       <form onSubmit={form.handleSubmit(onSubmit)} className="max-w-[1400px] mx-auto space-y-6 pb-20">
         <div className="bg-white rounded-xl shadow-sm border border-primary/5 p-8">
           <h2 className="text-[#2e1d52] font-bold text-xl mb-6 flex items-center gap-2">
-            <Package className="h-5 w-5 text-[#7a9800]" />
+            <Package className="h-5 w-5 text-[#193A7B]" />
             Loading Header
           </h2>
           
@@ -515,7 +515,7 @@ export default function AddSupplyChainLoadingPage() {
             <Button 
                 type="button" 
                 onClick={() => append({ fileName: '', fileUrl: '', fileType: 'Other document' })}
-                className="w-8 h-8 p-0 bg-[#7a9800] hover:bg-[#6c8500] text-white rounded text-xl"
+                className="w-8 h-8 p-0 bg-[#193A7B] hover:bg-[#0F2552] text-white rounded text-xl"
               >
                 +
             </Button>
@@ -543,7 +543,7 @@ export default function AddSupplyChainLoadingPage() {
                     />
                     <label 
                       htmlFor={`file-${index}`}
-                      className="inline-flex items-center gap-2 px-3 py-2 bg-[#7a9800] hover:bg-[#6c8500] text-white text-sm rounded cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-3 py-2 bg-[#193A7B] hover:bg-[#0F2552] text-white text-sm rounded cursor-pointer whitespace-nowrap"
                     >
                       {uploadingIndex === index ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -610,7 +610,7 @@ export default function AddSupplyChainLoadingPage() {
           <Button 
             type="submit" 
             disabled={loading} 
-            className="h-14 px-12 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-xl shadow-[#7a9800]/20 uppercase tracking-[0.2em] text-[10px]"
+            className="h-14 px-12 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-xl shadow-[#193A7B]/20 uppercase tracking-[0.2em] text-[10px]"
           >
             {loading ? <><Loader2 className="mr-3 h-5 w-5 animate-spin" /> SAVING...</> : 'Save Loading'}
           </Button>

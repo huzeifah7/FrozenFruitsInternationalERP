@@ -347,7 +347,7 @@ export default function AddStockSituationPage() {
           <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
             <span>Profile</span><span className="opacity-40">/</span>
             <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/supply-chain/stock-situation')}>Stock Situation</span><span className="opacity-40">/</span>
-            <span className="text-[#7a9800]">Add Stock Situation</span>
+            <span className="text-[#193A7B]">Add Stock Situation</span>
           </div>
           <h1 className="text-2xl font-black tracking-tight text-[#2e1d52] uppercase">Add Stock Situation</h1>
         </div>
@@ -617,7 +617,7 @@ export default function AddStockSituationPage() {
                         {item.consumableName}
                       </span>
                       {isChappe && (
-                        <span className="text-[10px] text-[#7a9800] font-black uppercase">
+                        <span className="text-[10px] text-[#193A7B] font-black uppercase">
                           ({item.quantity || 0} Boxes = {(Number(item.quantity || 0) * 2000).toLocaleString()} Units Internally)
                         </span>
                       )}
@@ -632,7 +632,7 @@ export default function AddStockSituationPage() {
         {/* Action Bar */}
         <div className="flex items-center justify-between p-6 bg-slate-100 rounded-3xl border border-slate-200">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="text-[#7a9800] h-5 w-5" />
+            <CheckCircle2 className="text-[#193A7B] h-5 w-5" />
             <div>
               <p className="text-sm font-black text-slate-700 uppercase tracking-tight">Ready to Submit</p>
               <p className="text-[10px] text-slate-400 font-bold">
@@ -648,7 +648,7 @@ export default function AddStockSituationPage() {
             <Button
               onClick={handleSubmit}
               disabled={loading || items.length === 0}
-              className="h-14 px-12 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black shadow-lg shadow-[#7a9800]/20 rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] uppercase tracking-widest min-w-[260px] gap-2"
+              className="h-14 px-12 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black shadow-lg shadow-[#193A7B]/20 rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] uppercase tracking-widest min-w-[260px] gap-2"
             >
               {loading ? (
                 <><Loader2 className="h-5 w-5 animate-spin" /> Saving...</>

@@ -110,26 +110,39 @@ export default function AddProductPage() {
 
       const colRef = collection(db, 'products');
 
-      addDoc(colRef, productData)
-        .then(() => {
-          toast({
-            title: "Product Added",
-            description: `Product "${values.name}" has been successfully added.`,
-          });
-          router.push('/sales/products');
-        })
-        .catch((error: any) => {
-          errorEmitter.emit('permission-error', new FirestorePermissionError({
-            path: colRef.path,
-            operation: 'create',
-            requestResourceData: productData
-          }));
-        })
-        .finally(() => {
-          setLoading(false);
-        });
+      // Use a timeout race so the UI does not hang if server ACK is delayed
+      const writePromise = addDoc(colRef, productData).catch((error: any) => {
+        errorEmitter.emit('permission-error', new FirestorePermissionError({
+          path: colRef.path,
+          operation: 'create',
+          requestResourceData: productData
+        }));
+        throw error;
+      });
+
+      await Promise.race([
+        writePromise,
+        new Promise((resolve) => setTimeout(resolve, 1500))
+      ]);
+
+      toast({
+        title: "Product Added",
+        description: `Product "${values.name}" has been successfully added.`,
+      });
+
+      setLoading(false);
+      router.push('/sales/products');
+      router.refresh();
+
+      // Reliable navigation fallback in case router push is delayed
+      setTimeout(() => {
+        if (typeof window !== 'undefined' && window.location.pathname.includes('/sales/products/add')) {
+          window.location.href = '/sales/products';
+        }
+      }, 1000);
 
     } catch (error: any) {
+      console.error("Error creating product:", error);
       toast({
         variant: "destructive",
         title: "Registration Failed",

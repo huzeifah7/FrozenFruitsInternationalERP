@@ -584,7 +584,7 @@ export default function CNSSPage() {
         <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
           <span>Profile</span>
           <span className="opacity-30">/</span>
-          <span className="text-[#7a9800]">CNSS Declarations follow up</span>
+          <span className="text-[#193A7B]">CNSS Declarations follow up</span>
         </div>
       </div>
 
@@ -722,7 +722,7 @@ export default function CNSSPage() {
             <Button 
               onClick={handleGenerateAndExport}
               disabled={isExporting}
-              className="h-11 rounded-xl bg-[#7a9800] hover:bg-[#6c8500] text-white font-bold transition-all uppercase tracking-wider text-xs flex items-center justify-center gap-2 px-6 shadow-md shadow-[#7a9800]/10"
+              className="h-11 rounded-xl bg-[#193A7B] hover:bg-[#0F2552] text-white font-bold transition-all uppercase tracking-wider text-xs flex items-center justify-center gap-2 px-6 shadow-md shadow-[#193A7B]/10"
             >
               {isExporting ? <Loader2 size={16} className="animate-spin" /> : <FileSpreadsheet size={16} />}
               {isExporting ? 'Exporting...' : 'Suivi CNSS Excel'}

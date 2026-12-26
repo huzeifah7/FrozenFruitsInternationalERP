@@ -31,7 +31,7 @@ export default function UnauthorizedPage() {
         <div className="pt-4">
           <Button 
             onClick={() => router.push('/dashboard')}
-            className="h-12 w-full bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl font-bold tracking-wide transition-all"
+            className="h-12 w-full bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl font-bold tracking-wide transition-all"
           >
             Go to Dashboard
           </Button>

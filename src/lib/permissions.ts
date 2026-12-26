@@ -22,7 +22,7 @@ export const permissionsRegistry: AppModule[] = [
   // Sales
   { moduleKey: 'sales.customers', label: 'Customers', sidebarParent: 'Sales', basePath: '/sales/customers' },
   { moduleKey: 'sales.products', label: 'Products', sidebarParent: 'Sales', basePath: '/sales/products' },
-  { moduleKey: 'sales.orders', label: 'Orders', sidebarParent: 'Sales', basePath: '/sales/orders' },
+  { moduleKey: 'sales.orders', label: 'Contracts', sidebarParent: 'Sales', basePath: '/sales/orders' },
 
   // Quality
   { moduleKey: 'quality.main-farms', label: 'Main Farms', sidebarParent: 'Quality', basePath: '/quality/main-farms' },
@@ -34,13 +34,12 @@ export const permissionsRegistry: AppModule[] = [
   { moduleKey: 'quality.stock', label: 'Quality Stock Situations', sidebarParent: 'Quality', basePath: '/quality/stock' },
 
   // Production
-  { moduleKey: 'production.dashboard', label: 'Dashboard', sidebarParent: 'Production', basePath: '/production/dashboard' },
-  { moduleKey: 'production.orders', label: 'Orders', sidebarParent: 'Production', basePath: '/production/orders' },
   { moduleKey: 'production.raw-materials', label: 'Raw Materials', sidebarParent: 'Production', basePath: '/production/raw-materials' },
   { moduleKey: 'production.output', label: 'Products Output', sidebarParent: 'Production', basePath: '/production/output' },
   { moduleKey: 'production.daily-reports', label: 'Production Daily Report', sidebarParent: 'Production', basePath: '/production/daily-reports' },
   { moduleKey: 'production.feeds', label: 'Production Feeds', sidebarParent: 'Production', basePath: '/production/feeds' },
   { moduleKey: 'production.inventories', label: 'Inventories', sidebarParent: 'Production', basePath: '/production/inventories' },
+  { moduleKey: 'production.rm-stock', label: 'RM Stock', sidebarParent: 'Production', basePath: '/production/rm-stock' },
   { moduleKey: 'production.crates', label: 'Crates Follow Up', sidebarParent: 'Production', basePath: '/production/crates' },
 
   // Procurement
@@ -83,6 +82,7 @@ export const permissionsRegistry: AppModule[] = [
   { moduleKey: 'settings.payment-terms', label: 'Payment Terms', sidebarParent: 'Settings', basePath: '/settings/payment-terms' },
   { moduleKey: 'settings.contact', label: 'Contact', sidebarParent: 'Settings', basePath: '/settings/contact' },
   { moduleKey: 'settings.seasons', label: 'Seasons', sidebarParent: 'Settings', basePath: '/settings/seasons' },
+  { moduleKey: 'settings.exchange-rate', label: 'Exchange Rate', sidebarParent: 'Settings', basePath: '/settings/exchange-rate' },
 ];
 
 export interface UserAccessRight {

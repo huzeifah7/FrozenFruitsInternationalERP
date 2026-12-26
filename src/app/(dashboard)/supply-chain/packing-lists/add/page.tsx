@@ -526,7 +526,7 @@ export default function AddPackingListPage() {
   if (ordersLoading || transportLoading) {
     return (
       <div className="p-8 flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-12 w-12 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-12 w-12 animate-spin text-[#193A7B]" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-4">Loading Master Data...</p>
       </div>
     );
@@ -648,7 +648,7 @@ export default function AddPackingListPage() {
 
           {watchProductionType === 'Prestation' && (
             <div className="mb-4 px-2">
-              <Button type="button" onClick={() => append({ pallet: '', productId: '', productName: '', lotNumber: '', caliber: '', ggnNumber: orderGgns[0] || '', packagingTypeId: '', packagingTypeName: '', numberOfBoxes: 0, netWeight: 0, grossWeight: 0 })} size="icon" className="h-8 w-8 rounded-sm bg-[#7a9800] hover:bg-[#6c8500]">
+              <Button type="button" onClick={() => append({ pallet: '', productId: '', productName: '', lotNumber: '', caliber: '', ggnNumber: orderGgns[0] || '', packagingTypeId: '', packagingTypeName: '', numberOfBoxes: 0, netWeight: 0, grossWeight: 0 })} size="icon" className="h-8 w-8 rounded-sm bg-[#193A7B] hover:bg-[#0F2552]">
                 <Plus className="h-5 w-5 text-white" />
               </Button>
             </div>
@@ -795,7 +795,7 @@ export default function AddPackingListPage() {
 
         <div className="flex justify-end gap-4 pt-4">
           <Button type="button" variant="outline" onClick={() => router.push('/supply-chain/packing-lists')} className="h-14 px-8 border-slate-200 bg-white font-black text-[10px] text-slate-500 uppercase tracking-[0.2em] rounded-xl hover:bg-slate-50 shadow-sm">Cancel</Button>
-          <Button type="submit" disabled={loading} className="h-14 px-12 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-xl shadow-[#7a9800]/20 uppercase tracking-[0.2em] text-[10px]">
+          <Button type="submit" disabled={loading} className="h-14 px-12 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-xl shadow-[#193A7B]/20 uppercase tracking-[0.2em] text-[10px]">
             {loading ? <><Loader2 className="mr-3 h-5 w-5 animate-spin" /> SAVING...</> : 'Save Packing List'}
           </Button>
         </div>

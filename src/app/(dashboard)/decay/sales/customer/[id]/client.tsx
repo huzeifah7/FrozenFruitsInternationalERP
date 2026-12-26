@@ -544,7 +544,7 @@ export default function DecaySaleByCustomerPage() {
                 <span className="opacity-40">/</span>
                 <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/decay/sales')}>Decay Sales</span>
                 <span className="opacity-40">/</span>
-                <span className="text-[#7a9800] font-black">Decay Sale by Customer</span>
+                <span className="text-[#193A7B] font-black">Decay Sale by Customer</span>
               </div>
               <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
                 Decay Sale by Customer
@@ -555,21 +555,21 @@ export default function DecaySaleByCustomerPage() {
           <div className="flex items-center gap-3">
             <Button 
               onClick={handleOpenAddModal}
-              className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+              className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
               title="Add Payment"
             >
               <Plus size={20} className="stroke-[3]" />
             </Button>
             <Button 
               onClick={handleExportPDF}
-              className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+              className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
               title="Export PDF"
             >
               <FileText size={20} className="stroke-[2.5]" />
             </Button>
             <Button 
               onClick={handleExportExcel}
-              className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+              className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
               title="Export Excel"
             >
               <Download size={20} className="stroke-[2.5]" />
@@ -585,7 +585,7 @@ export default function DecaySaleByCustomerPage() {
               type="date"
               value={startDate}
               onChange={e => setStartDate(e.target.value)}
-              className="h-11 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#7a9800]"
+              className="h-11 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#193A7B]"
             />
           </div>
           <div className="space-y-1.5">
@@ -594,12 +594,12 @@ export default function DecaySaleByCustomerPage() {
               type="date"
               value={endDate}
               onChange={e => setEndDate(e.target.value)}
-              className="h-11 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#7a9800]"
+              className="h-11 rounded-xl bg-slate-50/50 border-slate-200 font-bold text-slate-700 focus-visible:ring-[#193A7B]"
             />
           </div>
           <Button
             variant="outline"
-            className="h-11 border-slate-200 text-[#7a9800] font-black uppercase text-[10px] tracking-wider rounded-xl hover:bg-slate-50 gap-2"
+            className="h-11 border-slate-200 text-[#193A7B] font-black uppercase text-[10px] tracking-wider rounded-xl hover:bg-slate-50 gap-2"
             onClick={() => {
               setStartDate('');
               setEndDate('');
@@ -612,12 +612,12 @@ export default function DecaySaleByCustomerPage() {
         {/* Statistics Cards */}
         <div className="max-w-[1600px] mx-auto mb-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center justify-between relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-20 h-20 bg-[#7a9800]/5 rounded-bl-full -z-10" />
+            <div className="absolute top-0 right-0 w-20 h-20 bg-[#193A7B]/5 rounded-bl-full -z-10" />
             <div className="space-y-1">
               <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Sales</span>
               <div className="text-xl font-black text-[#2e1d52]">{isLoading ? '—' : stats.totalSales.toLocaleString(undefined, { maximumFractionDigits: 2 })} <span className="text-xs text-slate-400 font-bold">dh</span></div>
             </div>
-            <div className="h-11 w-11 rounded-2xl bg-[#7a9800]/10 flex items-center justify-center text-[#7a9800]"><DollarSign size={20} /></div>
+            <div className="h-11 w-11 rounded-2xl bg-[#193A7B]/10 flex items-center justify-center text-[#193A7B]"><DollarSign size={20} /></div>
           </div>
 
           <div className="bg-white p-6 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-100/80 flex items-center justify-between relative overflow-hidden">
@@ -676,10 +676,10 @@ export default function DecaySaleByCustomerPage() {
           <Tabs defaultValue="solde" onValueChange={val => setActiveTab(val as any)} className="space-y-6">
             
             <TabsList className="bg-slate-100 p-1.5 rounded-2xl border border-slate-200 flex gap-1 max-w-[300px]">
-              <TabsTrigger value="solde" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#7a9800] data-[state=active]:shadow-md">
+              <TabsTrigger value="solde" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#193A7B] data-[state=active]:shadow-md">
                 Solde
               </TabsTrigger>
-              <TabsTrigger value="payments" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#7a9800] data-[state=active]:shadow-md">
+              <TabsTrigger value="payments" className="flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl data-[state=active]:bg-white data-[state=active]:text-[#193A7B] data-[state=active]:shadow-md">
                 Payments
               </TabsTrigger>
             </TabsList>
@@ -706,7 +706,7 @@ export default function DecaySaleByCustomerPage() {
                       </TableHeader>
                       <TableBody>
                         {isLoading ? (
-                          <TableRow><TableCell colSpan={10} className="h-48 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#7a9800] mx-auto" /></TableCell></TableRow>
+                          <TableRow><TableCell colSpan={10} className="h-48 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#193A7B] mx-auto" /></TableCell></TableRow>
                         ) : filteredInvoices.length === 0 ? (
                           <TableRow><TableCell colSpan={10} className="h-48 text-center text-slate-400 font-bold uppercase tracking-wider text-[10px]">No invoices recorded</TableCell></TableRow>
                         ) : (
@@ -746,7 +746,7 @@ export default function DecaySaleByCustomerPage() {
                                 </DropdownMenu>
                               </TableCell>
                               <TableCell 
-                                className={cn("font-bold text-slate-700 whitespace-nowrap cursor-pointer hover:text-[#7a9800] hover:underline decoration-2", densityPaddingClass)}
+                                className={cn("font-bold text-slate-700 whitespace-nowrap cursor-pointer hover:text-[#193A7B] hover:underline decoration-2", densityPaddingClass)}
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   router.push(`/decay/sales/${row.id}`);
@@ -755,7 +755,7 @@ export default function DecaySaleByCustomerPage() {
                                 {row.invoiceNumber}
                               </TableCell>
                             <TableCell 
-                              className={cn("font-bold text-slate-600 whitespace-nowrap cursor-pointer hover:text-[#7a9800] hover:underline decoration-2", densityPaddingClass)}
+                              className={cn("font-bold text-slate-600 whitespace-nowrap cursor-pointer hover:text-[#193A7B] hover:underline decoration-2", densityPaddingClass)}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 router.push(`/decay/loading/${row.id}/edit`);
@@ -766,7 +766,7 @@ export default function DecaySaleByCustomerPage() {
                               <TableCell className={cn("font-black text-[#2e1d52] whitespace-nowrap", densityPaddingClass)}>{row.customerName}</TableCell>
                               <TableCell className={cn("font-black text-slate-700 whitespace-nowrap", densityPaddingClass)}>{row.totalQuantity.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">KG</span></TableCell>
                               <TableCell className={cn("font-black text-slate-600 whitespace-nowrap", densityPaddingClass)}>{row.price.toLocaleString(undefined, { maximumFractionDigits: 2 })} <span className="text-[9px] text-slate-400 font-bold uppercase">dh/KG</span></TableCell>
-                              <TableCell className={cn("font-black text-[#7a9800] whitespace-nowrap", densityPaddingClass)}>{row.totalAmount.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">dh</span></TableCell>
+                              <TableCell className={cn("font-black text-[#193A7B] whitespace-nowrap", densityPaddingClass)}>{row.totalAmount.toLocaleString()} <span className="text-[9px] text-slate-400 font-bold uppercase">dh</span></TableCell>
                               <TableCell className={cn("font-bold text-slate-500 whitespace-nowrap", densityPaddingClass)}>{row.paymentMethod}</TableCell>
                               <TableCell className={cn("font-medium text-slate-500 whitespace-nowrap", densityPaddingClass)}>{row.created_by?.split('@')[0] || row.created_by}</TableCell>
                               <TableCell className={cn("font-medium text-slate-500 whitespace-nowrap", densityPaddingClass)}>{row.updated_by?.split('@')[0] || row.updated_by}</TableCell>
@@ -792,7 +792,7 @@ export default function DecaySaleByCustomerPage() {
                       </TableHeader>
                       <TableBody>
                         {isLoading ? (
-                          <TableRow><TableCell colSpan={7} className="h-48 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#7a9800] mx-auto" /></TableCell></TableRow>
+                          <TableRow><TableCell colSpan={7} className="h-48 text-center"><Loader2 className="h-8 w-8 animate-spin text-[#193A7B] mx-auto" /></TableCell></TableRow>
                         ) : filteredPayments.length === 0 ? (
                           <TableRow><TableCell colSpan={7} className="h-48 text-center text-slate-400 font-bold uppercase tracking-wider text-[10px]">No payments recorded</TableCell></TableRow>
                         ) : (
@@ -853,7 +853,7 @@ export default function DecaySaleByCustomerPage() {
         {/* Print Header */}
         <div className="flex justify-between items-center border-b-2 border-black pb-4 mb-6">
           <div>
-            <h2 className="text-xl font-bold uppercase tracking-wider text-[#7a9800]">Export Optimum</h2>
+            <h2 className="text-xl font-bold uppercase tracking-wider text-[#193A7B]">Export Optimum</h2>
             <p className="text-[10px] text-gray-500">Route de Marrakech, BP 4000, Agadir, Maroc</p>
             <p className="text-[10px] text-gray-500">Tél: +212 528 123456 | Fax: +212 528 654321</p>
           </div>
@@ -877,7 +877,7 @@ export default function DecaySaleByCustomerPage() {
 
         {/* Print Table 1: Invoices */}
         <div className="mb-6">
-          <h3 className="text-sm font-black uppercase tracking-wider text-gray-700 mb-2 border-l-4 border-[#7a9800] pl-2">Factures Vente Déchets</h3>
+          <h3 className="text-sm font-black uppercase tracking-wider text-gray-700 mb-2 border-l-4 border-[#193A7B] pl-2">Factures Vente Déchets</h3>
           <table className="w-full border-collapse text-[10px] border border-gray-200">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-200">
@@ -976,7 +976,7 @@ export default function DecaySaleByCustomerPage() {
               <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Date *</Label>
               <Input
                 type="date"
-                className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#7a9800]"
+                className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#193A7B]"
                 value={paymentDate}
                 onChange={e => setPaymentDate(e.target.value)}
                 required
@@ -991,7 +991,7 @@ export default function DecaySaleByCustomerPage() {
                 min="0.01"
                 step="0.01"
                 placeholder="Enter amount..."
-                className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#7a9800]"
+                className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#193A7B]"
                 value={paymentAmount}
                 onChange={e => setPaymentAmount(e.target.value)}
                 required
@@ -1002,7 +1002,7 @@ export default function DecaySaleByCustomerPage() {
             <div className="space-y-2">
               <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Select Payment Type *</Label>
               <select
-                className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#7a9800] outline-none transition-all"
+                className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#193A7B] outline-none transition-all"
                 value={paymentMethod}
                 onChange={e => setPaymentMethod(e.target.value as any)}
                 required
@@ -1018,7 +1018,7 @@ export default function DecaySaleByCustomerPage() {
               <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Note</Label>
               <Textarea
                 placeholder="Enter note..."
-                className="rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#7a9800] min-h-[100px] resize-none"
+                className="rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#193A7B] min-h-[100px] resize-none"
                 value={paymentNote}
                 onChange={e => setPaymentNote(e.target.value)}
               />
@@ -1029,7 +1029,7 @@ export default function DecaySaleByCustomerPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-12 px-12 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-lg shadow-[#7a9800]/20 uppercase tracking-widest text-xs min-w-[160px]"
+                className="h-12 px-12 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-lg shadow-[#193A7B]/20 uppercase tracking-widest text-xs min-w-[160px]"
               >
                 {isSubmitting ? <><Loader2 size={16} className="animate-spin mr-2" /> SUBMITTING...</> : 'SUBMIT'}
               </Button>

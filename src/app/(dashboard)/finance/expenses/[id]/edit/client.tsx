@@ -261,7 +261,7 @@ export default function EditExpensePage() {
   if (isExpenseLoading || !initDone) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen">
-        <Loader2 className="h-10 w-10 animate-spin text-[#7a9800]" />
+        <Loader2 className="h-10 w-10 animate-spin text-[#193A7B]" />
       </div>
     );
   }
@@ -296,7 +296,7 @@ export default function EditExpensePage() {
           <Button 
             onClick={handleSave} 
             disabled={loading}
-            className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
+            className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
           >
             {loading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : <Save size={18} className="mr-2" />}
             {loading ? 'Updating...' : 'Update Expense'}
@@ -457,7 +457,7 @@ export default function EditExpensePage() {
           <div>
             <label className="text-xs font-black uppercase text-slate-400 block mb-1">Invoice Attachment</label>
             <Input type="file" onChange={handleFile} className="h-11 rounded-xl bg-slate-50 border-slate-200 mb-2" />
-            {form.invoice_attachment && form.invoice_attachment.startsWith('data:') && <p className="text-xs text-[#7a9800] font-bold">New attachment selected</p>}
+            {form.invoice_attachment && form.invoice_attachment.startsWith('data:') && <p className="text-xs text-[#193A7B] font-bold">New attachment selected</p>}
             {form.invoice_attachment && !form.invoice_attachment.startsWith('data:') && (
               <a href={form.invoice_attachment} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 font-bold underline">View Current Attachment</a>
             )}

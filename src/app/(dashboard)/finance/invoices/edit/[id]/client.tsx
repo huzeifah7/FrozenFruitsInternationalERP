@@ -418,7 +418,7 @@ export default function EditInvoicePage() {
   if (isInvoiceLoading || !isDataLoaded) {
     return (
       <div className="flex flex-col items-center justify-center py-40 gap-4 bg-[#f3f3f3] min-h-screen">
-        <Loader2 className="h-12 w-12 text-[#7a9800] animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#193A7B] animate-spin" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Invoice Details...</p>
       </div>
     );
@@ -562,7 +562,7 @@ export default function EditInvoicePage() {
                   </tbody>
                 </table>
                 <div className="p-3 bg-slate-50 border-t border-slate-100 flex justify-start">
-                  <Button type="button" onClick={handleAddRow} className="h-8 px-3 bg-[#7a9800] hover:bg-[#6c8500] text-white text-[10px] font-black uppercase tracking-widest rounded-lg">
+                  <Button type="button" onClick={handleAddRow} className="h-8 px-3 bg-[#193A7B] hover:bg-[#0F2552] text-white text-[10px] font-black uppercase tracking-widest rounded-lg">
                     <Plus size={12} className="mr-1 stroke-[3]" /> Add Row
                   </Button>
                 </div>
@@ -600,7 +600,7 @@ export default function EditInvoicePage() {
         </ERPCard>
 
         <div className="flex justify-end">
-          <Button type="submit" disabled={isSubmitting || invoiceType === ''} className="bg-[#7a9800] hover:bg-[#6c8500] text-white font-black uppercase tracking-widest text-[10px] h-12 px-8 rounded-xl shadow-lg transition-transform active:scale-95 flex items-center gap-2">
+          <Button type="submit" disabled={isSubmitting || invoiceType === ''} className="bg-[#193A7B] hover:bg-[#0F2552] text-white font-black uppercase tracking-widest text-[10px] h-12 px-8 rounded-xl shadow-lg transition-transform active:scale-95 flex items-center gap-2">
             {isSubmitting ? <Loader2 className="animate-spin" size={14} /> : <Save size={14} />} Update Invoice
           </Button>
         </div>

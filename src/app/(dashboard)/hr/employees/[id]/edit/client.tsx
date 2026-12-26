@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useForm, useFieldArray, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { 
   collection, 
   doc,
@@ -257,8 +257,9 @@ const parseDateForInput = (val: any): string => {
   return '';
 };
 
-export default function EditEmployeePage({ params }: { params: Promise<{ id: string }> }) {
-  const unwrappedParams = React.use(params);
+export default function EditEmployeePage() {
+  const routeParams = useParams<{ id: string }>();
+  const unwrappedParams = { id: routeParams?.id || '' };
   const router = useRouter();
   const db = useFirestore();
   const storage = useStorage();
@@ -464,7 +465,7 @@ export default function EditEmployeePage({ params }: { params: Promise<{ id: str
   };
 
   if (isLoadingEmployee) {
-    return <div className="p-8 flex justify-center"><div className="w-8 h-8 rounded-full border-2 border-[#7a9800] border-t-transparent animate-spin" /></div>;
+    return <div className="p-8 flex justify-center"><div className="w-8 h-8 rounded-full border-2 border-[#193A7B] border-t-transparent animate-spin" /></div>;
   }
 
   const genderVal = form.watch('gender');
@@ -513,7 +514,7 @@ export default function EditEmployeePage({ params }: { params: Promise<{ id: str
       </div>
 
       <form onSubmit={form.handleSubmit(onSubmit, (errors) => {
-        console.error("Form validation errors:", Object.keys(errors), errors);
+        console.warn("Form validation errors:", Object.keys(errors));
         const firstErrorKey = Object.keys(errors)[0];
         const firstError = errors[firstErrorKey as keyof typeof errors];
         toast({

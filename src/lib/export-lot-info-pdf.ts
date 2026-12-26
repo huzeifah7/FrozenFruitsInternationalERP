@@ -1,9 +1,16 @@
 import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import { format } from 'date-fns';
+import {
+  cleanLotCodeForPrint,
+  computeReceptionAggregates,
+} from '@/lib/raw-material-logic';
 
 export interface LotInfoData {
   lotNumber: string;
   dateTime: string;
+  shift?: string;
+  shiftDate?: string;
   locationName: string;
   driverName: string;
   plateNumber: string;
@@ -21,13 +28,14 @@ export interface LotInfoData {
   status?: string;
   remarks?: string;
   pallets?: any[];
+  qualityChecks?: any[];
 }
 
 export async function generateLotInfoPDF(data: LotInfoData) {
   const doc = new jsPDF('p', 'mm', 'a4');
   const pageWidth = doc.internal.pageSize.getWidth();
-  
-  // -- 1. HEADER (Logo & Title) --
+
+  // 1. Header (Logo & Title)
   try {
     const response = await fetch('/FFI_main.png');
     if (response.ok) {
@@ -43,26 +51,26 @@ export async function generateLotInfoPDF(data: LotInfoData) {
       }
     }
   } catch (e) {
-    console.error("Failed to load logo", e);
+    console.error('Failed to load logo', e);
   }
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(16);
+  doc.setTextColor(25, 58, 123);
+  doc.text('Raw Material — Lot Info', pageWidth / 2, 20, { align: 'center' });
   doc.setTextColor(0, 0, 0);
-  doc.text('Lot Info', pageWidth / 2, 20, { align: 'center' });
 
-  // Divider Line
   doc.setLineWidth(0.5);
-  doc.line(14, 32, pageWidth - 14, 32);
+  doc.line(14, 30, pageWidth - 14, 30);
 
-  // -- 2. GENERAL INFORMATION --
-  doc.setFontSize(10);
-  let currentY = 40;
-  const lineSpacing = 8;
+  // 2. General Information
+  doc.setFontSize(9.5);
+  let currentY = 38;
+  const lineSpacing = 7;
   const col1X = 14;
-  const col1ValX = 65;
+  const col1ValX = 58;
   const col2X = 110;
-  const col2ValX = 155;
+  const col2ValX = 152;
 
   const fmtDate = (d: string) => {
     try {
@@ -75,80 +83,148 @@ export async function generateLotInfoPDF(data: LotInfoData) {
   };
 
   const safeNum = (val: any) => Number(val) || 0;
-  const formatKg = (val: any) => `${safeNum(val).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KG`;
+  const formatKg = (val: any) =>
+    `${safeNum(val).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KG`;
 
-  const weightDiff = data.weightDifference !== undefined ? safeNum(data.weightDifference) : (safeNum(data.totalNetWeight) - safeNum(data.blNetWeight));
+  const cleanLot = cleanLotCodeForPrint(data.lotNumber) || data.lotNumber || '-';
+  const weightDiff =
+    data.weightDifference !== undefined
+      ? safeNum(data.weightDifference)
+      : safeNum(data.blNetWeight) - safeNum(data.totalNetWeight);
+  const totalBoxes =
+    (data.pallets || []).reduce((sum, p) => sum + safeNum(p.boxes), 0) ||
+    safeNum(data.boxesIn);
 
   // Left Column
   doc.setFont('helvetica', 'bold');
-  doc.text('Lot number:', col1X, currentY);
+  doc.text('Lot Number:', col1X, currentY);
   doc.text('Date & Time:', col1X, currentY + lineSpacing);
-  doc.text('Location:', col1X, currentY + lineSpacing * 2);
-  doc.text('Driver Name:', col1X, currentY + lineSpacing * 3);
-  doc.text('Plate Number:', col1X, currentY + lineSpacing * 4);
-  doc.text('BL Net Weight:', col1X, currentY + lineSpacing * 5);
-  doc.text('BL Gross Weight:', col1X, currentY + lineSpacing * 6);
-  doc.text('Nombre de caisse:', col1X, currentY + lineSpacing * 7);
+  doc.text('Shift / Shift Date:', col1X, currentY + lineSpacing * 2);
+  doc.text('Location:', col1X, currentY + lineSpacing * 3);
+  doc.text('Driver Name:', col1X, currentY + lineSpacing * 4);
+  doc.text('Plate Number:', col1X, currentY + lineSpacing * 5);
+  doc.text('BL Net Weight:', col1X, currentY + lineSpacing * 6);
+  doc.text('BL Gross Weight:', col1X, currentY + lineSpacing * 7);
 
   doc.setFont('helvetica', 'normal');
-  doc.text(data.lotNumber || '-', col1ValX, currentY);
+  doc.text(cleanLot, col1ValX, currentY);
   doc.text(fmtDate(data.dateTime), col1ValX, currentY + lineSpacing);
-  doc.text(data.locationName || '-', col1ValX, currentY + lineSpacing * 2);
-  doc.text(data.driverName || '-', col1ValX, currentY + lineSpacing * 3);
-  doc.text(data.plateNumber || '-', col1ValX, currentY + lineSpacing * 4);
-  doc.text(formatKg(data.blNetWeight), col1ValX, currentY + lineSpacing * 5);
-  doc.text(formatKg(data.blGrossWeight), col1ValX, currentY + lineSpacing * 6);
-  
-  // Total boxes from all palletizations
-  const totalBoxes = (data.pallets || []).reduce((sum, p) => sum + safeNum(p.boxes), 0);
-  doc.text(totalBoxes.toString(), col1ValX, currentY + lineSpacing * 7);
+  doc.text(
+    [data.shift, data.shiftDate].filter(Boolean).join(' • ') || '-',
+    col1ValX,
+    currentY + lineSpacing * 2
+  );
+  doc.text(data.locationName || '-', col1ValX, currentY + lineSpacing * 3);
+  doc.text(data.driverName || '-', col1ValX, currentY + lineSpacing * 4);
+  doc.text(data.plateNumber || '-', col1ValX, currentY + lineSpacing * 5);
+  doc.text(formatKg(data.blNetWeight), col1ValX, currentY + lineSpacing * 6);
+  doc.text(formatKg(data.blGrossWeight), col1ValX, currentY + lineSpacing * 7);
 
   // Right Column
   doc.setFont('helvetica', 'bold');
   doc.text('Product Name:', col2X, currentY);
   doc.text('Supplier Name:', col2X, currentY + lineSpacing);
-  doc.text('Caisses vides:', col2X, currentY + lineSpacing * 2);
-  doc.text('Total Net Weight:', col2X, currentY + lineSpacing * 3);
-  doc.text('Weight difference:', col2X, currentY + lineSpacing * 4);
+  doc.text('Nombre de caisse:', col2X, currentY + lineSpacing * 2);
+  doc.text('Caisses vides:', col2X, currentY + lineSpacing * 3);
+  doc.text('Total Net Weight:', col2X, currentY + lineSpacing * 4);
+  doc.text('Weight Difference:', col2X, currentY + lineSpacing * 5);
+  doc.text('Overall Decision:', col2X, currentY + lineSpacing * 6);
 
   doc.setFont('helvetica', 'normal');
-  doc.text(data.productFamily || 'Avocado', col2ValX, currentY);
+  doc.text(data.productFamily || '-', col2ValX, currentY);
   doc.text(data.supplierName || '-', col2ValX, currentY + lineSpacing);
-  doc.text(data.emptyBoxes?.toString() || '0', col2ValX, currentY + lineSpacing * 2);
-  doc.text(formatKg(data.totalNetWeight), col2ValX, currentY + lineSpacing * 3);
-  doc.text(formatKg(weightDiff), col2ValX, currentY + lineSpacing * 4);
+  doc.text(String(totalBoxes), col2ValX, currentY + lineSpacing * 2);
+  doc.text(String(data.emptyBoxes || 0), col2ValX, currentY + lineSpacing * 3);
+  doc.text(formatKg(data.totalNetWeight), col2ValX, currentY + lineSpacing * 4);
+  doc.text(
+    `${weightDiff > 0 ? '+' : ''}${formatKg(weightDiff)}`,
+    col2ValX,
+    currentY + lineSpacing * 5
+  );
+  doc.text(data.status || 'Accepted', col2ValX, currentY + lineSpacing * 6);
 
-  currentY += lineSpacing * 8 + 10;
-  doc.setLineWidth(0.5);
-  doc.line(14, currentY - 5, pageWidth - 14, currentY - 5);
+  currentY += lineSpacing * 8 + 8;
+  doc.setLineWidth(0.4);
+  doc.line(14, currentY - 4, pageWidth - 14, currentY - 4);
 
-  // -- 3. QUALITY CHECK --
+  // 3. Quality Check Samples Table
   doc.setFontSize(12);
   doc.setFont('helvetica', 'bold');
-  doc.text('Quality Check', 14, currentY);
-  currentY += 8;
+  doc.setTextColor(25, 58, 123);
+  doc.text('Quality Check', 14, currentY + 2);
+  doc.setTextColor(0, 0, 0);
+  currentY += 6;
 
-  doc.setFontSize(10);
-  const qcCol1X = 14;
-  const qcCol1ValX = 65;
-  
-  doc.setFont('helvetica', 'bold');
-  doc.text('Calibre dominant:', qcCol1X, currentY);
-  doc.text('Petit calibre %:', qcCol1X, currentY + lineSpacing);
-  doc.text('% Dechet:', qcCol1X, currentY + lineSpacing * 2);
-  doc.text('Statut:', qcCol1X, currentY + lineSpacing * 3);
-  doc.text('Remarque:', qcCol1X, currentY + lineSpacing * 4);
+  const qcRows = data.qualityChecks || [];
+  if (qcRows.length > 0) {
+    const agg = computeReceptionAggregates([], [], qcRows);
+    const body = qcRows.map((q, idx) => [
+      String(q.sampleNumber || idx + 1),
+      `${safeNum(q.sampleSize)} g`,
+      `${safeNum(q.unripeFruits).toFixed(2)}`,
+      `${safeNum(q.ripeFruits).toFixed(2)}`,
+      `${safeNum(q.deformedFruits).toFixed(2)}`,
+      q.decision || 'Accepted',
+      q.remarks || '-',
+    ]);
 
-  doc.setFont('helvetica', 'normal');
-  doc.text(data.calibreDominant ? String(data.calibreDominant) : '-', qcCol1ValX, currentY);
-  doc.text(data.petitCalibre ? `${data.petitCalibre}%` : '-', qcCol1ValX, currentY + lineSpacing);
-  doc.text(data.dechet ? `${data.dechet}%` : '-', qcCol1ValX, currentY + lineSpacing * 2);
-  doc.text(data.status ? String(data.status) : '-', qcCol1ValX, currentY + lineSpacing * 3);
-  
-  // Wrap remarks text
-  const remarksText = data.remarks ? doc.splitTextToSize(data.remarks, 120) : '-';
-  doc.text(remarksText, qcCol1ValX, currentY + lineSpacing * 4);
+    body.push([
+      'Total / Avg',
+      `${agg.qc.sampleSizeSum} g`,
+      `${agg.qc.unripeAvg.toFixed(2)}`,
+      `${agg.qc.ripeAvg.toFixed(2)}`,
+      `${agg.qc.deformedAvg.toFixed(2)}`,
+      agg.qc.overallDecision,
+      '',
+    ]);
 
-  // -- SAVE AND DOWNLOAD --
-  doc.save(`${data.lotNumber || 'lot_info'}_LotInfo.pdf`);
+    autoTable(doc, {
+      startY: currentY,
+      head: [
+        [
+          'Sample #',
+          'Sample Size (g)',
+          'Unripe Fruits',
+          'Ripe Fruits',
+          'Deformed Fruits',
+          'Decision',
+          'Remarks',
+        ],
+      ],
+      body,
+      theme: 'grid',
+      headStyles: {
+        fillColor: [25, 58, 123],
+        textColor: [255, 255, 255],
+        fontStyle: 'bold',
+        halign: 'center',
+        fontSize: 8.5,
+      },
+      styles: { fontSize: 8.5, cellPadding: 2 },
+      columnStyles: {
+        0: { halign: 'center' },
+        1: { halign: 'right' },
+        2: { halign: 'right' },
+        3: { halign: 'right' },
+        4: { halign: 'right' },
+        5: { halign: 'center' },
+      },
+      willDrawCell: (hookData: any) => {
+        if (hookData.row.index === body.length - 1 && hookData.section === 'body') {
+          doc.setFillColor(219, 234, 254);
+          doc.setFont('helvetica', 'bold');
+        }
+      },
+    });
+  } else {
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`Decision: ${data.status || 'Accepted'}`, 14, currentY + 5);
+    if (data.remarks) {
+      const remarksText = doc.splitTextToSize(`Remarks: ${data.remarks}`, 180);
+      doc.text(remarksText, 14, currentY + 12);
+    }
+  }
+
+  doc.save(`${cleanLot}-Raw_material_Lot_Info.pdf`);
 }

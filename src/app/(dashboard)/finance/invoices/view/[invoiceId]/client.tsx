@@ -409,7 +409,7 @@ export default function ViewInvoicePage() {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-40 gap-4 bg-[#f3f3f3] min-h-screen">
-        <Loader2 className="h-12 w-12 text-[#7a9800] animate-spin" />
+        <Loader2 className="h-12 w-12 text-[#193A7B] animate-spin" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Invoice Details...</p>
       </div>
     );
@@ -524,13 +524,13 @@ export default function ViewInvoicePage() {
           <div className="flex items-center gap-3">
             <Button
               onClick={handleDownloadPdf}
-              className="bg-[#7a9800] hover:bg-[#688200] text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-sm gap-1.5 transition-all print:hidden"
+              className="bg-[#193A7B] hover:bg-[#688200] text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-sm gap-1.5 transition-all print:hidden"
             >
               Download PDF <Printer size={15} />
             </Button>
             <Button
               onClick={handleDownloadExcel}
-              className="bg-[#7a9800] hover:bg-[#688200] text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-sm gap-1.5 transition-all print:hidden"
+              className="bg-[#193A7B] hover:bg-[#688200] text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-sm gap-1.5 transition-all print:hidden"
             >
               Download Excel
             </Button>

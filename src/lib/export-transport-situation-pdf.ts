@@ -45,7 +45,7 @@ export const generateTransportSituationPDF = async ({
   };
 
   const primaryColor = [46, 29, 82]; // #2e1d52
-  const accentColor = [122, 152, 0]; // #7a9800
+  const accentColor = [122, 152, 0]; // #193A7B
 
   // Header Section
   if (logoData) {

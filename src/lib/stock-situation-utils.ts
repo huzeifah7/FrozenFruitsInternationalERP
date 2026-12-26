@@ -109,14 +109,13 @@ export async function calculateConsumableLocationStock(
       else if (data.operationType === 'OUT') manualOut += qty;
     });
 
-    // 3. Fetch auto-consumption
+    // 3. Fetch auto-consumption (supports both modern Frozen Fruits 'Finished' & legacy 'Final product')
     let autoOut = 0;
     let remainingBalance = 0;
-    
+
     const outputsQuery = query(
       collection(db, 'production_output'),
-      where('locationId', '==', locationId),
-      where('palletisationType', 'in', ['Final product', 'Final Product', 'final product'])
+      where('locationId', '==', locationId)
     );
     const outputsSnap = await getDocs(outputsQuery);
 
@@ -128,7 +127,16 @@ export async function calculateConsumableLocationStock(
 
     outputsSnap.docs.forEach(docSnap => {
       const data = docSnap.data();
-      if (data.seasonId && data.seasonId !== seasonId) return; // filter by seasonId if it exists
+      const docSeason = data.season_id || data.seasonId;
+      if (docSeason && docSeason !== seasonId) return;
+
+      // Only count Finished / Final product pallets (exclude pure Semi Finished pallets)
+      const totalStage = String(data.totalOutputType || '').toLowerCase();
+      const legacyType = String(data.palletisationType || '').toLowerCase();
+      const isFinished = totalStage
+        ? totalStage === 'finished' || totalStage.split('|').some((s: string) => s.trim() === 'finished')
+        : legacyType === 'final product';
+      if (!isFinished) return;
 
       cornersPallets++;
       chapeauPallets++;
@@ -146,7 +154,11 @@ export async function calculateConsumableLocationStock(
 
       if (pkgId === consumableId) {
         const itemsList = data.items || [];
-        cartonBoxes += itemsList.reduce((sum: number, it: any) => sum + Number(it.numberOfBoxes || 0), 0);
+        cartonBoxes += itemsList.reduce((sum: number, it: any) => {
+          const itemStage = String(it.outputType || '').toLowerCase();
+          if (itemStage && itemStage.includes('semi')) return sum;
+          return sum + Number(it.numberOfBoxes || 0);
+        }, 0);
       }
     });
 
@@ -215,15 +227,21 @@ export async function calculateSupplierLocationStock(
     }
 
     let supplierName = 'Unknown Supplier';
-    let supSnap = await getDoc(doc(db, 'suppliers', supplierId));
+    let supSnap = await getDoc(doc(db, 'supply_chain_suppliers', supplierId));
     if (supSnap.exists()) {
       const data = supSnap.data();
       supplierName = data.name || data.supplierName || data.title || data.companyName || supplierName;
     } else {
-      const procSupSnap = await getDoc(doc(db, 'procurement_suppliers', supplierId));
-      if (procSupSnap.exists()) {
-        const data = procSupSnap.data();
+      const legacySupSnap = await getDoc(doc(db, 'suppliers', supplierId));
+      if (legacySupSnap.exists()) {
+        const data = legacySupSnap.data();
         supplierName = data.name || data.supplierName || data.title || data.companyName || supplierName;
+      } else {
+        const procSupSnap = await getDoc(doc(db, 'procurement_suppliers', supplierId));
+        if (procSupSnap.exists()) {
+          const data = procSupSnap.data();
+          supplierName = data.name || data.supplierName || data.title || data.companyName || supplierName;
+        }
       }
     }
 

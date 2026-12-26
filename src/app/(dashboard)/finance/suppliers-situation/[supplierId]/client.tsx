@@ -132,7 +132,7 @@ export default function FinanceSupplierSituationDetailsPage() {
         render: (row: any) => (
           <span 
             onClick={() => router.push(`/finance/expenses/${row.id}`)}
-            className="font-bold text-[#2e1d52] hover:text-[#7a9800] transition-colors cursor-pointer underline"
+            className="font-bold text-[#2e1d52] hover:text-[#193A7B] transition-colors cursor-pointer underline"
           >
             {row.invoice_number || '-'}
           </span>
@@ -741,7 +741,7 @@ export default function FinanceSupplierSituationDetailsPage() {
             </div>
             <Button 
               onClick={handleFilter}
-              className="h-10 bg-[#7a9800] hover:bg-[#688200] text-white px-6 rounded-lg font-bold"
+              className="h-10 bg-[#193A7B] hover:bg-[#688200] text-white px-6 rounded-lg font-bold"
             >
               Filter
             </Button>
@@ -750,14 +750,14 @@ export default function FinanceSupplierSituationDetailsPage() {
           <div className="flex items-center gap-2">
             <Button 
               onClick={handleExportExcelCustom}
-              className="h-10 w-10 p-0 bg-[#7a9800] hover:bg-[#688200] text-white rounded-lg flex items-center justify-center"
+              className="h-10 w-10 p-0 bg-[#193A7B] hover:bg-[#688200] text-white rounded-lg flex items-center justify-center"
               title="Export Excel"
             >
                <span className="font-bold text-lg">x</span>
             </Button>
             <Button 
               onClick={handleExportPDFCustom}
-              className="h-10 w-10 p-0 bg-[#7a9800] hover:bg-[#688200] text-white rounded-lg flex items-center justify-center"
+              className="h-10 w-10 p-0 bg-[#193A7B] hover:bg-[#688200] text-white rounded-lg flex items-center justify-center"
               title="Export PDF"
             >
                <span className="font-bold text-xs">PDF</span>
@@ -790,7 +790,7 @@ export default function FinanceSupplierSituationDetailsPage() {
           <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
             <TabsList className="bg-slate-100 rounded-xl p-1">
               <TabsTrigger value="invoices" className="rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:text-[#2e1d52] px-6">Invoices</TabsTrigger>
-              <TabsTrigger value="payments" className="rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:text-[#7a9800] px-6">Payments</TabsTrigger>
+              <TabsTrigger value="payments" className="rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:text-[#193A7B] px-6">Payments</TabsTrigger>
               <TabsTrigger value="credit-notes" className="rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:text-blue-500 px-6">Credit Note</TabsTrigger>
             </TabsList>
             
@@ -821,7 +821,7 @@ export default function FinanceSupplierSituationDetailsPage() {
 
           <TabsContent value="payments" className="m-0 border-none p-0 outline-none">
             {pageLoading ? (
-              <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-[#7a9800]" /></div>
+              <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-[#193A7B]" /></div>
             ) : (
               <ERPTable
                 columns={paymentColumns}

@@ -438,7 +438,7 @@ export default function ExpensesPage() {
             />
             {hasAddAccess && (
               <Button 
-                className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-4 flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
+                className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-4 flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
                 onClick={() => router.push('/finance/expenses/add')}
               >
                 <Plus size={20} className="stroke-[2.5]" />
@@ -461,7 +461,7 @@ export default function ExpensesPage() {
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+            <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Records...</p>
           </div>
         ) : (
@@ -519,7 +519,7 @@ export default function ExpensesPage() {
                       setPaymentMethod(e.target.value);
                       if (e.target.value !== 'Bank Transfer') setBank('');
                     }}
-                    className="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 px-3 text-sm font-medium focus:ring-2 focus:ring-[#7a9800]/20 focus:border-[#7a9800] transition-all outline-none"
+                    className="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 px-3 text-sm font-medium focus:ring-2 focus:ring-[#193A7B]/20 focus:border-[#193A7B] transition-all outline-none"
                   >
                     <option value="">Select Method</option>
                     <option value="Bank Transfer">Bank Transfer</option>
@@ -535,7 +535,7 @@ export default function ExpensesPage() {
                     <select 
                       value={bank} 
                       onChange={e => setBank(e.target.value)}
-                      className="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 px-3 text-sm font-medium focus:ring-2 focus:ring-[#7a9800]/20 focus:border-[#7a9800] transition-all outline-none"
+                      className="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 px-3 text-sm font-medium focus:ring-2 focus:ring-[#193A7B]/20 focus:border-[#193A7B] transition-all outline-none"
                     >
                       <option value="">Select Bank</option>
                       <option value="BMCE EO">BMCE EO</option>
@@ -558,7 +558,7 @@ export default function ExpensesPage() {
                   <Button onClick={() => setPaymentModalOpen(false)} variant="outline" className="h-11 rounded-xl font-bold px-6">
                     Cancel
                   </Button>
-                  <Button onClick={updatePayment} disabled={isUpdatingPayment} className="h-11 bg-[#7a9800] hover:bg-[#6c8500] text-white rounded-xl font-bold px-8 shadow-lg shadow-[#7a9800]/20 transition-all">
+                  <Button onClick={updatePayment} disabled={isUpdatingPayment} className="h-11 bg-[#193A7B] hover:bg-[#0F2552] text-white rounded-xl font-bold px-8 shadow-lg shadow-[#193A7B]/20 transition-all">
                     {isUpdatingPayment ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Update'}
                   </Button>
                 </div>

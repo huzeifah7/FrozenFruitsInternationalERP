@@ -93,7 +93,7 @@ export default function EditContactPage() {
   if (fetching) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-[#f3f3f3] gap-4">
-        <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+        <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading...</p>
       </div>
     );
@@ -117,7 +117,7 @@ export default function EditContactPage() {
             <Button 
               onClick={handleSave} 
               disabled={loading}
-              className="h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
+              className="h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl px-8 font-bold tracking-wide transition-all"
             >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Save size={18} className="mr-2" />}
               Update Contact
@@ -148,7 +148,7 @@ export default function EditContactPage() {
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value)}
-                className={`w-full h-12 px-4 rounded-xl border ${errors.type ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#7a9800]/20`}
+                className={`w-full h-12 px-4 rounded-xl border ${errors.type ? 'border-rose-500' : 'border-slate-200'} bg-slate-50 focus:bg-white transition-all text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#193A7B]/20`}
               >
                 <option value="Business">Business</option>
                 <option value="Logistics">Logistics</option>

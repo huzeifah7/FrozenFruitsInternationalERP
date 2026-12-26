@@ -3,36 +3,49 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { doc, onSnapshot } from '@/firebase/firestore-override';
+import { deleteDoc, doc, onSnapshot } from '@/firebase/firestore-override';
 import { useFirestore } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from '@/components/ui/table';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
-import { 
-  Edit, 
-  ChevronLeft, 
-  Building2, 
-  MapPin, 
-  Wheat, 
-  Scale, 
-  Hash, 
-  Tag, 
-  ShieldCheck, 
-  Download, 
-  FileText, 
-  ExternalLink,
-  Copy,
-  Check,
+import {
+  Building2,
   Calendar,
-  UserCheck
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Download,
+  Edit,
+  ExternalLink,
+  FileText,
+  Hash,
+  MapPin,
+  Scale,
+  ShieldCheck,
+  Tag,
+  Trash2,
+  UserCheck,
+  Wheat,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -48,6 +61,8 @@ interface Certificate {
 interface MainFarm {
   id: string;
   name: string;
+  farmTag?: string;
+  locationTag?: string;
   ggnNumber: string;
   gpsLocation: string;
   farmSize: number;
@@ -64,31 +79,36 @@ export default function ViewMainFarmPage() {
   const router = useRouter();
   const db = useFirestore();
   const { toast } = useToast();
+
   const [data, setData] = useState<MainFarm | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const farmId = params?.id;
 
   useEffect(() => {
     if (!db || !farmId) return;
 
-    const docRef = doc(db, 'main_farms', farmId);
-    
-    const unsubscribe = onSnapshot(docRef, (docSnap) => {
-      if (docSnap.exists()) {
-        const farmData = { id: docSnap.id, ...docSnap.data() } as MainFarm;
-        setData(farmData);
-      } else {
-        setError("Main farm not found.");
+    const unsubscribe = onSnapshot(
+      doc(db, 'main_farms', farmId),
+      (docSnap) => {
+        if (docSnap.exists()) {
+          setData({ id: docSnap.id, ...docSnap.data() } as MainFarm);
+          setError(null);
+        } else {
+          setError('Main farm not found.');
+        }
+        setLoading(false);
+      },
+      (err) => {
+        console.warn('Error fetching main farm:', err?.message || err);
+        setError('Failed to fetch farm data.');
+        setLoading(false);
       }
-      setLoading(false);
-    }, (err) => {
-      console.error(err);
-      setError("Failed to fetch farm data.");
-      setLoading(false);
-    });
+    );
 
     return () => unsubscribe();
   }, [db, farmId]);
@@ -109,14 +129,38 @@ export default function ViewMainFarmPage() {
     navigator.clipboard.writeText(val);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-    toast({ title: "Copied", description: "GGN Number copied to clipboard." });
+    toast({ title: 'Copied', description: 'GGN Number copied to clipboard.' });
+  };
+
+  const handleDelete = async () => {
+    if (!db || !farmId) return;
+    setDeleting(true);
+    try {
+      await deleteDoc(doc(db, 'main_farms', farmId));
+      toast({
+        title: 'Farm Deleted',
+        description: `"${data?.name || 'Main Farm'}" was removed.`,
+      });
+      router.push('/quality/main-farms');
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Delete Failed',
+        description: err?.message || 'Could not delete farm.',
+      });
+      setDeleting(false);
+    }
   };
 
   if (loading) {
     return (
-      <div className="p-6 md:p-8 space-y-6 max-w-6xl mx-auto font-sans">
-        <Skeleton className="h-8 w-64 rounded-xl" />
-        <Skeleton className="h-44 w-full rounded-2xl" />
+      <div className="p-6 md:p-8 space-y-6 max-w-6xl mx-auto">
+        <Skeleton className="h-10 w-64 rounded-xl" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-24 rounded-2xl" />
+          ))}
+        </div>
         <Skeleton className="h-64 w-full rounded-2xl" />
       </div>
     );
@@ -124,270 +168,303 @@ export default function ViewMainFarmPage() {
 
   if (error || !data) {
     return (
-      <div className="p-12 max-w-md mx-auto font-sans text-center space-y-4 bg-white rounded-2xl border border-slate-200/80 shadow-xs mt-12">
-        <Building2 className="w-12 h-12 text-slate-300 mx-auto" />
-        <h2 className="text-xl font-bold text-slate-900">{error || "Farm not found."}</h2>
-        <Button onClick={() => router.push('/quality/main-farms')} variant="outline" className="rounded-xl">
+      <div className="p-12 max-w-md mx-auto text-center space-y-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm mt-12">
+        <Building2 className="size-12 text-slate-300 mx-auto" />
+        <h2 className="text-xl font-bold text-slate-900">{error || 'Farm not found.'}</h2>
+        <Button
+          onClick={() => router.push('/quality/main-farms')}
+          variant="outline"
+          className="rounded-xl"
+        >
           Back to Main Farms
         </Button>
       </div>
     );
   }
 
-  const hasCoordinates = data.gpsLocation && data.gpsLocation !== '-' && data.gpsLocation.includes(',');
+  const hasCoordinates =
+    Boolean(data.gpsLocation && data.gpsLocation !== '-' && data.gpsLocation.includes(','));
 
   return (
-    <div className="p-6 md:p-8 space-y-8 max-w-6xl mx-auto font-sans">
-      {/* Header section with Breadcrumbs & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs text-slate-400 font-medium mb-1">
-            <Link href="/profile" className="hover:text-slate-600 transition-colors">Profile</Link>
-            <span>/</span>
-            <Link href="/quality/main-farms" className="hover:text-slate-600 transition-colors">Main Farms</Link>
-            <span>/</span>
-            <span className="text-slate-700 font-semibold">View Main Farms</span>
-          </div>
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-            Main Farms View
-          </h1>
-        </div>
-
-        <div className="flex items-center gap-2.5">
+    <div className="p-6 md:p-8 max-w-6xl mx-auto space-y-6 animate-in fade-in duration-300">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
           <Button
+            type="button"
             variant="outline"
+            size="icon"
             onClick={() => router.push('/quality/main-farms')}
-            className="h-10 px-4 rounded-xl border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold gap-2 cursor-pointer"
+            className="h-10 w-10 mt-0.5 rounded-xl border-slate-200 bg-white text-slate-600 hover:text-[#193A7B] hover:bg-slate-50 shrink-0"
           >
-            <ChevronLeft className="w-4 h-4" />
-            <span>Back</span>
+            <ChevronLeft className="size-4" />
           </Button>
-
-          <Button
-            onClick={() => router.push(`/quality/main-farms/${farmId}/edit`)}
-            className="h-10 px-5 rounded-xl bg-[#193A7B] hover:bg-[#132d61] text-white text-xs font-semibold gap-2 shadow-sm shadow-[#193A7B]/20 transition-all hover:shadow-md cursor-pointer"
-          >
-            <Edit className="w-4 h-4" />
-            <span>Edit Farm</span>
-          </Button>
-        </div>
-      </div>
-
-      {/* Hero Overview Card */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 md:p-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#193A7B] to-[#0284C7] text-white flex items-center justify-center font-bold text-xl shadow-md shadow-[#193A7B]/15">
-              {data.name.charAt(0).toUpperCase()}
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{data.name}</h2>
-                {data.farmCodification && data.farmCodification !== '-' && (
-                  <Badge variant="outline" className="font-bold text-xs bg-slate-100 border-slate-200 text-slate-700 uppercase">
-                    {data.farmCodification}
-                  </Badge>
-                )}
-              </div>
-              <div className="flex items-center gap-3 text-xs text-slate-500 flex-wrap">
-                {hasCoordinates ? (
-                  <a
-                    href={`https://www.google.com/maps?q=${encodeURIComponent(data.gpsLocation)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-blue-600 hover:underline font-medium"
-                  >
-                    <MapPin className="w-3.5 h-3.5 text-rose-500" />
-                    <span>{data.gpsLocation}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                ) : (
-                  <span className="flex items-center gap-1 text-slate-400">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>{data.gpsLocation || 'No GPS coordinates'}</span>
-                  </span>
-                )}
-                <span>•</span>
-                <span className="flex items-center gap-1 text-slate-500">
-                  <UserCheck className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Managed by {data.createdByDisplayName || data.createdBy || 'Zakariaa El Yamlahi'}</span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick GGN Badge */}
-          {data.ggnNumber && data.ggnNumber !== '-' && (
-            <div className="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 self-start md:self-auto">
-              <div>
-                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">GlobalG.A.P. GGN</span>
-                <span className="font-mono font-bold text-sm text-slate-800">{data.ggnNumber}</span>
-              </div>
-              <button
-                onClick={() => copyGGN(data.ggnNumber)}
-                className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
-                title="Copy GGN"
+          <div>
+            <nav
+              className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1"
+              aria-label="Breadcrumb"
+            >
+              <span>Quality</span>
+              <ChevronRight className="size-3" />
+              <Link
+                href="/quality/main-farms"
+                className="hover:text-[#193A7B] transition-colors"
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Detailed Metrics Grid */}
-        <div className="pt-6">
-          <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Main Farms Details</h3>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-slate-50/60 rounded-xl p-4 border border-slate-100">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-semibold text-slate-500">Farm Size</span>
-                <Wheat className="w-4 h-4 text-emerald-600" />
-              </div>
-              <div className="text-xl font-bold text-slate-900">
-                {data.farmSize ? data.farmSize.toLocaleString() : '-'}
-              </div>
-              <span className="text-[11px] font-medium text-slate-500">Hectares total area</span>
-            </div>
-
-            <div className="bg-slate-50/60 rounded-xl p-4 border border-slate-100">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-semibold text-slate-500">Estimated Crops</span>
-                <Scale className="w-4 h-4 text-amber-600" />
-              </div>
-              <div className="text-xl font-bold text-slate-900">
-                {data.estimatedCrops ? data.estimatedCrops.toLocaleString() : '-'}
-              </div>
-              <span className="text-[11px] font-medium text-slate-500">Tonnes expected yield</span>
-            </div>
-
-            <div className="bg-slate-50/60 rounded-xl p-4 border border-slate-100">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-semibold text-slate-500">Codification</span>
-                <Tag className="w-4 h-4 text-blue-600" />
-              </div>
-              <div className="text-xl font-bold text-slate-900 font-mono">
-                {data.farmCodification || '-'}
-              </div>
-              <span className="text-[11px] font-medium text-slate-500">Internal farm code</span>
-            </div>
-
-            <div className="bg-slate-50/60 rounded-xl p-4 border border-slate-100">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-semibold text-slate-500">Certificates</span>
-                <ShieldCheck className="w-4 h-4 text-purple-600" />
-              </div>
-              <div className="text-xl font-bold text-slate-900">
-                {data.certificates?.length || 0}
-              </div>
-              <span className="text-[11px] font-medium text-slate-500">Registered documents</span>
+                Main Farms
+              </Link>
+              <ChevronRight className="size-3" />
+              <span className="text-[#0284C7]">View Details</span>
+            </nav>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl md:text-3xl font-bold text-[#193A7B] tracking-tight">
+                {data.name}
+              </h1>
+              {data.farmCodification && data.farmCodification !== '-' && (
+                <Badge
+                  variant="outline"
+                  className="bg-[#0284C7]/10 text-[#0284C7] border-[#0284C7]/20 text-[11px] font-bold uppercase"
+                >
+                  {data.farmCodification}
+                </Badge>
+              )}
             </div>
           </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setDeleteOpen(true)}
+            className="h-10 px-4 rounded-xl border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 font-semibold text-xs gap-2"
+          >
+            <Trash2 className="size-3.5" /> Delete
+          </Button>
+          <Button
+            type="button"
+            onClick={() => router.push(`/quality/main-farms/${data.id}/edit`)}
+            className="h-10 px-5 rounded-xl bg-[#193A7B] hover:bg-[#0F2552] text-white font-semibold text-xs shadow-sm gap-2"
+          >
+            <Edit className="size-3.5" /> Edit Farm
+          </Button>
         </div>
       </div>
 
-      {/* Farm Certificates Section */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/30">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-4 h-4" />
+      {/* KPI Summary Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard
+          label="Farm Size"
+          value={`${Number(data.farmSize || 0).toLocaleString()} Ha`}
+          icon={<Scale className="size-5 text-[#193A7B]" />}
+          iconBg="bg-[#193A7B]/10"
+        />
+        <StatCard
+          label="Estimated Crops"
+          value={`${Number(data.estimatedCrops || 0).toLocaleString()} T`}
+          icon={<Wheat className="size-5 text-emerald-600" />}
+          iconBg="bg-emerald-500/10"
+        />
+        <Card className="border border-slate-200/80 shadow-sm rounded-2xl bg-white">
+          <CardContent className="p-5 flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                GGN Number
+              </p>
+              <div className="flex items-center gap-1.5">
+                <p className="text-lg font-bold text-[#193A7B] tabular-nums truncate">
+                  {data.ggnNumber || '—'}
+                </p>
+                {data.ggnNumber && data.ggnNumber !== '-' && (
+                  <button
+                    type="button"
+                    onClick={() => copyGGN(data.ggnNumber)}
+                    className="p-1 rounded-md text-slate-400 hover:text-[#0284C7] hover:bg-slate-100"
+                    title="Copy GGN"
+                  >
+                    {copied ? (
+                      <Check className="size-3.5 text-emerald-600" />
+                    ) : (
+                      <Copy className="size-3.5" />
+                    )}
+                  </button>
+                )}
+              </div>
             </div>
-            <div>
-              <h3 className="text-base font-bold text-slate-900">Farm Certificates</h3>
-              <p className="text-xs text-slate-400">Compliance accreditations and valid certification audits</p>
+            <div className="h-10 w-10 shrink-0 rounded-xl bg-[#0284C7]/10 text-[#0284C7] flex items-center justify-center">
+              <Hash className="size-5" />
             </div>
-          </div>
+          </CardContent>
+        </Card>
+        <StatCard
+          label="Certificates"
+          value={`${data.certificates?.length || 0} Docs`}
+          icon={<ShieldCheck className="size-5 text-amber-600" />}
+          iconBg="bg-amber-500/10"
+        />
+      </div>
 
-          <Badge variant="outline" className="bg-white border-slate-200 text-slate-700 font-semibold px-3 py-1">
+      {/* Location & Metadata */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Card className="lg:col-span-2 border border-slate-200/80 shadow-sm rounded-2xl bg-white">
+          <CardHeader className="px-6 py-4 border-b border-slate-100 bg-slate-50/60">
+            <CardTitle className="text-sm font-bold text-[#193A7B] flex items-center gap-2">
+              <MapPin className="size-4 text-[#0284C7]" /> Location &amp; Registration
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                GPS Coordinates
+              </p>
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-semibold text-slate-800">
+                  {data.gpsLocation || '—'}
+                </p>
+                {hasCoordinates && (
+                  <a
+                    href={`https://maps.google.com/?q=${encodeURIComponent(data.gpsLocation)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] hover:underline"
+                  >
+                    Map <ExternalLink className="size-3" />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <Tag className="size-3.5" /> Farm Codification
+              </p>
+              <p className="text-sm font-semibold text-slate-800 uppercase">
+                {data.farmCodification || '—'}
+              </p>
+            </div>
+
+            <div className="space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <Tag className="size-3.5" /> Farm Tag
+              </p>
+              <p className="text-sm font-semibold text-[#193A7B] uppercase">
+                {data.farmTag || '—'}
+              </p>
+            </div>
+
+            <div className="space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <Tag className="size-3.5" /> Location Tag
+              </p>
+              <p className="text-sm font-semibold text-[#0284C7] uppercase">
+                {data.locationTag || '—'}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border border-slate-200/80 shadow-sm rounded-2xl bg-white">
+          <CardHeader className="px-6 py-4 border-b border-slate-100 bg-slate-50/60">
+            <CardTitle className="text-sm font-bold text-[#193A7B] flex items-center gap-2">
+              <UserCheck className="size-4 text-[#0284C7]" /> Registered By
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-6 space-y-2">
+            <p className="text-sm font-bold text-slate-800">
+              {data.createdByDisplayName || data.createdBy || 'System'}
+            </p>
+            {data.createdAt?.seconds && (
+              <p className="text-xs text-slate-500 flex items-center gap-1.5">
+                <Calendar className="size-3.5 text-slate-400" />
+                {new Date(data.createdAt.seconds * 1000).toLocaleDateString()}
+              </p>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Certificates Table */}
+      <Card className="border border-slate-200/80 shadow-sm rounded-2xl bg-white overflow-hidden">
+        <CardHeader className="px-6 py-4 border-b border-slate-100 bg-slate-50/60 flex flex-row items-center justify-between">
+          <div>
+            <CardTitle className="text-sm font-bold text-[#193A7B] flex items-center gap-2">
+              <ShieldCheck className="size-4 text-emerald-600" /> Compliance Certificates
+            </CardTitle>
+            <CardDescription className="text-xs text-slate-500">
+              Active quality and audit certifications attached to this farm.
+            </CardDescription>
+          </div>
+          <Badge variant="secondary" className="bg-slate-100 text-[#193A7B] font-bold">
             {data.certificates?.length || 0} Documents
           </Badge>
-        </div>
+        </CardHeader>
 
         <div className="overflow-x-auto">
           <Table>
-            <TableHeader className="bg-slate-50/50 border-b border-slate-100">
-              <TableRow className="hover:bg-transparent">
-                <TableHead className="py-3.5 pl-6 text-xs font-semibold text-slate-600">File Name</TableHead>
-                <TableHead className="py-3.5 text-xs font-semibold text-slate-600">File Type</TableHead>
-                <TableHead className="py-3.5 text-xs font-semibold text-slate-600">File Extension</TableHead>
-                <TableHead className="py-3.5 text-xs font-semibold text-slate-600">Expire Date</TableHead>
-                <TableHead className="py-3.5 text-xs font-semibold text-slate-600">Note</TableHead>
-                <TableHead className="py-3.5 pr-6 text-right text-xs font-semibold text-slate-600">Action</TableHead>
+            <TableHeader className="bg-slate-50/80 border-b border-slate-200/80">
+              <TableRow className="hover:bg-transparent border-none">
+                <TableHead className="px-6 py-3 font-semibold text-[11px] uppercase tracking-wider text-slate-500">
+                  Document Name
+                </TableHead>
+                <TableHead className="px-4 py-3 font-semibold text-[11px] uppercase tracking-wider text-slate-500">
+                  Type
+                </TableHead>
+                <TableHead className="px-4 py-3 font-semibold text-[11px] uppercase tracking-wider text-slate-500">
+                  Expiry Date
+                </TableHead>
+                <TableHead className="px-4 py-3 font-semibold text-[11px] uppercase tracking-wider text-slate-500">
+                  Note
+                </TableHead>
+                <TableHead className="px-6 py-3 text-right font-semibold text-[11px] uppercase tracking-wider text-slate-500">
+                  Action
+                </TableHead>
               </TableRow>
             </TableHeader>
-
             <TableBody>
               {!data.certificates || data.certificates.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="py-12 text-center text-xs text-slate-400 italic">
-                    <div className="flex flex-col items-center justify-center space-y-2">
-                      <FileText className="w-8 h-8 text-slate-300" />
-                      <p className="font-semibold text-slate-600">No certificates attached</p>
-                      <p className="text-slate-400">Use Edit Farm to upload Global GAP, BRC, or other documentation.</p>
-                    </div>
+                  <TableCell colSpan={5} className="h-36 text-center text-xs text-slate-400">
+                    No certificates attached to this farm yet.
                   </TableCell>
                 </TableRow>
               ) : (
-                data.certificates.map((cert, index) => (
-                  <TableRow key={index} className="border-b border-slate-100 text-xs text-slate-700 hover:bg-slate-50/60">
-                    {/* File Name */}
-                    <TableCell className="py-4 pl-6 font-semibold text-slate-900">
-                      <div className="flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-blue-600 shrink-0" />
-                        <span>{cert.fileName || '-'}</span>
+                data.certificates.map((cert, idx) => (
+                  <TableRow
+                    key={idx}
+                    className="border-b border-slate-100 last:border-0 hover:bg-slate-50/80"
+                  >
+                    <TableCell className="px-6 py-3.5 font-semibold text-sm text-slate-800">
+                      <div className="flex items-center gap-2.5">
+                        <FileText className="size-4 text-[#0284C7] shrink-0" />
+                        <span>{cert.fileName || 'Certificate'}</span>
                       </div>
                     </TableCell>
-
-                    {/* File Type */}
-                    <TableCell className="py-4">
-                      <Badge variant="outline" className="font-bold text-[10px] bg-blue-50/60 border-blue-200/60 text-blue-700">
+                    <TableCell className="px-4 py-3.5">
+                      <Badge
+                        variant="outline"
+                        className="bg-emerald-50 text-emerald-700 border-emerald-200 text-[11px]"
+                      >
                         {cert.fileType || 'Document'}
                       </Badge>
                     </TableCell>
-
-                    {/* File Extension */}
-                    <TableCell className="py-4 font-mono text-[11px] text-slate-500 uppercase">
-                      {cert.fileExtension || 'PDF'}
+                    <TableCell className="px-4 py-3.5 text-xs font-medium text-slate-600 tabular-nums">
+                      {cert.expiryDate || '—'}
                     </TableCell>
-
-                    {/* Expire Date */}
-                    <TableCell className="py-4 font-medium text-slate-700">
-                      {cert.expiryDate ? (
-                        <div className="flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                          <span>{cert.expiryDate}</span>
-                        </div>
-                      ) : (
-                        '-'
-                      )}
+                    <TableCell className="px-4 py-3.5 text-xs text-slate-500 max-w-xs truncate">
+                      {cert.note || '—'}
                     </TableCell>
-
-                    {/* Note */}
-                    <TableCell className="py-4 text-slate-600">
-                      {cert.note ? (
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-medium">
-                          {cert.note}
-                        </span>
-                      ) : (
-                        '-'
-                      )}
-                    </TableCell>
-
-                    {/* Download Action */}
-                    <TableCell className="py-4 pr-6 text-right">
+                    <TableCell className="px-6 py-3.5 text-right">
                       {cert.fileUrl ? (
                         <Button
-                          size="sm"
+                          type="button"
                           variant="outline"
-                          onClick={() => handleDownload(cert.fileUrl, `${cert.fileName}.${cert.fileExtension || 'pdf'}`)}
-                          className="h-8 px-3 rounded-lg border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-semibold gap-1.5 cursor-pointer shadow-2xs"
+                          size="sm"
+                          onClick={() => handleDownload(cert.fileUrl, cert.fileName)}
+                          className="h-8 px-3 rounded-lg text-xs font-semibold gap-1.5"
                         >
-                          <Download className="w-3.5 h-3.5 text-slate-500" />
-                          <span>Download</span>
+                          <Download className="size-3.5" /> Download
                         </Button>
                       ) : (
-                        <span className="text-slate-400 text-xs">-</span>
+                        <span className="text-xs text-slate-400">No file</span>
                       )}
                     </TableCell>
                   </TableRow>
@@ -396,7 +473,60 @@ export default function ViewMainFarmPage() {
             </TableBody>
           </Table>
         </div>
-      </div>
+      </Card>
+
+      <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+        <AlertDialogContent className="rounded-2xl">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Main Farm?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete{' '}
+              <span className="font-semibold text-slate-800">{data.name}</span>? This action
+              cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="rounded-xl">Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDelete}
+              disabled={deleting}
+              className="rounded-xl bg-rose-600 hover:bg-rose-700 text-white"
+            >
+              {deleting ? 'Deleting...' : 'Delete Farm'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
+  );
+}
+
+function StatCard({
+  label,
+  value,
+  icon,
+  iconBg,
+}: {
+  label: string;
+  value: string;
+  icon: React.ReactNode;
+  iconBg: string;
+}) {
+  return (
+    <Card className="border border-slate-200/80 shadow-sm rounded-2xl bg-white">
+      <CardContent className="p-5 flex items-center justify-between gap-3">
+        <div className="space-y-1 min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            {label}
+          </p>
+          <p className="text-xl font-bold text-[#193A7B] tabular-nums truncate">{value}</p>
+        </div>
+        <div
+          className={`h-10 w-10 shrink-0 rounded-xl flex items-center justify-center ${iconBg}`}
+        >
+          {icon}
+        </div>
+      </CardContent>
+    </Card>
   );
 }

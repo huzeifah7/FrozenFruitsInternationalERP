@@ -140,7 +140,7 @@ export default function FinanceSuppliersSituationPage() {
       render: (row: any) => (
         <span 
           onClick={() => router.push(`/finance/suppliers-situation/${row.id}`)}
-          className="font-bold text-[#2e1d52] hover:text-[#7a9800] transition-colors uppercase cursor-pointer"
+          className="font-bold text-[#2e1d52] hover:text-[#193A7B] transition-colors uppercase cursor-pointer"
         >
           {row.supplier_name || '-'}
         </span>
@@ -171,7 +171,7 @@ export default function FinanceSuppliersSituationPage() {
       accessorKey: 'open_amount',
       align: 'right' as const,
       render: (row: any) => (
-        <span className="font-black text-[#7a9800]">
+        <span className="font-black text-[#193A7B]">
           {formatAmount(row.open_amount)}
         </span>
       )
@@ -433,7 +433,7 @@ export default function FinanceSuppliersSituationPage() {
 
         {pageLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+            <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Balances...</p>
           </div>
         ) : (

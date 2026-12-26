@@ -1,8 +1,6 @@
 /**
- * Raw Materials Stock Export Utility
- * Supports: Excel (.xlsx) and HTML Print/PDF
- *
- * Uses SheetJS (xlsx) — client-side only.
+ * Raw Materials Export Utility (Frozen Fruits 16-Column Spec)
+ * Supports: Branded Excel (.xlsx via ExcelJS) and A4 Landscape Print/PDF
  */
 
 import ExcelJS from 'exceljs';
@@ -10,188 +8,233 @@ import { format } from 'date-fns';
 
 export interface RawMaterialExportRow {
   lotNumber: string;
+  productName: string;
   locationName: string;
   dateTime: string;
   supplierName: string;
+  note: string;
   plateNumber: string;
   blNetWeight: number;
   netWeight: number;
-  decayNetWeight: number;
-  weightDifference: number;
-  boxesIn: number;
+  gradeANetWeight: number;
+  gradeBNetWeight: number;
+  weightDifference: number; // Signed: BL Net Weight - Pallet Net Weight
+  blGrossWeight: number;
+  driverName: string;
+  shiftDate: string;
+  farmName: string;
+  boxesIn?: number;
 }
 
 // ─────────────────────────────────────────────
-// EXCEL EXPORT (ExcelJS)
+// EXCEL EXPORT (ExcelJS — 16 Reference Columns A..P)
 // ─────────────────────────────────────────────
 export async function exportRawMaterialsExcel(rows: RawMaterialExportRow[]): Promise<void> {
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet('Raw Materials', {
-    pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+    pageSetup: {
+      paperSize: 9,
+      orientation: 'landscape',
+      fitToPage: true,
+      fitToWidth: 1,
+      fitToHeight: 0,
+    },
   });
 
-  // ── 1. Fetch & Insert Logo ──────────────────
+  // 1. Insert Logo at A1
   try {
     const response = await fetch('/FFI_main.png');
-    const blob = await response.blob();
-    const arrayBuffer = await blob.arrayBuffer();
-    const imageId = wb.addImage({
-      buffer: arrayBuffer,
-      extension: 'png',
-    });
-    // Insert logo at A1
-    ws.addImage(imageId, {
-      tl: { col: 0, row: 0 },
-      ext: { width: 120, height: 60 }
-    });
+    if (response.ok) {
+      const blob = await response.blob();
+      const arrayBuffer = await blob.arrayBuffer();
+      const imageId = wb.addImage({
+        buffer: arrayBuffer,
+        extension: 'png',
+      });
+      ws.addImage(imageId, {
+        tl: { col: 0, row: 0 },
+        ext: { width: 130, height: 60 },
+      });
+    }
   } catch (err) {
     console.error('Failed to load logo for Excel export', err);
   }
 
-  // ── 2. Build Title Row ──────────────────────
+  // 2. Title Row
   const titleRow = ws.getRow(1);
   titleRow.height = 46;
-  ws.mergeCells('A1:J1');
+  ws.mergeCells('A1:P1');
   const titleCell = ws.getCell('A1');
-  titleCell.value = 'RAW MATERIAL';
-  titleCell.font = { bold: true, size: 20, color: { argb: 'FF3D5A00' } };
+  titleCell.value = 'RAW MATERIALS';
+  titleCell.font = { bold: true, size: 20, color: { argb: 'FF193A7B' } };
   titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
-  
-  // Spacer Row
+
   ws.getRow(2).height = 8;
 
-  // ── 3. Configure Columns & Header ───────────
+  // 3. Columns & Header (16 columns matching Frozen Fruits reference)
   ws.columns = [
-    { key: 'lotNumber', width: 16 },
-    { key: 'locationName', width: 16 },
-    { key: 'dateTime', width: 22 },
-    { key: 'supplierName', width: 24 },
+    { key: 'lotNumber', width: 22 },
+    { key: 'productName', width: 18 },
+    { key: 'locationName', width: 18 },
+    { key: 'dateTime', width: 20 },
+    { key: 'supplierName', width: 22 },
+    { key: 'note', width: 18 },
     { key: 'plateNumber', width: 14 },
-    { key: 'blNetWeight', width: 20 },
-    { key: 'netWeight', width: 18 },
-    { key: 'decayNetWeight', width: 22 },
-    { key: 'weightDifference', width: 22 },
-    { key: 'boxesIn', width: 12 },
+    { key: 'blNetWeight', width: 16 },
+    { key: 'netWeight', width: 15 },
+    { key: 'gradeANetWeight', width: 18 },
+    { key: 'gradeBNetWeight', width: 18 },
+    { key: 'weightDifference', width: 18 },
+    { key: 'blGrossWeight', width: 16 },
+    { key: 'driverName', width: 18 },
+    { key: 'shiftDate', width: 13 },
+    { key: 'farmName', width: 18 },
   ];
 
   const headerRow = ws.getRow(3);
-  headerRow.height = 38;
+  headerRow.height = 34;
   headerRow.values = [
     'Lot Number',
+    'Product',
     'Location',
-    'Date and Time',
+    'Date Time',
     'Supplier',
+    'Note',
     'Plate Number',
     'BL Net Weight (KG)',
     'Net Weight (KG)',
-    'Decay Net Weight (KG)',
+    'Grade A Net Weight (KG)',
+    'Grade B Net Weight (KG)',
     'Weight Difference (KG)',
-    'Boxes IN',
+    'BL Gross Weight (KG)',
+    'Driver Name',
+    'Shift Date',
+    'Farm',
   ];
 
-  for (let i = 1; i <= 10; i++) {
+  for (let i = 1; i <= 16; i++) {
     const cell = headerRow.getCell(i);
-    cell.font = { bold: true, size: 10, color: { argb: 'FF1A3A00' } };
-    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD9D6B0' } };
+    cell.font = { bold: true, size: 10, color: { argb: 'FFFFFFFF' } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF193A7B' } };
     cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
     cell.border = {
-      top: { style: 'thin' },
-      left: { style: 'thin' },
-      bottom: { style: 'thin' },
-      right: { style: 'thin' }
+      top: { style: 'thin', color: { argb: 'FF0F2552' } },
+      left: { style: 'thin', color: { argb: 'FF0F2552' } },
+      bottom: { style: 'thin', color: { argb: 'FF0F2552' } },
+      right: { style: 'thin', color: { argb: 'FF0F2552' } },
     };
   }
 
-  // ── 4. Freeze Pane & Auto-Filter ────────────
   ws.views = [{ state: 'frozen', ySplit: 3 }];
-  ws.autoFilter = { from: 'A3', to: 'J3' };
+  ws.autoFilter = { from: 'A3', to: 'P3' };
 
-  // ── 5. Add Data Rows ────────────────────────
+  const numericCols = new Set([8, 9, 10, 11, 12, 13]);
+
+  // 4. Data Rows
   rows.forEach((r, idx) => {
     const isAlt = idx % 2 === 1;
     const row = ws.addRow({
       lotNumber: r.lotNumber || '',
+      productName: r.productName || '',
       locationName: r.locationName || '',
       dateTime: r.dateTime || '',
       supplierName: r.supplierName || '',
+      note: r.note || '',
       plateNumber: r.plateNumber || '',
       blNetWeight: Number(r.blNetWeight) || 0,
       netWeight: Number(r.netWeight) || 0,
-      decayNetWeight: Number(r.decayNetWeight) || 0,
+      gradeANetWeight: Number(r.gradeANetWeight) || 0,
+      gradeBNetWeight: Number(r.gradeBNetWeight) || 0,
       weightDifference: Number(r.weightDifference) || 0,
-      boxesIn: Number(r.boxesIn) || 0,
+      blGrossWeight: Number(r.blGrossWeight) || 0,
+      driverName: r.driverName || '',
+      shiftDate: r.shiftDate || '',
+      farmName: r.farmName || '',
     });
     row.height = 22;
 
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 16; i++) {
       const cell = row.getCell(i);
       cell.font = { size: 9 };
-      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: isAlt ? 'FFF5F3EC' : 'FFFFFFFF' } };
-      cell.border = {
-        top: { style: 'thin', color: { argb: 'FFBBBBBB' } },
-        left: { style: 'thin', color: { argb: 'FFBBBBBB' } },
-        bottom: { style: 'thin', color: { argb: 'FFBBBBBB' } },
-        right: { style: 'thin', color: { argb: 'FFBBBBBB' } }
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: isAlt ? 'FFEFF6FF' : 'FFFFFFFF' },
       };
-      
-      // Numbers alignment and format
-      if (i >= 6) {
+      cell.border = {
+        top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        right: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+      };
+
+      if (numericCols.has(i)) {
         cell.alignment = { horizontal: 'right', vertical: 'middle' };
-        if (i < 10) {
-            cell.numFmt = '#,##0.00';
-        } else {
-            cell.numFmt = '#,##0'; // Boxes IN
-        }
+        cell.numFmt = '#,##0.00';
       } else {
         cell.alignment = { horizontal: 'left', vertical: 'middle' };
       }
     }
   });
 
-  // ── 6. Add Totals Row ───────────────────────
+  // 5. Totals Row
   const totalBL = rows.reduce((s, r) => s + Number(r.blNetWeight || 0), 0);
   const totalNet = rows.reduce((s, r) => s + Number(r.netWeight || 0), 0);
-  const totalDecay = rows.reduce((s, r) => s + Number(r.decayNetWeight || 0), 0);
+  const totalGradeA = rows.reduce((s, r) => s + Number(r.gradeANetWeight || 0), 0);
+  const totalGradeB = rows.reduce((s, r) => s + Number(r.gradeBNetWeight || 0), 0);
   const totalDiff = rows.reduce((s, r) => s + Number(r.weightDifference || 0), 0);
-  const totalBoxes = rows.reduce((s, r) => s + Number(r.boxesIn || 0), 0);
+  const totalBLGross = rows.reduce((s, r) => s + Number(r.blGrossWeight || 0), 0);
 
   const totalRow = ws.addRow([
-    'TOTAL', '', '', '', '',
-    totalBL, totalNet, totalDecay, totalDiff, totalBoxes
+    'TOTAL',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    totalBL,
+    totalNet,
+    totalGradeA,
+    totalGradeB,
+    totalDiff,
+    totalBLGross,
+    '',
+    '',
+    '',
   ]);
   totalRow.height = 28;
-  ws.mergeCells(`A${totalRow.number}:E${totalRow.number}`);
+  ws.mergeCells(`A${totalRow.number}:G${totalRow.number}`);
+  ws.mergeCells(`N${totalRow.number}:P${totalRow.number}`);
 
-  for (let i = 1; i <= 10; i++) {
+  for (let i = 1; i <= 16; i++) {
     const cell = totalRow.getCell(i);
-    cell.font = { bold: true, size: 11, color: { argb: 'FF1A3A00' } };
-    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFC8D9A0' } };
+    cell.font = { bold: true, size: 10, color: { argb: 'FF0F2552' } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDBEAFE' } };
     cell.border = {
-      top: { style: 'medium', color: { argb: 'FF333333' } },
-      left: { style: 'thin', color: { argb: 'FF333333' } },
-      bottom: { style: 'thin', color: { argb: 'FF333333' } },
-      right: { style: 'thin', color: { argb: 'FF333333' } }
+      top: { style: 'medium', color: { argb: 'FF193A7B' } },
+      left: { style: 'thin', color: { argb: 'FF94A3B8' } },
+      bottom: { style: 'medium', color: { argb: 'FF193A7B' } },
+      right: { style: 'thin', color: { argb: 'FF94A3B8' } },
     };
-    
-    if (i >= 6) {
+
+    if (numericCols.has(i)) {
       cell.alignment = { horizontal: 'right', vertical: 'middle' };
-      if (i < 10) {
-          cell.numFmt = '#,##0.00';
-      } else {
-          cell.numFmt = '#,##0';
-      }
+      cell.numFmt = '#,##0.00';
     } else {
       cell.alignment = { horizontal: 'center', vertical: 'middle' };
     }
   }
 
-  // ── 7. Generate & Download ──────────────────
+  // 6. Download
   const buffer = await wb.xlsx.writeBuffer();
-  const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const blob = new Blob([buffer], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  });
   const url = window.URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `Raw_Materials_${format(new Date(), 'yyyyMMdd_HHmm')}.xlsx`;
+  a.download = `RAW_MATERIALS_${format(new Date(), 'yyyyMMdd_HHmm')}.xlsx`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -199,37 +242,41 @@ export async function exportRawMaterialsExcel(rows: RawMaterialExportRow[]): Pro
 }
 
 // ─────────────────────────────────────────────
-// PDF / PRINT EXPORT  (HTML popup → window.print)
+// PDF / PRINT EXPORT (HTML popup -> window.print)
 // ─────────────────────────────────────────────
 export function printRawMaterialsPDF(
   rows: RawMaterialExportRow[],
   logoPath: string = '/FFI_main.png'
 ): void {
-  const totalBL    = rows.reduce((s, r) => s + Number(r.blNetWeight    || 0), 0);
-  const totalNet   = rows.reduce((s, r) => s + Number(r.netWeight      || 0), 0);
-  const totalDecay = rows.reduce((s, r) => s + Number(r.decayNetWeight || 0), 0);
-  const totalDiff  = rows.reduce((s, r) => s + Number(r.weightDifference || 0), 0);
-  const totalBoxes = rows.reduce((s, r) => s + Number(r.boxesIn        || 0), 0);
+  const totalBL = rows.reduce((s, r) => s + Number(r.blNetWeight || 0), 0);
+  const totalNet = rows.reduce((s, r) => s + Number(r.netWeight || 0), 0);
+  const totalGradeA = rows.reduce((s, r) => s + Number(r.gradeANetWeight || 0), 0);
+  const totalGradeB = rows.reduce((s, r) => s + Number(r.gradeBNetWeight || 0), 0);
+  const totalDiff = rows.reduce((s, r) => s + Number(r.weightDifference || 0), 0);
+  const totalBLGross = rows.reduce((s, r) => s + Number(r.blGrossWeight || 0), 0);
 
   const fmt = (n: number) =>
     n.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  const diffClass = (v: number) => (v >= 0 ? 'pos' : 'neg');
+  const diffClass = (v: number) => (v > 0 ? 'warn' : v < 0 ? 'pos' : '');
 
   const tableRows = rows
     .map(
       (r, i) => `
     <tr class="${i % 2 === 0 ? 'row-even' : 'row-odd'}">
-      <td>${r.lotNumber   || '-'}</td>
-      <td>${r.locationName|| '-'}</td>
-      <td>${r.dateTime    || '-'}</td>
-      <td>${r.supplierName|| '-'}</td>
+      <td>${r.lotNumber || '-'}</td>
+      <td>${r.productName || '-'}</td>
+      <td>${r.locationName || '-'}</td>
+      <td>${r.shiftDate || '-'}</td>
+      <td>${r.supplierName || '-'}</td>
+      <td>${r.note || '-'}</td>
       <td>${r.plateNumber || '-'}</td>
-      <td class="num">${fmt(Number(r.blNetWeight    || 0))}</td>
-      <td class="num">${fmt(Number(r.netWeight      || 0))}</td>
-      <td class="num">${fmt(Number(r.decayNetWeight || 0))}</td>
-      <td class="num ${diffClass(Number(r.weightDifference))}">${fmt(Number(r.weightDifference || 0))}</td>
-      <td class="num">${fmt(Number(r.boxesIn        || 0))}</td>
+      <td class="num">${fmt(Number(r.blNetWeight || 0))}</td>
+      <td class="num">${fmt(Number(r.netWeight || 0))}</td>
+      <td class="num">${fmt(Number(r.gradeANetWeight || 0))}</td>
+      <td class="num">${fmt(Number(r.gradeBNetWeight || 0))}</td>
+      <td class="num ${diffClass(Number(r.weightDifference))}">${Number(r.weightDifference) > 0 ? '+' : ''}${fmt(Number(r.weightDifference || 0))}</td>
+      <td class="num">${fmt(Number(r.blGrossWeight || 0))}</td>
     </tr>`
     )
     .join('\n');
@@ -239,135 +286,38 @@ export function printRawMaterialsPDF(
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Raw Material Stock Report</title>
+  <title>Raw Materials Report</title>
   <style>
-    /* ── Page layout ───────────────────────────── */
-    @page {
-      size: A4 landscape;
-      margin: 12mm 10mm 10mm 10mm;
-    }
+    @page { size: A4 landscape; margin: 10mm 8mm; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: Calibri, Arial, sans-serif;
-      font-size: 9.5px;
-      color: #1a1a1a;
-      background: #fff;
-    }
-
-    /* ── Header section ────────────────────────── */
+    body { font-family: Calibri, Arial, sans-serif; font-size: 8.5px; color: #0f172a; background: #fff; }
     .page-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 2.5px solid #7a9800;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2.5px solid #193A7B;
     }
-    .logo-wrap img {
-      max-height: 58px;
-      max-width: 150px;
-      object-fit: contain;
-    }
-    .report-title-block {
-      flex: 1;
-      text-align: center;
-      padding: 0 20px;
-    }
-    .report-title-block h1 {
-      font-size: 21px;
-      font-weight: 900;
-      color: #3d5a00;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-    .report-title-block .sub {
-      font-size: 8.5px;
-      color: #666;
-      margin-top: 3px;
-    }
-    .meta-block {
-      font-size: 8px;
-      color: #555;
-      text-align: right;
-      white-space: nowrap;
-    }
-    .meta-block span {
-      display: block;
-    }
-
-    /* ── Table ─────────────────────────────────── */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-    colgroup col.c-lot   { width: 9%; }
-    colgroup col.c-loc   { width: 9%; }
-    colgroup col.c-date  { width: 13%; }
-    colgroup col.c-sup   { width: 13.5%; }
-    colgroup col.c-plate { width: 7.5%; }
-    colgroup col.c-bl    { width: 9.5%; }
-    colgroup col.c-net   { width: 9%; }
-    colgroup col.c-dec   { width: 9.5%; }
-    colgroup col.c-diff  { width: 10%; }
-    colgroup col.c-box   { width: 5%; }
-
+    .logo-wrap img { max-height: 52px; max-width: 140px; object-fit: contain; }
+    .report-title-block { flex: 1; text-align: center; padding: 0 16px; }
+    .report-title-block h1 { font-size: 19px; font-weight: 900; color: #193A7B; letter-spacing: 0.14em; text-transform: uppercase; }
+    .report-title-block .sub { font-size: 8.5px; color: #64748b; margin-top: 3px; }
+    .meta-block { font-size: 8px; color: #475569; text-align: right; white-space: nowrap; }
+    .meta-block span { display: block; }
+    table { width: 100%; border-collapse: collapse; }
     thead tr th {
-      background: #d4c9a0;
-      color: #1a3a00;
-      font-weight: 700;
-      font-size: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 6px 4px;
-      border: 1px solid #999;
-      text-align: center;
-      vertical-align: middle;
+      background: #193A7B; color: #fff; font-weight: 700; font-size: 7.5px;
+      text-transform: uppercase; padding: 5px 4px; border: 1px solid #0f2552; text-align: center;
     }
-
-    tbody tr td {
-      padding: 4px 4px;
-      border: 1px solid #ccc;
-      font-size: 9px;
-      vertical-align: middle;
-    }
+    tbody tr td { padding: 4px; border: 1px solid #cbd5e1; font-size: 8px; vertical-align: middle; }
     tbody tr.row-even td { background: #ffffff; }
-    tbody tr.row-odd  td { background: #f5f3ec; }
-
-    td.num  { text-align: right; font-variant-numeric: tabular-nums; }
-    td.pos  { color: #166534; font-weight: 700; }
-    td.neg  { color: #991b1b; font-weight: 700; }
-
-    /* ── Totals row ─────────────────────────────── */
+    tbody tr.row-odd td { background: #eff6ff; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.pos { color: #15803d; font-weight: 700; }
+    td.warn { color: #b45309; font-weight: 700; }
     tfoot tr td {
-      background: #c8d9a0;
-      font-weight: 800;
-      font-size: 10px;
-      color: #1a3a00;
-      padding: 6px 5px;
-      border: 1px solid #888;
+      background: #dbeafe; font-weight: 800; font-size: 9px; color: #0f2552;
+      padding: 5px 4px; border: 1px solid #94a3b8; border-top: 2px solid #193A7B;
     }
-    tfoot tr td:first-child {
-      border-top: 2.5px solid #333;
-      text-align: center;
-      letter-spacing: 0.12em;
-    }
-    tfoot td.num {
-      text-align: right;
-      border-top: 2.5px solid #333;
-    }
-
-    /* ── Footer note ────────────────────────────── */
-    .page-footer {
-      margin-top: 8px;
-      font-size: 7.5px;
-      color: #999;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* ── Print ───────────────────────────────────── */
+    tfoot td.num { text-align: right; }
+    .page-footer { margin-top: 8px; font-size: 7.5px; color: #94a3b8; display: flex; justify-content: space-between; }
     @media print {
       html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       thead { display: table-header-group; }
@@ -376,69 +326,56 @@ export function printRawMaterialsPDF(
   </style>
 </head>
 <body>
-
-  <!-- Header -->
   <div class="page-header">
-    <div class="logo-wrap">
-      <img src="${logoPath}" alt="Company Logo" onerror="this.style.display='none'" />
-    </div>
+    <div class="logo-wrap"><img src="${logoPath}" alt="Company Logo" onerror="this.style.display='none'" /></div>
     <div class="report-title-block">
-      <h1>RAW MATERIAL</h1>
-      <div class="sub">Stock Report &mdash; ${format(now, 'MMMM dd, yyyy')}</div>
+      <h1>RAW MATERIALS</h1>
+      <div class="sub">Reception Report &mdash; ${format(now, 'MMMM dd, yyyy')}</div>
     </div>
     <div class="meta-block">
       <span><strong>Records:</strong> ${rows.length.toLocaleString()}</span>
       <span><strong>Generated:</strong> ${format(now, 'yyyy-MM-dd HH:mm')}</span>
     </div>
   </div>
-
-  <!-- Data table -->
   <table>
-    <colgroup>
-      <col class="c-lot" /><col class="c-loc" /><col class="c-date" />
-      <col class="c-sup" /><col class="c-plate" /><col class="c-bl" />
-      <col class="c-net" /><col class="c-dec" /><col class="c-diff" />
-      <col class="c-box" />
-    </colgroup>
     <thead>
       <tr>
         <th>Lot Number</th>
+        <th>Product</th>
         <th>Location</th>
-        <th>Date and Time</th>
+        <th>Shift Date</th>
         <th>Supplier</th>
-        <th>Plate Number</th>
-        <th>BL Net Weight (KG)</th>
-        <th>Net Weight (KG)</th>
-        <th>Decay Net Weight (KG)</th>
-        <th>Weight Difference (KG)</th>
-        <th>Boxes IN</th>
+        <th>Note</th>
+        <th>Plate</th>
+        <th>BL Net (KG)</th>
+        <th>Net Wt (KG)</th>
+        <th>Grade A (KG)</th>
+        <th>Grade B (KG)</th>
+        <th>Diff (KG)</th>
+        <th>BL Gross (KG)</th>
       </tr>
     </thead>
     <tbody>
-      ${tableRows || '<tr><td colspan="10" style="text-align:center;padding:20px;color:#999">No records found.</td></tr>'}
+      ${tableRows || '<tr><td colspan="13" style="text-align:center;padding:20px;color:#999">No records found.</td></tr>'}
     </tbody>
     <tfoot>
       <tr>
-        <td colspan="5">TOTAL</td>
+        <td colspan="7" style="text-align:center">TOTAL</td>
         <td class="num">${fmt(totalBL)}</td>
         <td class="num">${fmt(totalNet)}</td>
-        <td class="num">${fmt(totalDecay)}</td>
-        <td class="num ${diffClass(totalDiff)}">${fmt(totalDiff)}</td>
-        <td class="num">${fmt(totalBoxes)}</td>
+        <td class="num">${fmt(totalGradeA)}</td>
+        <td class="num">${fmt(totalGradeB)}</td>
+        <td class="num ${diffClass(totalDiff)}">${totalDiff > 0 ? '+' : ''}${fmt(totalDiff)}</td>
+        <td class="num">${fmt(totalBLGross)}</td>
       </tr>
     </tfoot>
   </table>
-
-  <!-- Footer -->
   <div class="page-footer">
-    <span>Raw Material Stock Report &mdash; Confidential</span>
-    <span>Page 1</span>
+    <span>FFI ERP &mdash; Raw Materials Reception Report</span>
+    <span>${format(now, 'yyyy-MM-dd HH:mm')}</span>
   </div>
-
   <script>
-    window.onload = function() {
-      setTimeout(function() { window.print(); }, 600);
-    };
+    window.onload = function() { setTimeout(function() { window.print(); }, 500); };
   </script>
 </body>
 </html>`;

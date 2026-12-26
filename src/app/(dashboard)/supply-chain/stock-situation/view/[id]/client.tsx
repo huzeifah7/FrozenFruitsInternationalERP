@@ -69,7 +69,7 @@ export default function ViewStockSituationPage() {
   if (fetching) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="h-10 w-10 animate-spin text-[#7a9800] opacity-20" />
+        <Loader2 className="h-10 w-10 animate-spin text-[#193A7B] opacity-20" />
       </div>
     );
   }
@@ -85,7 +85,7 @@ export default function ViewStockSituationPage() {
           <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
             <span>Profile</span><span className="opacity-40">/</span>
             <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/supply-chain/stock-situation')}>Stock Situation</span><span className="opacity-40">/</span>
-            <span className="text-[#7a9800]">View Stock Situation</span>
+            <span className="text-[#193A7B]">View Stock Situation</span>
           </div>
           <h1 className="text-2xl font-black tracking-tight text-[#2e1d52] uppercase">Stock Situation Details</h1>
         </div>

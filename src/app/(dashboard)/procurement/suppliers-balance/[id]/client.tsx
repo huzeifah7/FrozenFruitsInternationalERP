@@ -336,7 +336,7 @@ export default function SupplierBalanceDetailsPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 whitespace-nowrap cursor-pointer select-none transition-colors hover:text-primary",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSort(field)}
       >
@@ -344,7 +344,7 @@ export default function SupplierBalanceDetailsPage() {
           {label}
           <ArrowUpDown className={cn(
             "h-3 w-3 transition-opacity", 
-            isActive ? "opacity-100 text-[#7a9800]" : "opacity-35"
+            isActive ? "opacity-100 text-[#193A7B]" : "opacity-35"
           )} />
         </div>
       </TableHead>
@@ -448,7 +448,7 @@ export default function SupplierBalanceDetailsPage() {
             <span className="opacity-40">/</span>
             <span className="hover:text-slate-600 cursor-pointer" onClick={() => router.push('/procurement/suppliers-balance')}>Supplier's Balance</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black uppercase">Details</span>
+            <span className="text-[#193A7B] font-black uppercase">Details</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Supplier's Balance
@@ -459,19 +459,19 @@ export default function SupplierBalanceDetailsPage() {
         <div className="flex items-center gap-3">
           <Button 
             onClick={handleOpenAddModal}
-            className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+            className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
             title="Add Payment"
           >
             <Plus size={20} className="stroke-[3]" />
           </Button>
           <Button 
-            className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+            className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
             title="Export PDF"
           >
             <FileText size={20} className="stroke-[2.5]" />
           </Button>
           <Button 
-            className="h-12 w-12 bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-lg shadow-[#7a9800]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
+            className="h-12 w-12 bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-lg shadow-[#193A7B]/20 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 p-0"
             title="Export Excel"
           >
             <Download size={20} className="stroke-[2.5]" />
@@ -487,7 +487,7 @@ export default function SupplierBalanceDetailsPage() {
             <CalendarDays size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <Input 
               type="date"
-              className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 pl-10 focus-visible:ring-[#7a9800]"
+              className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 pl-10 focus-visible:ring-[#193A7B]"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
             />
@@ -499,14 +499,14 @@ export default function SupplierBalanceDetailsPage() {
             <CalendarDays size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <Input 
               type="date"
-              className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 pl-10 focus-visible:ring-[#7a9800]"
+              className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 pl-10 focus-visible:ring-[#193A7B]"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
             />
           </div>
         </div>
         <div className="flex gap-2 w-full md:w-auto">
-          <Button className="h-12 px-6 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-lg shadow-[#7a9800]/20 uppercase tracking-widest text-xs flex-1 md:flex-none">
+          <Button className="h-12 px-6 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-lg shadow-[#193A7B]/20 uppercase tracking-widest text-xs flex-1 md:flex-none">
             <Filter size={16} className="mr-2" /> Filter
           </Button>
           <Button 
@@ -568,8 +568,8 @@ export default function SupplierBalanceDetailsPage() {
 
           {/* Solde */}
           <div className="flex items-start gap-4">
-            <div className="h-10 w-10 rounded-xl bg-[#7a9800]/10 flex items-center justify-center shrink-0">
-              <BadgeDollarSign className="h-5 w-5 text-[#7a9800]" />
+            <div className="h-10 w-10 rounded-xl bg-[#193A7B]/10 flex items-center justify-center shrink-0">
+              <BadgeDollarSign className="h-5 w-5 text-[#193A7B]" />
             </div>
             <div>
               <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Solde</p>
@@ -623,7 +623,7 @@ export default function SupplierBalanceDetailsPage() {
               className={cn(
                 "px-6 py-4 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2",
                 activeTab === 'solde'
-                  ? "border-[#7a9800] text-[#7a9800]"
+                  ? "border-[#193A7B] text-[#193A7B]"
                   : "border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-200"
               )}
             >
@@ -634,7 +634,7 @@ export default function SupplierBalanceDetailsPage() {
               className={cn(
                 "px-6 py-4 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2",
                 activeTab === 'payments'
-                  ? "border-[#7a9800] text-[#7a9800]"
+                  ? "border-[#193A7B] text-[#193A7B]"
                   : "border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-200"
               )}
             >
@@ -645,7 +645,7 @@ export default function SupplierBalanceDetailsPage() {
               className={cn(
                 "px-6 py-4 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2",
                 activeTab === 'situation'
-                  ? "border-[#7a9800] text-[#7a9800]"
+                  ? "border-[#193A7B] text-[#193A7B]"
                   : "border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-200"
               )}
             >
@@ -659,7 +659,7 @@ export default function SupplierBalanceDetailsPage() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -704,7 +704,7 @@ export default function SupplierBalanceDetailsPage() {
                     <TableRow>
                       <TableCell colSpan={8} className="h-64 text-center">
                         <div className="flex flex-col items-center justify-center gap-3">
-                          <div className="w-8 h-8 rounded-full border-2 border-[#7a9800] border-t-transparent animate-spin mx-auto" />
+                          <div className="w-8 h-8 rounded-full border-2 border-[#193A7B] border-t-transparent animate-spin mx-auto" />
                           <p className="font-bold text-slate-500 uppercase tracking-widest text-[10px]">Loading Soldes...</p>
                         </div>
                       </TableCell>
@@ -736,7 +736,7 @@ export default function SupplierBalanceDetailsPage() {
                               <>
                                 <DropdownMenuItem 
                                   onClick={() => handleOpenEditModal(record.record)}
-                                  className="gap-2 font-bold text-xs py-2 px-3 rounded-lg cursor-pointer text-[#7a9800] hover:bg-slate-50 transition-colors"
+                                  className="gap-2 font-bold text-xs py-2 px-3 rounded-lg cursor-pointer text-[#193A7B] hover:bg-slate-50 transition-colors"
                                 >
                                   <Edit2 size={14} /> Edit
                                 </DropdownMenuItem>
@@ -757,17 +757,17 @@ export default function SupplierBalanceDetailsPage() {
                       </TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-bold text-[#2e1d52] align-middle")}>
                         {record.isRawMaterial ? (
-                          <Link href={`/production/raw-materials/${record.originalId}`} className="hover:text-[#7a9800] hover:underline underline-offset-4 transition-colors">
+                          <Link href={`/production/raw-materials/${record.originalId}`} className="hover:text-[#193A7B] hover:underline underline-offset-4 transition-colors">
                             {record.lotNumber}
                           </Link>
                         ) : (
-                          <span className="text-[#7a9800]">{record.lotNumber}</span>
+                          <span className="text-[#193A7B]">{record.lotNumber}</span>
                         )}
                       </TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-semibold text-slate-600 align-middle")}>{record.date}</TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-semibold text-slate-600 align-middle")}>{record.blNetWeight.toLocaleString()} kg</TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-semibold text-rose-500 align-middle")}>{record.decayNetWeight.toLocaleString()} kg</TableCell>
-                      <TableCell className={cn(densityPaddingClass, "font-bold text-[#7a9800] align-middle")}>{record.rawMaterialPrice > 0 ? `${record.rawMaterialPrice.toLocaleString()} MAD` : <span className="text-amber-500 font-bold italic text-[10px]">Pending</span>}</TableCell>
+                      <TableCell className={cn(densityPaddingClass, "font-bold text-[#193A7B] align-middle")}>{record.rawMaterialPrice > 0 ? `${record.rawMaterialPrice.toLocaleString()} MAD` : <span className="text-amber-500 font-bold italic text-[10px]">Pending</span>}</TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-semibold text-slate-600 align-middle")}>{record.workerCost.toLocaleString()} MAD</TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-semibold text-amber-500 align-middle")}>{record.rebate.toLocaleString()} %</TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-black text-[#2e1d52] align-middle")}>
@@ -799,7 +799,7 @@ export default function SupplierBalanceDetailsPage() {
                     <TableRow>
                       <TableCell colSpan={9} className="h-64 text-center">
                         <div className="flex flex-col items-center justify-center gap-3">
-                          <div className="w-8 h-8 rounded-full border-2 border-[#7a9800] border-t-transparent animate-spin mx-auto" />
+                          <div className="w-8 h-8 rounded-full border-2 border-[#193A7B] border-t-transparent animate-spin mx-auto" />
                           <p className="font-bold text-slate-500 uppercase tracking-widest text-[10px]">Loading Payments...</p>
                         </div>
                       </TableCell>
@@ -827,7 +827,7 @@ export default function SupplierBalanceDetailsPage() {
                               onClick={() => handleOpenEditModal(record)}
                               className="gap-2 font-bold text-xs py-2 px-3 rounded-lg cursor-pointer text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
                             >
-                              <Edit2 size={14} className="text-[#7a9800]" /> Edit
+                              <Edit2 size={14} className="text-[#193A7B]" /> Edit
                             </DropdownMenuItem>
                             <DropdownMenuSeparator className="bg-slate-100 my-1" />
                             <DropdownMenuItem 
@@ -843,7 +843,7 @@ export default function SupplierBalanceDetailsPage() {
                         </DropdownMenu>
                       </TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-semibold text-slate-600 align-middle")}>{record.date}</TableCell>
-                      <TableCell className={cn(densityPaddingClass, "font-black text-[#7a9800] align-middle")}>{record.amount.toLocaleString()} MAD</TableCell>
+                      <TableCell className={cn(densityPaddingClass, "font-black text-[#193A7B] align-middle")}>{record.amount.toLocaleString()} MAD</TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-bold text-slate-600 align-middle")}>
                         <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest">{record.operationType}</span>
                       </TableCell>
@@ -876,7 +876,7 @@ export default function SupplierBalanceDetailsPage() {
                     <TableRow>
                       <TableCell colSpan={5} className="h-64 text-center">
                         <div className="flex flex-col items-center justify-center gap-3">
-                          <div className="w-8 h-8 rounded-full border-2 border-[#7a9800] border-t-transparent animate-spin mx-auto" />
+                          <div className="w-8 h-8 rounded-full border-2 border-[#193A7B] border-t-transparent animate-spin mx-auto" />
                           <p className="font-bold text-slate-500 uppercase tracking-widest text-[10px]">Loading Situations...</p>
                         </div>
                       </TableCell>
@@ -894,7 +894,7 @@ export default function SupplierBalanceDetailsPage() {
                     <TableRow key={record.id} className="hover:bg-slate-50/50 transition-all border-b border-slate-100 last:border-none group">
                       <TableCell className={cn(densityPaddingClass, "font-semibold text-slate-600 align-middle")}>{record.date}</TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-bold text-[#2e1d52] align-middle")}>{record.description}</TableCell>
-                      <TableCell className={cn(densityPaddingClass, "font-black text-[#7a9800] align-middle")}>{record.debit > 0 ? `${record.debit.toLocaleString()} MAD` : '-'}</TableCell>
+                      <TableCell className={cn(densityPaddingClass, "font-black text-[#193A7B] align-middle")}>{record.debit > 0 ? `${record.debit.toLocaleString()} MAD` : '-'}</TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-black text-rose-500 align-middle")}>{record.credit > 0 ? `${record.credit.toLocaleString()} MAD` : '-'}</TableCell>
                       <TableCell className={cn(densityPaddingClass, "font-black text-[#2e1d52] align-middle")}>{record.balance.toLocaleString()} MAD</TableCell>
                     </TableRow>
@@ -912,7 +912,7 @@ export default function SupplierBalanceDetailsPage() {
               <Button variant="ghost" size="sm" className="h-8 px-3 rounded-lg hover:bg-slate-100 font-black uppercase text-[10px]">
                 <ChevronLeft size={14} className="mr-1" /> Previous
               </Button>
-              <Button className="h-8 w-8 rounded-lg font-black text-[10px] p-0 bg-[#7a9800] text-white hover:bg-[#6c8500]">
+              <Button className="h-8 w-8 rounded-lg font-black text-[10px] p-0 bg-[#193A7B] text-white hover:bg-[#0F2552]">
                 1
               </Button>
               <Button variant="ghost" size="sm" className="h-8 px-3 rounded-lg hover:bg-slate-100 font-black uppercase text-[10px]">
@@ -940,7 +940,7 @@ export default function SupplierBalanceDetailsPage() {
                 <Calendar size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <Input
                   type="date"
-                  className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#7a9800] pl-10"
+                  className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#193A7B] pl-10"
                   value={paymentDate}
                   onChange={e => setPaymentDate(e.target.value)}
                   required
@@ -956,7 +956,7 @@ export default function SupplierBalanceDetailsPage() {
                 <Input
                   type="number"
                   placeholder="Enter amount..."
-                  className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#7a9800] pl-10"
+                  className="h-12 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus-visible:ring-[#193A7B] pl-10"
                   value={paymentAmount}
                   onChange={e => setPaymentAmount(e.target.value)}
                   required
@@ -968,7 +968,7 @@ export default function SupplierBalanceDetailsPage() {
             <div className="space-y-2">
               <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Select Operation *</Label>
               <select
-                className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#7a9800] outline-none transition-all"
+                className="w-full h-12 px-4 rounded-xl bg-slate-50 border-none font-bold text-slate-800 focus:ring-2 focus:ring-[#193A7B] outline-none transition-all"
                 value={paymentOperation}
                 onChange={e => setPaymentOperation(e.target.value)}
                 required
@@ -986,7 +986,7 @@ export default function SupplierBalanceDetailsPage() {
                 <Notebook size={16} className="absolute left-3.5 top-5 text-slate-400" />
                 <Textarea
                   placeholder="Enter note..."
-                  className="rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#7a9800] pl-10 min-h-[100px] resize-none"
+                  className="rounded-xl bg-slate-50 border-none font-semibold text-slate-800 focus-visible:ring-[#193A7B] pl-10 min-h-[100px] resize-none"
                   value={paymentNote}
                   onChange={e => setPaymentNote(e.target.value)}
                 />
@@ -998,7 +998,7 @@ export default function SupplierBalanceDetailsPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-12 px-12 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black rounded-xl shadow-lg shadow-[#7a9800]/20 uppercase tracking-widest text-xs min-w-[160px]"
+                className="h-12 px-12 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black rounded-xl shadow-lg shadow-[#193A7B]/20 uppercase tracking-widest text-xs min-w-[160px]"
               >
                 {isSubmitting ? (
                   <>

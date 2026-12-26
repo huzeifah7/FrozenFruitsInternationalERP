@@ -1,188 +1,290 @@
 'use client';
 
 import React from 'react';
-import { useRouter, useParams } from 'next/navigation';
-import {
-  doc,
-} from '@/firebase/firestore-override';
-import {
-  useFirestore,
-  useDoc,
-  useMemoFirebase,
-} from '@/firebase';
+import Link from 'next/link';
+import { useParams, useRouter } from 'next/navigation';
+import { format } from 'date-fns';
+import { collection, doc } from '@/firebase/firestore-override';
+import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
+import { usePermissions } from '@/hooks/use-permissions';
+import { getDailyReportSlotLabel } from '@/lib/consumables-logic';
+import { isFeuillard } from '@/lib/stock-situation-utils';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
+  AlertCircle,
+  AlertTriangle,
+  BadgeCheck,
+  BarChart2,
+  Calendar,
   ChevronLeft,
   Edit,
-  Package2,
-  Loader2,
-  Calendar,
-  User,
-  AlertTriangle,
-  BarChart2,
-  Users,
   FileText,
-  BadgeCheck,
+  Package2,
+  User,
+  Users,
 } from 'lucide-react';
-import { format } from 'date-fns';
-import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 export default function ViewConsumablePage() {
   const router = useRouter();
-  const { id } = useParams();
+  const params = useParams<{ id: string }>();
+  const id = params?.id || '';
   const db = useFirestore();
+  const { canUpdate } = usePermissions('supply-chain.consumables');
 
-  const consumableRef = useMemoFirebase(() => {
-    if (!db || !id) return null;
-    return doc(db, 'consumables', id as string);
-  }, [db, id]);
+  const consumableRef = useMemoFirebase(
+    () => (db && id ? doc(db, 'consumables', id) : null),
+    [db, id]
+  );
+  const scSuppliersQuery = useMemoFirebase(
+    () => (db ? collection(db, 'supply_chain_suppliers') : null),
+    [db]
+  );
 
-  const { data: consumable, isLoading: loading } = useDoc(consumableRef);
+  const { data: consumable, isLoading } = useDoc(consumableRef);
+  const { data: scSuppliers } = useCollection(scSuppliersQuery);
 
-  if (loading) {
+  if (isLoading) {
     return (
-      <div className="h-[80vh] flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-12 w-12 animate-spin text-primary/20" />
-          <p className="text-[10px] font-black uppercase tracking-widest text-primary/40">Loading details...</p>
-        </div>
+      <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6">
+        <Skeleton className="h-10 w-64 rounded-xl" />
+        <Skeleton className="h-72 w-full rounded-2xl" />
       </div>
     );
   }
 
   if (!consumable) {
     return (
-      <div className="p-6 text-center">
-        <p className="text-muted-foreground uppercase font-black text-xs tracking-widest">Consumable not found</p>
-        <Button variant="link" onClick={() => router.push('/supply-chain/consumables')} className="mt-4">
-          Back to list
+      <div className="p-12 max-w-md mx-auto text-center space-y-4 bg-white rounded-2xl border border-slate-200 mt-12">
+        <AlertCircle className="size-12 text-slate-300 mx-auto" />
+        <h2 className="text-lg font-bold text-slate-900">Consumable Not Found</h2>
+        <Button onClick={() => router.push('/supply-chain/consumables')} variant="outline">
+          Back to Consumables
         </Button>
       </div>
     );
   }
 
-  const DetailRow = ({ label, value, icon: Icon, color }: { label: string; value: any; icon?: any; color?: string }) => (
-    <div className="flex items-start py-6 border-b border-primary/5 last:border-0 group">
-      <div className="w-1/3 flex items-center gap-3">
-        {Icon && <Icon className={`size-4 ${color || 'text-primary/20'} group-hover:text-primary transition-colors`} />}
-        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">{label}</span>
-      </div>
-      <div className="flex-1">
-        <span className="text-sm font-bold text-primary tracking-tight">
-          {value || <span className="opacity-20">N/A</span>}
-        </span>
-      </div>
-    </div>
-  );
+  const resolvedSuppliers: string[] = (() => {
+    if (Array.isArray(consumable.supplierIds) && consumable.supplierIds.length > 0 && scSuppliers) {
+      const names = consumable.supplierIds
+        .map((sid: string) => {
+          const found = scSuppliers.find((s: any) => s.id === sid);
+          return found?.name || found?.supplierName || '';
+        })
+        .filter(Boolean);
+      if (names.length > 0) return names;
+    }
+    return Array.isArray(consumable.suppliers) ? consumable.suppliers.filter(Boolean) : [];
+  })();
+
+  const active = consumable.isActive !== false;
+  const showFeuillard =
+    isFeuillard(consumable.name || '') || Number(consumable.feuillardConsumptionPerPallet || 0) > 0;
+  const slotLabel = getDailyReportSlotLabel(consumable.dailyReportSlot);
+
+  const formatTs = (ts: any) => {
+    if (!ts) return '—';
+    try {
+      const d = ts?.toDate ? ts.toDate() : new Date(ts);
+      return isNaN(d.getTime()) ? '—' : format(d, 'dd MMM yyyy HH:mm');
+    } catch {
+      return '—';
+    }
+  };
 
   return (
-    <div className="p-6 max-w-[1000px] mx-auto space-y-8 animate-in fade-in duration-700">
+    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="icon" 
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
             onClick={() => router.push('/supply-chain/consumables')}
-            className="rounded-full hover:bg-primary/5 text-primary/40 hover:text-primary transition-all"
+            className="h-10 w-10 rounded-xl border-slate-200 bg-white cursor-pointer"
           >
-            <ChevronLeft className="h-6 w-6" />
+            <ChevronLeft className="size-4" />
           </Button>
-          <div className="space-y-1">
-            <nav className="flex text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/40">
-              <ol className="inline-flex items-center space-x-2">
-                <li>Profile</li>
-                <li className="flex items-center">
-                  <span className="mx-2 opacity-20">/</span>
-                  Consumables
-                </li>
-                <li className="flex items-center">
-                  <span className="mx-2 opacity-20">/</span>
-                  <span className="text-primary/60 font-black">Details</span>
-                </li>
-              </ol>
+          <div>
+            <nav className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
+              <Link href="/supply-chain/consumables" className="hover:text-[#193A7B]">
+                Consumables
+              </Link>
+              <span>/</span>
+              <span className="font-semibold text-[#0284C7]">Details</span>
             </nav>
-            <div className="flex items-center gap-3">
-              <h1 className="text-3xl font-black text-primary tracking-tight uppercase leading-none">{consumable.name}</h1>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl font-bold text-[#193A7B] tracking-tight">
+                {consumable.name}
+              </h1>
               {consumable.is_packaging && (
-                <Badge className="bg-emerald-500 text-white border-none text-[9px] font-black uppercase tracking-widest px-3 py-1 flex items-center gap-1.5">
-                  <BadgeCheck className="size-3" /> Packaging
+                <Badge
+                  variant="outline"
+                  className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-semibold gap-1"
+                >
+                  <BadgeCheck className="size-3.5" /> Packaging Material
                 </Badge>
               )}
+              <Badge
+                variant="outline"
+                className={cn(
+                  'text-xs font-semibold',
+                  active
+                    ? 'bg-sky-50 text-sky-700 border-sky-200'
+                    : 'bg-slate-100 text-slate-500 border-slate-200'
+                )}
+              >
+                {active ? 'Active' : 'Archived'}
+              </Badge>
             </div>
           </div>
         </div>
 
-        <Button 
-          onClick={() => router.push(`/supply-chain/consumables/${id}/edit`)}
-          className="h-11 px-6 bg-white border border-primary/10 hover:border-primary/20 text-primary font-black rounded-xl shadow-lg shadow-primary/5 transition-all flex items-center gap-2"
-        >
-          <Edit className="size-4" />
-          <span className="uppercase tracking-widest text-[10px]">Edit Details</span>
-        </Button>
+        {canUpdate && (
+          <Button
+            type="button"
+            onClick={() => router.push(`/supply-chain/consumables/${id}/edit`)}
+            className="h-10 px-5 rounded-xl bg-[#193A7B] hover:bg-[#0F2552] text-white text-xs font-semibold gap-2 cursor-pointer"
+          >
+            <Edit className="size-3.5" /> Edit Consumable
+          </Button>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Main Info Card */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded-[2.5rem] shadow-2xl shadow-primary/5 border border-primary/5 overflow-hidden">
-            <div className="bg-primary/[0.02] px-10 py-5 border-b border-primary/5">
-              <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary/40">Technical Specifications</h2>
-            </div>
-            <div className="px-10 py-4">
-              <DetailRow label="Consumable Name" value={consumable.name} icon={Package2} />
-              <DetailRow label="Packaging Material" value={consumable.is_packaging ? "Yes (Integrated with Production)" : "No"} icon={BadgeCheck} color={consumable.is_packaging ? "text-emerald-500" : ""} />
-              {consumable.is_packaging && (
-                <DetailRow label="Standard Weight per Unit (kg)" value={`${consumable.weight_per_unit || 0} kg`} icon={Package2} />
-              )}
-              <DetailRow label="Critical Level" value={consumable.critical_level} icon={AlertTriangle} color="text-rose-500" />
-              <DetailRow label="Average Level" value={consumable.average_level} icon={BarChart2} color="text-amber-500" />
-              <DetailRow 
-                label="Associated Suppliers" 
-                value={consumable.suppliers?.join(', ')} 
-                icon={Users} 
-              />
-            </div>
-          </div>
+          <Card className="border border-slate-200/80 shadow-2xs rounded-2xl bg-white">
+            <CardHeader className="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+              <CardTitle className="text-sm font-bold text-[#193A7B]">
+                Technical Specifications
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
+              <div>
+                <p className="text-slate-400 font-medium flex items-center gap-1.5">
+                  <Package2 className="size-3.5 text-[#0284C7]" /> Consumable Name
+                </p>
+                <p className="text-sm font-semibold text-slate-900 mt-1">{consumable.name}</p>
+              </div>
+              <div>
+                <p className="text-slate-400 font-medium">Unit of Measure</p>
+                <p className="text-sm font-semibold text-slate-900 mt-1">
+                  {consumable.unit || 'PCS'}
+                </p>
+              </div>
 
-          {/* Description Card */}
-          <div className="bg-[#FAFAFF] rounded-[2rem] p-8 border border-primary/5">
-            <h3 className="text-[10px] font-black uppercase tracking-widest text-primary/40 mb-4 flex items-center gap-2">
-              <FileText className="size-3.5" /> Technical Description
-            </h3>
-            <p className="text-sm font-bold text-primary/70 leading-relaxed whitespace-pre-wrap">
-              {consumable.description || "No technical description provided."}
-            </p>
-          </div>
+              {consumable.is_packaging && (
+                <>
+                  <div>
+                    <p className="text-slate-400 font-medium">Standard Net Capacity (KG / Carton)</p>
+                    <p className="text-sm font-bold text-emerald-700 mt-1 tabular-nums">
+                      {Number(consumable.weight_per_unit || 0).toFixed(2)} KG
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-400 font-medium">Empty Box Tare (KG)</p>
+                    <p className="text-sm font-semibold text-slate-900 mt-1 tabular-nums">
+                      {Number(consumable.emptyTareKg || 0).toFixed(3)} KG
+                    </p>
+                  </div>
+                </>
+              )}
+
+              {showFeuillard && (
+                <div className="sm:col-span-2 bg-emerald-50/70 border border-emerald-200/80 rounded-lg p-3.5">
+                  <p className="text-emerald-800 font-semibold">
+                    Feuillard Consumption Per Pallet:{' '}
+                    <span className="tabular-nums">
+                      {Number(consumable.feuillardConsumptionPerPallet || 0).toFixed(3)} KG
+                    </span>
+                  </p>
+                  <p className="text-[11px] text-emerald-700/80 mt-0.5">
+                    Auto-deducted in Stock Situation on every Production Output pallet.
+                  </p>
+                </div>
+              )}
+
+              <div>
+                <p className="text-slate-400 font-medium flex items-center gap-1.5">
+                  <AlertTriangle className="size-3.5 text-rose-500" /> Critical Level
+                </p>
+                <p className="text-sm font-bold text-rose-600 mt-1 tabular-nums">
+                  {consumable.critical_level ?? 0}
+                </p>
+              </div>
+              <div>
+                <p className="text-slate-400 font-medium flex items-center gap-1.5">
+                  <BarChart2 className="size-3.5 text-amber-500" /> Average Level
+                </p>
+                <p className="text-sm font-bold text-amber-600 mt-1 tabular-nums">
+                  {consumable.average_level ?? 0}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-slate-400 font-medium">Daily Report Slot (Sec 6)</p>
+                <p className="text-sm font-semibold text-slate-900 mt-1">{slotLabel || '—'}</p>
+              </div>
+              <div>
+                <p className="text-slate-400 font-medium flex items-center gap-1.5">
+                  <Users className="size-3.5 text-[#0284C7]" /> Associated Suppliers
+                </p>
+                <p className="text-sm font-semibold text-slate-900 mt-1">
+                  {resolvedSuppliers.length > 0 ? resolvedSuppliers.join(', ') : '—'}
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border border-slate-200/80 shadow-2xs rounded-2xl bg-white">
+            <CardHeader className="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+              <CardTitle className="text-sm font-bold text-[#193A7B] flex items-center gap-2">
+                <FileText className="size-4" /> Technical Description
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6 text-xs text-slate-700 leading-relaxed whitespace-pre-wrap">
+              {consumable.description || 'No technical description provided.'}
+            </CardContent>
+          </Card>
         </div>
 
-        {/* Audit Info Sidebar */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-[2rem] p-8 shadow-xl shadow-primary/5 border border-primary/5 space-y-8">
-            <div className="space-y-6">
-              <div className="flex flex-col gap-2 p-4 bg-primary/5 rounded-2xl border border-primary/10">
-                <span className="text-[9px] font-black uppercase tracking-widest text-primary/40 flex items-center gap-2">
-                  <User className="size-3" /> Registered By
-                </span>
-                <span className="text-xs font-black text-primary uppercase">{consumable.created_by}</span>
-                <span className="text-[10px] font-bold text-muted-foreground/60 flex items-center gap-1.5 mt-1">
-                  <Calendar className="size-3" />
-                  {consumable.created_at?.toDate ? format(consumable.created_at.toDate(), 'dd MMM yyyy HH:mm') : 'N/A'}
-                </span>
+        {/* Audit Sidebar */}
+        <div className="space-y-4">
+          <Card className="border border-slate-200/80 shadow-2xs rounded-2xl bg-white">
+            <CardHeader className="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+              <CardTitle className="text-sm font-bold text-[#193A7B]">Audit Trail</CardTitle>
+            </CardHeader>
+            <CardContent className="p-5 space-y-4 text-xs">
+              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100 space-y-1">
+                <p className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+                  <User className="size-3.5" /> Registered By
+                </p>
+                <p className="font-bold text-slate-900">
+                  {consumable.created_by_name || consumable.created_by || '—'}
+                </p>
+                <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                  <Calendar className="size-3" /> {formatTs(consumable.created_at)}
+                </p>
               </div>
 
-              <div className="flex flex-col gap-2 p-4 bg-primary/5 rounded-2xl border border-primary/10">
-                <span className="text-[9px] font-black uppercase tracking-widest text-primary/40 flex items-center gap-2">
-                  <User className="size-3" /> Last Updated By
-                </span>
-                <span className="text-xs font-black text-primary uppercase">{consumable.updated_by}</span>
-                <span className="text-[10px] font-bold text-muted-foreground/60 flex items-center gap-1.5 mt-1">
-                  <Calendar className="size-3" />
-                  {consumable.updated_at?.toDate ? format(consumable.updated_at.toDate(), 'dd MMM yyyy HH:mm') : 'N/A'}
-                </span>
+              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100 space-y-1">
+                <p className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+                  <User className="size-3.5" /> Last Updated By
+                </p>
+                <p className="font-bold text-slate-900">
+                  {consumable.updated_by_name || consumable.updated_by || '—'}
+                </p>
+                <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                  <Calendar className="size-3" /> {formatTs(consumable.updated_at)}
+                </p>
               </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>

@@ -887,7 +887,7 @@ export default function InvoicesListPage() {
               {hasListAccess && (
                 <DropdownMenuItem 
                   onClick={() => router.push(`/finance/invoices/view/${row.id}?type=${isSalesInvoice ? 'sales' : 'loading'}`)} 
-                  className="text-[11px] font-bold text-[#2e1d52] cursor-pointer hover:bg-slate-50 hover:text-[#7a9800] rounded-lg"
+                  className="text-[11px] font-bold text-[#2e1d52] cursor-pointer hover:bg-slate-50 hover:text-[#193A7B] rounded-lg"
                 >
                   <Eye className="h-3.5 w-3.5 mr-2" /> View
                 </DropdownMenuItem>
@@ -903,7 +903,7 @@ export default function InvoicesListPage() {
                       router.push(`/finance/invoices/edit/${row.id}`);
                     }
                   }} 
-                  className="text-[11px] font-bold text-[#2e1d52] cursor-pointer hover:bg-slate-50 hover:text-[#7a9800] rounded-lg"
+                  className="text-[11px] font-bold text-[#2e1d52] cursor-pointer hover:bg-slate-50 hover:text-[#193A7B] rounded-lg"
                 >
                   <Edit className="h-3.5 w-3.5 mr-2" /> Edit
                 </DropdownMenuItem>
@@ -946,7 +946,7 @@ export default function InvoicesListPage() {
         return (
           <span 
             onClick={() => hasListAccess && router.push(url)}
-            className={`font-bold ${hasListAccess ? 'text-[#2e1d52] hover:text-[#7a9800] transition-colors cursor-pointer underline' : 'text-[#2e1d52]'}`}
+            className={`font-bold ${hasListAccess ? 'text-[#2e1d52] hover:text-[#193A7B] transition-colors cursor-pointer underline' : 'text-[#2e1d52]'}`}
           >
             {safeText(row.invoice_number)}
           </span>
@@ -1083,7 +1083,7 @@ export default function InvoicesListPage() {
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <Loader2 className="h-10 w-10 text-[#7a9800] animate-spin" />
+            <Loader2 className="h-10 w-10 text-[#193A7B] animate-spin" />
             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Loading Invoices...</p>
           </div>
         ) : (

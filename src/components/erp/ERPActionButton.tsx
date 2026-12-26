@@ -9,7 +9,7 @@ interface ERPActionButtonProps extends ButtonProps {
 
 export function ERPActionButton({ children, className, variantType = 'green', ...props }: ERPActionButtonProps) {
   const variantClasses = {
-    green: "bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-md shadow-[#7a9800]/10",
+    green: "bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-md shadow-[#193A7B]/10",
     blue: "bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/10",
     gray: "bg-slate-500 hover:bg-slate-600 text-white shadow-md shadow-slate-500/10",
     red: "bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/10"

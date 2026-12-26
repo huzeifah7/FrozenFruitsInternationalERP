@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { 
   ArrowLeft, Edit, FileText, Download, UserCheck, Trash2, 
   MapPin, Phone, Mail, Building, Briefcase, Calendar, CheckCircle2, XCircle, CreditCard
@@ -12,8 +12,9 @@ import { cn } from '@/lib/utils';
 import { useDoc, useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
 import { doc, collection, query } from '@/firebase/firestore-override';
 
-export default function EmployeeProfilePage({ params }: { params: Promise<{ id: string }> }) {
-  const unwrappedParams = React.use(params);
+export default function EmployeeProfilePage() {
+  const routeParams = useParams<{ id: string }>();
+  const unwrappedParams = { id: routeParams?.id || '' };
   const router = useRouter();
   const [activeTab, setActiveTab] = React.useState('personal');
 
@@ -152,7 +153,7 @@ export default function EmployeeProfilePage({ params }: { params: Promise<{ id: 
   }, [rawEmployee, linesMap]);
 
   if (isLoading) {
-    return <div className="p-8 flex justify-center"><div className="w-8 h-8 rounded-full border-2 border-[#7a9800] border-t-transparent animate-spin" /></div>;
+    return <div className="p-8 flex justify-center"><div className="w-8 h-8 rounded-full border-2 border-[#193A7B] border-t-transparent animate-spin" /></div>;
   }
 
   if (!employee) {
@@ -212,7 +213,7 @@ export default function EmployeeProfilePage({ params }: { params: Promise<{ id: 
                 ? <Badge className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold">ACTIVE</Badge>
                 : <Badge variant="secondary" className="font-bold text-slate-500">INACTIVE</Badge>
               }
-              <Badge variant="outline" className="border-[#7a9800] text-[#7a9800] font-bold uppercase">{employee.type}</Badge>
+              <Badge variant="outline" className="border-[#193A7B] text-[#193A7B] font-bold uppercase">{employee.type}</Badge>
             </div>
             
             <p className="text-sm font-semibold text-slate-500 flex items-center gap-2 mb-4">
@@ -240,7 +241,7 @@ export default function EmployeeProfilePage({ params }: { params: Promise<{ id: 
               className={cn(
                 "px-5 py-3 text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-b-2 rounded-t-lg",
                 activeTab === tab.id
-                  ? "border-[#7a9800] text-[#7a9800] bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.02)]"
+                  ? "border-[#193A7B] text-[#193A7B] bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.02)]"
                   : "border-transparent text-slate-400 hover:text-slate-600 hover:bg-white/50"
               )}
             >
@@ -339,13 +340,13 @@ function DocumentsTab() {
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
       <div className="flex justify-end">
-        <Button className="bg-[#7a9800] hover:bg-[#6c8500] text-white font-bold h-9">
+        <Button className="bg-[#193A7B] hover:bg-[#0F2552] text-white font-bold h-9">
           Upload Document
         </Button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {docs.map((doc, i) => (
-          <div key={i} className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:border-[#7a9800]/50 transition-colors group">
+          <div key={i} className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:border-[#193A7B]/50 transition-colors group">
             <div className="flex items-center gap-4">
               <div className="h-10 w-10 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center font-black text-[10px]">
                 {doc.type}
@@ -356,7 +357,7 @@ function DocumentsTab() {
               </div>
             </div>
             <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-[#7a9800]"><Download size={14}/></Button>
+              <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-[#193A7B]"><Download size={14}/></Button>
               <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-rose-500"><Trash2 size={14}/></Button>
             </div>
           </div>

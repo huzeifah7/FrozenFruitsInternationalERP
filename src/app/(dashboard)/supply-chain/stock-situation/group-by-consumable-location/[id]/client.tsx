@@ -591,7 +591,7 @@ export default function ConsumableDetailPage() {
   if (loadingMetadata || loadingManual || loadingOutputs || loadingInventories) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="h-10 w-10 animate-spin text-[#7a9800] opacity-20" />
+        <Loader2 className="h-10 w-10 animate-spin text-[#193A7B] opacity-20" />
       </div>
     );
   }
@@ -608,14 +608,14 @@ export default function ConsumableDetailPage() {
             <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
               <span>Profile</span><span className="opacity-40">/</span>
               <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/supply-chain/stock-situation')}>Stock Situation</span><span className="opacity-40">/</span>
-              <span className="text-[#7a9800]">Consumable Detail</span>
+              <span className="text-[#193A7B]">Consumable Detail</span>
             </div>
             <h1 className="text-2xl font-black tracking-tight text-[#2e1d52] uppercase leading-none">
               Stock Situation Detail
             </h1>
           </div>
         </div>
-        <Button onClick={() => setIsModalOpen(true)} size="icon" className="h-12 w-12 rounded-full bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-xl shadow-[#7a9800]/20 transition-transform hover:scale-105 active:scale-95">
+        <Button onClick={() => setIsModalOpen(true)} size="icon" className="h-12 w-12 rounded-full bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-xl shadow-[#193A7B]/20 transition-transform hover:scale-105 active:scale-95">
           <Plus size={24} className="stroke-[3]" />
         </Button>
       </div>
@@ -661,7 +661,7 @@ export default function ConsumableDetailPage() {
             <Button
               onClick={handleFollowUpSubmit}
               disabled={modalSubmitting}
-              className="w-full h-12 bg-[#7a9800] hover:bg-[#6c8500] text-white font-black uppercase tracking-widest rounded-xl shadow-lg shadow-[#7a9800]/20"
+              className="w-full h-12 bg-[#193A7B] hover:bg-[#0F2552] text-white font-black uppercase tracking-widest rounded-xl shadow-lg shadow-[#193A7B]/20"
             >
               {modalSubmitting ? <><Loader2 className="h-5 w-5 animate-spin mr-2" /> Submitting...</> : 'SUBMIT'}
             </Button>
@@ -702,7 +702,7 @@ export default function ConsumableDetailPage() {
           <CardContent className="p-6 flex items-center justify-between">
             <div>
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Quantity Available</p>
-              <h3 className="text-2xl font-black text-[#7a9800] mt-1">{stats.available.toLocaleString()}</h3>
+              <h3 className="text-2xl font-black text-[#193A7B] mt-1">{stats.available.toLocaleString()}</h3>
             </div>
             <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl"><Package className="size-6" /></div>
           </CardContent>
@@ -712,11 +712,11 @@ export default function ConsumableDetailPage() {
       {/* Consumable and Location Labels */}
       <div className="flex flex-col sm:flex-row gap-4 sm:items-center px-4">
         <div className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1.5">
-          <Layers className="size-3.5 text-[#7a9800]" />
+          <Layers className="size-3.5 text-[#193A7B]" />
           Consumable: <span className="font-black text-slate-700 ml-0.5 bg-slate-100 rounded-md px-2 py-0.5">{consumable?.name || '—'}</span>
         </div>
         <div className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1.5">
-          <MapPin className="size-3.5 text-[#7a9800]" />
+          <MapPin className="size-3.5 text-[#193A7B]" />
           Location: <span className="font-black text-slate-700 ml-0.5 bg-slate-100 rounded-md px-2 py-0.5">{locationName}</span>
         </div>
       </div>
@@ -854,7 +854,7 @@ export default function ConsumableDetailPage() {
                         <TableCell className="font-bold text-slate-600">{r.packageType}</TableCell>
                         <TableCell className="text-right font-bold text-slate-600">{Number(r.netWeight || 0).toLocaleString()} KG</TableCell>
                         <TableCell className="text-right font-bold text-slate-600">{r.numberOfBoxes}</TableCell>
-                        <TableCell className="text-right font-black text-[#7a9800] pr-8">{r.quantity.toLocaleString()} <span className="text-[9px] text-slate-400">{r.quantityUnit}</span></TableCell>
+                        <TableCell className="text-right font-black text-[#193A7B] pr-8">{r.quantity.toLocaleString()} <span className="text-[9px] text-slate-400">{r.quantityUnit}</span></TableCell>
                       </TableRow>
                     ))
                   )}

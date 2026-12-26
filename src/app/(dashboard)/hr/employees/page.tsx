@@ -434,7 +434,7 @@ export default function EmployeesDashboardPage() {
                 <Filter size={14} className="mr-2" /> 
                 Advanced Filters
                 {(filterLocation || filterGender) && (
-                  <Badge className="ml-2 bg-[#7a9800] h-5 w-5 p-0 flex items-center justify-center rounded-full text-[10px]">!</Badge>
+                  <Badge className="ml-2 bg-[#193A7B] h-5 w-5 p-0 flex items-center justify-center rounded-full text-[10px]">!</Badge>
                 )}
               </Button>
             </div>
@@ -446,7 +446,7 @@ export default function EmployeesDashboardPage() {
               <div className="space-y-1.5">
                 <label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Location (Processing Line)</label>
                 <select 
-                  className="w-full h-9 rounded-lg border-slate-200 text-sm focus:ring-[#7a9800] focus:border-[#7a9800]"
+                  className="w-full h-9 rounded-lg border-slate-200 text-sm focus:ring-[#193A7B] focus:border-[#193A7B]"
                   value={filterLocation}
                   onChange={(e) => { setFilterLocation(e.target.value); setCurrentPage(1); }}
                 >
@@ -461,7 +461,7 @@ export default function EmployeesDashboardPage() {
               <div className="space-y-1.5">
                 <label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Gender</label>
                 <select 
-                  className="w-full h-9 rounded-lg border-slate-200 text-sm focus:ring-[#7a9800] focus:border-[#7a9800]"
+                  className="w-full h-9 rounded-lg border-slate-200 text-sm focus:ring-[#193A7B] focus:border-[#193A7B]"
                   value={filterGender}
                   onChange={(e) => { setFilterGender(e.target.value); setCurrentPage(1); }}
                 >
@@ -514,7 +514,7 @@ export default function EmployeesDashboardPage() {
                 <TableHead className="py-2 px-2 border-b border-slate-100"><Input placeholder="Filter..." className="h-7 text-xs bg-white" onChange={(e) => setColumnFilters({...columnFilters, fullName: e.target.value})} /></TableHead>
                 <TableHead className="py-2 px-2 border-b border-slate-100">
                   <select 
-                    className="h-7 text-xs bg-white border border-slate-200 rounded px-1.5 py-0 w-full focus:ring-[#7a9800] focus:border-[#7a9800] font-bold text-slate-700"
+                    className="h-7 text-xs bg-white border border-slate-200 rounded px-1.5 py-0 w-full focus:ring-[#193A7B] focus:border-[#193A7B] font-bold text-slate-700"
                     value={columnFilters.gender || ''}
                     onChange={(e) => setColumnFilters({...columnFilters, gender: e.target.value})}
                   >
@@ -550,7 +550,7 @@ export default function EmployeesDashboardPage() {
                 <TableRow>
                   <TableCell colSpan={22} className="h-48 text-center">
                     <div className="flex flex-col items-center justify-center gap-3">
-                      <div className="w-8 h-8 rounded-full border-2 border-[#7a9800] border-t-transparent animate-spin mx-auto" />
+                      <div className="w-8 h-8 rounded-full border-2 border-[#193A7B] border-t-transparent animate-spin mx-auto" />
                       <p className="font-bold text-slate-400 uppercase tracking-widest text-[10px]">Loading Employees...</p>
                     </div>
                   </TableCell>
@@ -605,7 +605,7 @@ export default function EmployeesDashboardPage() {
                     <TableCell className="py-3">
                       <div className="flex items-center gap-2">
                         <img src={emp.photoUrl} alt={emp.firstName} className="h-6 w-6 rounded-full object-cover border border-slate-200" />
-                        <Link href={`/hr/employees/${emp.id}`} className="font-bold text-slate-800 hover:text-[#7a9800] transition-colors">
+                        <Link href={`/hr/employees/${emp.id}`} className="font-bold text-slate-800 hover:text-[#193A7B] transition-colors">
                           {emp.firstName} {emp.lastName}
                         </Link>
                       </div>

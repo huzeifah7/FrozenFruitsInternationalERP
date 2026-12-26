@@ -497,7 +497,7 @@ export default function CustomersListingPage() {
           <Button 
             onClick={handleExportExcel} 
             title="Export Excel"
-            className="bg-[#709506] hover:bg-[#5c7a05] text-white h-10 w-10 p-0 rounded-lg shadow-sm transition-all flex items-center justify-center"
+            className="bg-[#101b38] hover:bg-[#182346] text-white h-10 w-10 p-0 rounded-lg shadow-sm transition-all flex items-center justify-center cursor-pointer"
           >
             <Download size={18} />
           </Button>
@@ -506,7 +506,7 @@ export default function CustomersListingPage() {
             <Button 
               asChild
               title="Add Customer"
-              className="bg-[#709506] hover:bg-[#5c7a05] text-white h-10 w-10 p-0 rounded-lg shadow-sm transition-all flex items-center justify-center"
+              className="bg-[#101b38] hover:bg-[#182346] text-white h-10 w-10 p-0 rounded-lg shadow-sm transition-all flex items-center justify-center cursor-pointer"
             >
               <Link href="/sales/customers/add">
                 <Plus size={20} />
@@ -527,7 +527,7 @@ export default function CustomersListingPage() {
                 placeholder="Customer Name"
                 value={filterName}
                 onChange={e => setFilterName(e.target.value)}
-                className="h-10 rounded-lg border-gray-200 bg-white text-sm font-normal focus-visible:ring-1 focus-visible:ring-[#709506]"
+                className="h-10 rounded-lg border-gray-200 bg-white text-sm font-normal focus-visible:ring-1 focus-visible:ring-[#101b38]"
               />
             </div>
             <div className="space-y-1.5">
@@ -536,7 +536,7 @@ export default function CustomersListingPage() {
                 placeholder="Email Address"
                 value={filterEmail}
                 onChange={e => setFilterEmail(e.target.value)}
-                className="h-10 rounded-lg border-gray-200 bg-white text-sm font-normal focus-visible:ring-1 focus-visible:ring-[#709506]"
+                className="h-10 rounded-lg border-gray-200 bg-white text-sm font-normal focus-visible:ring-1 focus-visible:ring-[#101b38]"
               />
             </div>
             <div className="space-y-1.5">
@@ -545,7 +545,7 @@ export default function CustomersListingPage() {
                 placeholder="Phone Number"
                 value={filterPhone}
                 onChange={e => setFilterPhone(e.target.value)}
-                className="h-10 rounded-lg border-gray-200 bg-white text-sm font-normal focus-visible:ring-1 focus-visible:ring-[#709506]"
+                className="h-10 rounded-lg border-gray-200 bg-white text-sm font-normal focus-visible:ring-1 focus-visible:ring-[#101b38]"
               />
             </div>
           </div>
@@ -555,7 +555,7 @@ export default function CustomersListingPage() {
             <div className="w-full sm:w-1/3 space-y-1.5">
               <label className="text-xs font-medium text-gray-400 block">Select Incoterms:</label>
               <Select value={filterIncoterm} onValueChange={setFilterIncoterm}>
-                <SelectTrigger className="h-10 rounded-lg border-gray-200 bg-white text-sm font-normal focus:ring-1 focus:ring-[#709506]">
+                <SelectTrigger className="h-10 rounded-lg border-gray-200 bg-white text-sm font-normal focus:ring-1 focus:ring-[#101b38]">
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
@@ -570,13 +570,13 @@ export default function CustomersListingPage() {
             <div className="flex items-center gap-2 pb-0.5">
               <Button 
                 onClick={() => {}} 
-                className="bg-[#709506] hover:bg-[#5c7a05] text-white font-bold text-xs h-10 px-6 rounded-lg shadow-sm transition-all"
+                className="bg-[#101b38] hover:bg-[#182346] text-white font-bold text-xs h-10 px-6 rounded-lg shadow-sm transition-all cursor-pointer"
               >
                 Filter
               </Button>
               <Button 
                 onClick={resetFilters} 
-                className="bg-[#709506] hover:bg-[#5c7a05] text-white font-bold h-10 w-10 p-0 rounded-lg shadow-sm transition-all flex items-center justify-center"
+                className="bg-[#101b38] hover:bg-[#182346] text-white font-bold h-10 w-10 p-0 rounded-lg shadow-sm transition-all flex items-center justify-center cursor-pointer"
                 title="Clear Filters"
               >
                 <X size={18} />
@@ -599,7 +599,7 @@ export default function CustomersListingPage() {
           <button 
             title="Toggle Inline Column Filters" 
             onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
-            className={`hover:text-gray-700 transition-colors p-1 ${showAdvancedFilters ? 'text-[#709506] font-bold' : ''}`}
+            className={`hover:text-gray-700 transition-colors p-1 ${showAdvancedFilters ? 'text-[#101b38] font-bold' : ''}`}
           >
             <Filter size={18} />
           </button>
@@ -643,14 +643,14 @@ export default function CustomersListingPage() {
 
               {/* Advanced Field Filters Row (Toggled via Filter icon) */}
               {showAdvancedFilters && (
-                <TableRow className="bg-emerald-50/40 border-b border-primary/10 transition-all">
+                <TableRow className="bg-slate-50/70 border-b border-primary/10 transition-all">
                   <TableCell className="pl-6 py-2">
                     <Button 
                       variant="ghost" 
                       size="icon" 
                       onClick={resetFilters} 
                       title="Reset All Filters"
-                      className="h-8 w-8 text-rose-500 hover:bg-rose-100/60 rounded-lg"
+                      className="h-8 w-8 text-rose-500 hover:bg-rose-100/60 rounded-lg cursor-pointer"
                     >
                       <X size={14} />
                     </Button>
@@ -660,7 +660,7 @@ export default function CustomersListingPage() {
                       placeholder="Filter name..."
                       value={filterName}
                       onChange={e => setFilterName(e.target.value)}
-                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#709506] font-medium"
+                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#101b38] font-medium"
                     />
                   </TableCell>
                   <TableCell className="py-2">
@@ -668,7 +668,7 @@ export default function CustomersListingPage() {
                       placeholder="Filter email..."
                       value={filterEmail}
                       onChange={e => setFilterEmail(e.target.value)}
-                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#709506] font-medium"
+                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#101b38] font-medium"
                     />
                   </TableCell>
                   <TableCell className="py-2">
@@ -676,7 +676,7 @@ export default function CustomersListingPage() {
                       placeholder="Filter phone..."
                       value={filterPhone}
                       onChange={e => setFilterPhone(e.target.value)}
-                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#709506] font-medium"
+                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#101b38] font-medium"
                     />
                   </TableCell>
                   <TableCell className="py-2">
@@ -684,12 +684,12 @@ export default function CustomersListingPage() {
                       placeholder="Filter website..."
                       value={filterWebsite}
                       onChange={e => setFilterWebsite(e.target.value)}
-                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#709506] font-medium"
+                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#101b38] font-medium"
                     />
                   </TableCell>
                   <TableCell className="py-2 min-w-[100px]">
                     <Select value={filterIncoterm} onValueChange={setFilterIncoterm}>
-                      <SelectTrigger className="h-8 text-xs bg-white rounded-lg border-muted/60 focus:ring-1 focus:ring-[#709506] font-medium">
+                      <SelectTrigger className="h-8 text-xs bg-white rounded-lg border-muted/60 focus:ring-1 focus:ring-[#101b38] font-medium">
                         <SelectValue placeholder="All" />
                       </SelectTrigger>
                       <SelectContent>
@@ -702,7 +702,7 @@ export default function CustomersListingPage() {
                   </TableCell>
                   <TableCell className="py-2 min-w-[90px]">
                     <Select value={filterCurrency} onValueChange={setFilterCurrency}>
-                      <SelectTrigger className="h-8 text-xs bg-white rounded-lg border-muted/60 focus:ring-1 focus:ring-[#709506] font-medium">
+                      <SelectTrigger className="h-8 text-xs bg-white rounded-lg border-muted/60 focus:ring-1 focus:ring-[#101b38] font-medium">
                         <SelectValue placeholder="All" />
                       </SelectTrigger>
                       <SelectContent>
@@ -718,7 +718,7 @@ export default function CustomersListingPage() {
                       placeholder="Filter VAT..."
                       value={filterVat}
                       onChange={e => setFilterVat(e.target.value)}
-                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#709506] font-medium"
+                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#101b38] font-medium"
                     />
                   </TableCell>
                   <TableCell className="py-2">
@@ -726,7 +726,7 @@ export default function CustomersListingPage() {
                       placeholder="Filter terms..."
                       value={filterPaymentTerms}
                       onChange={e => setFilterPaymentTerms(e.target.value)}
-                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#709506] font-medium"
+                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#101b38] font-medium"
                     />
                   </TableCell>
                   <TableCell className="py-2">
@@ -734,7 +734,7 @@ export default function CustomersListingPage() {
                       placeholder="Filter creator..."
                       value={filterCreatedBy}
                       onChange={e => setFilterCreatedBy(e.target.value)}
-                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#709506] font-medium"
+                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#101b38] font-medium"
                     />
                   </TableCell>
                   <TableCell className="py-2 pr-6">
@@ -742,7 +742,7 @@ export default function CustomersListingPage() {
                       placeholder="Filter editor..."
                       value={filterUpdatedBy}
                       onChange={e => setFilterUpdatedBy(e.target.value)}
-                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#709506] font-medium"
+                      className="h-8 text-xs bg-white rounded-lg border-muted/60 focus-visible:ring-1 focus-visible:ring-[#101b38] font-medium"
                     />
                   </TableCell>
                 </TableRow>
@@ -862,7 +862,7 @@ export default function CustomersListingPage() {
             <span>Showing {filteredCustomers.length} Partner(s)</span>
             <div className="flex items-center gap-4">
               <Button variant="ghost" size="sm" disabled className="h-8 px-4 rounded-lg opacity-50">Previous</Button>
-              <div className="h-8 w-8 bg-[#709506] text-white rounded-lg flex items-center justify-center">1</div>
+              <div className="h-8 w-8 bg-[#101b38] text-white rounded-lg flex items-center justify-center font-bold text-xs shadow-xs">1</div>
               <Button variant="ghost" size="sm" disabled className="h-8 px-4 rounded-lg opacity-50">Next</Button>
             </div>
           </div>

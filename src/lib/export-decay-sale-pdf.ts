@@ -25,7 +25,7 @@ export async function generateDecaySalePDF(
   const pageW = 210;
   let currentY = 15;
 
-  const headerFill: [number, number, number] = [122, 152, 0]; // #7a9800
+  const headerFill: [number, number, number] = [122, 152, 0]; // #193A7B
 
   // --- 1. HEADER (Logo & Company Info) ---
   const logoDataUrl = await loadImageAsDataUrl('/FFI_main.png');

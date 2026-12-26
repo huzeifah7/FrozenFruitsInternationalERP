@@ -105,7 +105,7 @@ function SuffixInput({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 pr-14 focus-visible:ring-[#7a9800] focus-visible:border-[#7a9800] transition-colors"
+        className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 pr-14 focus-visible:ring-[#193A7B] focus-visible:border-[#193A7B] transition-colors"
       />
       <span className="absolute right-0 top-0 h-11 px-3.5 flex items-center justify-center text-[10px] font-black text-slate-400 bg-slate-100 rounded-r-xl border border-l-0 border-slate-200 select-none">
         {suffix}
@@ -372,7 +372,7 @@ export default function EditRawMaterialPricingPage() {
     return (
       <div className="flex items-center justify-center min-h-screen bg-[#F5F7FA]">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#7a9800]" />
+          <Loader2 className="h-10 w-10 animate-spin text-[#193A7B]" />
           <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">
             Loading pricing data...
           </p>
@@ -411,7 +411,7 @@ export default function EditRawMaterialPricingPage() {
                 Raw Material Pricing
               </span>
               <span className="opacity-40">/</span>
-              <span className="text-[#7a9800] font-black">Edit</span>
+              <span className="text-[#193A7B] font-black">Edit</span>
             </div>
 
             {/* Title + back */}
@@ -478,7 +478,7 @@ export default function EditRawMaterialPricingPage() {
                 <Select value={currency} onValueChange={setCurrency}>
                   <SelectTrigger
                     id="currency"
-                    className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus:ring-[#7a9800]"
+                    className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus:ring-[#193A7B]"
                   >
                     <SelectValue placeholder="Currency" />
                   </SelectTrigger>
@@ -515,7 +515,7 @@ export default function EditRawMaterialPricingPage() {
                 <Select value={paymentFrom} onValueChange={setPaymentFrom}>
                   <SelectTrigger
                     id="paymentFrom"
-                    className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus:ring-[#7a9800]"
+                    className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus:ring-[#193A7B]"
                   >
                     <SelectValue placeholder="Select Payment From..." />
                   </SelectTrigger>
@@ -567,7 +567,7 @@ export default function EditRawMaterialPricingPage() {
                 <Select value={cabraneId} onValueChange={setCabraneId}>
                   <SelectTrigger
                     id="cabrane"
-                    className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus:ring-[#7a9800]"
+                    className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus:ring-[#193A7B]"
                   >
                     <SelectValue placeholder="Select Cabrane..." />
                   </SelectTrigger>
@@ -604,7 +604,7 @@ export default function EditRawMaterialPricingPage() {
                 <Select value={transportId} onValueChange={setTransportId}>
                   <SelectTrigger
                     id="transport"
-                    className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus:ring-[#7a9800]"
+                    className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus:ring-[#193A7B]"
                   >
                     <SelectValue placeholder="Select Transport..." />
                   </SelectTrigger>
@@ -617,7 +617,7 @@ export default function EditRawMaterialPricingPage() {
                       transports.map((t) => (
                         <SelectItem key={t.id} value={t.id} className="font-bold">
                           <span className="flex items-center gap-2">
-                            <span className="font-black text-[#7a9800]">{t.plateNumber}</span>
+                            <span className="font-black text-[#193A7B]">{t.plateNumber}</span>
                             <span className="text-slate-500">— {t.driverName}</span>
                           </span>
                         </SelectItem>
@@ -646,7 +646,7 @@ export default function EditRawMaterialPricingPage() {
                   placeholder="e.g. Agadir, Marrakech..."
                   value={origin}
                   onChange={(e) => setOrigin(e.target.value)}
-                  className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus-visible:ring-[#7a9800] focus-visible:border-[#7a9800] transition-colors"
+                  className="h-11 rounded-xl bg-[#F5F7FA] border border-slate-200 font-bold text-slate-800 focus-visible:ring-[#193A7B] focus-visible:border-[#193A7B] transition-colors"
                 />
               </div>
 
@@ -663,7 +663,7 @@ export default function EditRawMaterialPricingPage() {
               disabled={saving}
               className={cn(
                 'h-12 px-8 rounded-xl font-black uppercase tracking-widest text-xs gap-2 min-w-[260px] shadow-lg transition-all',
-                'bg-[#7a9800] hover:bg-[#6c8500] text-white shadow-[#7a9800]/20',
+                'bg-[#193A7B] hover:bg-[#0F2552] text-white shadow-[#193A7B]/20',
                 saving && 'opacity-80 cursor-not-allowed'
               )}
             >

@@ -178,13 +178,13 @@ export default function StockInventoriesGroupDetailsPage() {
       <TableHead 
         className={cn(
           "py-5 text-[10px] font-black uppercase tracking-[0.2em] text-primary/40 whitespace-nowrap cursor-pointer select-none transition-colors hover:text-primary",
-          isActive && "text-[#7a9800] font-black"
+          isActive && "text-[#193A7B] font-black"
         )}
         onClick={() => handleSort(field)}
       >
         <div className="flex items-center gap-1.5 justify-start">
           {label}
-          <ArrowUpDown className={cn("h-3 w-3 transition-opacity", isActive ? "opacity-100 text-[#7a9800]" : "opacity-35")} />
+          <ArrowUpDown className={cn("h-3 w-3 transition-opacity", isActive ? "opacity-100 text-[#193A7B]" : "opacity-35")} />
         </div>
       </TableHead>
     );
@@ -218,15 +218,15 @@ export default function StockInventoriesGroupDetailsPage() {
             <span className="opacity-40">/</span>
             <span className="cursor-pointer hover:text-slate-600" onClick={() => router.push('/supply-chain/stock-inventories')}>Stock Inventories</span>
             <span className="opacity-40">/</span>
-            <span className="text-[#7a9800] font-black uppercase">Stock Inventories Group By Date Location</span>
+            <span className="text-[#193A7B] font-black uppercase">Stock Inventories Group By Date Location</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-black text-[#2e1d52] tracking-tight uppercase leading-none">
             Stock Inventories Group By Date Location
           </h1>
           {(filterLocation || filterDate) && (
             <div className="mt-4 flex gap-3">
-              {filterLocation && <span className="bg-[#7a9800]/10 text-[#7a9800] px-3 py-1.5 rounded-lg text-xs font-bold border border-[#7a9800]/20">Location: {filterLocation}</span>}
-              {filterDate && <span className="bg-[#7a9800]/10 text-[#7a9800] px-3 py-1.5 rounded-lg text-xs font-bold border border-[#7a9800]/20">Date: {filterDate}</span>}
+              {filterLocation && <span className="bg-[#193A7B]/10 text-[#193A7B] px-3 py-1.5 rounded-lg text-xs font-bold border border-[#193A7B]/20">Location: {filterLocation}</span>}
+              {filterDate && <span className="bg-[#193A7B]/10 text-[#193A7B] px-3 py-1.5 rounded-lg text-xs font-bold border border-[#193A7B]/20">Date: {filterDate}</span>}
             </div>
           )}
         </div>
@@ -243,7 +243,7 @@ export default function StockInventoriesGroupDetailsPage() {
               <Input
                 type="text"
                 placeholder="Search..."
-                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#7a9800] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
+                className="h-10 pl-10 pr-4 rounded-xl border-slate-200 bg-white focus-visible:ring-[#193A7B] font-medium placeholder-slate-400 text-slate-700 text-xs w-full shadow-sm"
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
               />
@@ -258,7 +258,7 @@ export default function StockInventoriesGroupDetailsPage() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" className="h-10 rounded-xl border-slate-200 bg-white gap-2 font-bold text-slate-600 shadow-sm text-xs">
-                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#7a9800]">{density}</span>
+                    <SlidersHorizontal size={14} /> Density: <span className="capitalize text-[#193A7B]">{density}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="rounded-xl border-slate-100 shadow-xl p-1 bg-white">
@@ -296,7 +296,7 @@ export default function StockInventoriesGroupDetailsPage() {
                   <TableRow>
                     <TableCell colSpan={8} className="h-64 text-center">
                       <div className="flex flex-col items-center justify-center gap-3">
-                        <Loader2 className="h-8 w-8 animate-spin text-[#7a9800]" />
+                        <Loader2 className="h-8 w-8 animate-spin text-[#193A7B]" />
                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Loading Inventories...</p>
                       </div>
                     </TableCell>
@@ -348,7 +348,7 @@ export default function StockInventoriesGroupDetailsPage() {
                       <TableCell className={cn("font-bold text-slate-600 whitespace-nowrap", densityPaddingClass)}>
                         {record.date || '—'}
                       </TableCell>
-                      <TableCell className={cn("font-black text-[#7a9800] whitespace-nowrap", densityPaddingClass)}>
+                      <TableCell className={cn("font-black text-[#193A7B] whitespace-nowrap", densityPaddingClass)}>
                         {record.consumableName || '—'}
                       </TableCell>
                       <TableCell className={cn("font-black text-slate-700 whitespace-nowrap", densityPaddingClass)}>
@@ -405,7 +405,7 @@ export default function StockInventoriesGroupDetailsPage() {
                     className={cn(
                       "h-8 w-8 rounded-lg font-black text-[10px] p-0 flex items-center justify-center transition-all duration-200",
                       isActive 
-                        ? "bg-[#7a9800] text-white hover:bg-[#6c8500] shadow-md shadow-[#7a9800]/20 scale-105" 
+                        ? "bg-[#193A7B] text-white hover:bg-[#0F2552] shadow-md shadow-[#193A7B]/20 scale-105" 
                         : "bg-transparent text-slate-600 hover:bg-slate-100"
                     )}
                   >

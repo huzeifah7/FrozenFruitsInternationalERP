@@ -418,7 +418,7 @@ export default function StockSituationListingPage() {
           <div className="flex items-center gap-3">
             <Button
               onClick={() => router.push('/supply-chain/stock-situation/add')}
-              className="bg-[#7a9800] hover:bg-[#637c00] text-white font-black uppercase tracking-widest text-[10px] h-12 px-6 rounded-xl shadow-lg shadow-[#7a9800]/10 transition-transform active:scale-95 flex items-center gap-2"
+              className="bg-[#193A7B] hover:bg-[#637c00] text-white font-black uppercase tracking-widest text-[10px] h-12 px-6 rounded-xl shadow-lg shadow-[#193A7B]/10 transition-transform active:scale-95 flex items-center gap-2"
             >
               <Plus size={14} className="stroke-[3]" /> Add Stock
             </Button>
@@ -442,19 +442,19 @@ export default function StockSituationListingPage() {
             <TabsList className="bg-transparent h-12 p-0 flex justify-start gap-8">
               <TabsTrigger 
                 value="consumable" 
-                className="rounded-none border-b-2 border-transparent data-[state=active]:border-[#7a9800] data-[state=active]:text-[#7a9800] data-[state=active]:shadow-none bg-transparent px-1 py-3 text-xs font-bold text-slate-500 transition-none"
+                className="rounded-none border-b-2 border-transparent data-[state=active]:border-[#193A7B] data-[state=active]:text-[#193A7B] data-[state=active]:shadow-none bg-transparent px-1 py-3 text-xs font-bold text-slate-500 transition-none"
               >
                 Stock Situation Group By Consumable and Location
               </TabsTrigger>
               <TabsTrigger 
                 value="supplier" 
-                className="rounded-none border-b-2 border-transparent data-[state=active]:border-[#7a9800] data-[state=active]:text-[#7a9800] data-[state=active]:shadow-none bg-transparent px-1 py-3 text-xs font-bold text-slate-500 transition-none"
+                className="rounded-none border-b-2 border-transparent data-[state=active]:border-[#193A7B] data-[state=active]:text-[#193A7B] data-[state=active]:shadow-none bg-transparent px-1 py-3 text-xs font-bold text-slate-500 transition-none"
               >
                 Stock Situation Group By Supplier and Location
               </TabsTrigger>
               <TabsTrigger 
                 value="listing" 
-                className="rounded-none border-b-2 border-transparent data-[state=active]:border-[#7a9800] data-[state=active]:text-[#7a9800] data-[state=active]:shadow-none bg-transparent px-1 py-3 text-xs font-bold text-slate-500 transition-none"
+                className="rounded-none border-b-2 border-transparent data-[state=active]:border-[#193A7B] data-[state=active]:text-[#193A7B] data-[state=active]:shadow-none bg-transparent px-1 py-3 text-xs font-bold text-slate-500 transition-none"
               >
                 Stock Situation Listing
               </TabsTrigger>
@@ -463,7 +463,7 @@ export default function StockSituationListingPage() {
           
           <div className="p-4 flex justify-end bg-white">
             <div className="relative w-64 group">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400 group-focus-within:text-[#7a9800]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400 group-focus-within:text-[#193A7B]" />
               <Input 
                 placeholder="Search..." 
                 value={searchTerm}
@@ -473,7 +473,7 @@ export default function StockSituationListingPage() {
                   setPage2(1);
                   setPage3(1);
                 }}
-                className="pl-9 h-9 rounded-md border-slate-200 text-sm focus-visible:ring-1 focus-visible:ring-[#7a9800] transition-all"
+                className="pl-9 h-9 rounded-md border-slate-200 text-sm focus-visible:ring-1 focus-visible:ring-[#193A7B] transition-all"
               />
             </div>
           </div>
@@ -535,10 +535,10 @@ export default function StockSituationListingPage() {
                           title="Click to view details page"
                         >
                           <TableCell className="pl-6 py-4 text-sm text-slate-700">
-                            <span className="text-sm font-medium text-[#7a9800]">{row.consumableName}</span>
+                            <span className="text-sm font-medium text-[#193A7B]">{row.consumableName}</span>
                           </TableCell>
                           <TableCell>
-                            <div className="flex items-center gap-1.5 text-sm text-[#7a9800] font-medium">
+                            <div className="flex items-center gap-1.5 text-sm text-[#193A7B] font-medium">
                               <MapPin size={12} className="opacity-40" />
                               {row.locationName}
                             </div>
@@ -602,10 +602,10 @@ export default function StockSituationListingPage() {
                         title="Click to view details page"
                       >
                         <TableCell className="pl-6 py-4 text-sm text-slate-700">
-                          <span className="text-sm font-medium text-[#7a9800]">{row.resolvedSupplierName || row.supplierName}</span>
+                          <span className="text-sm font-medium text-[#193A7B]">{row.resolvedSupplierName || row.supplierName}</span>
                         </TableCell>
                         <TableCell>
-                          <div className="flex items-center gap-1.5 text-sm text-[#7a9800] font-medium">
+                          <div className="flex items-center gap-1.5 text-sm text-[#193A7B] font-medium">
                             <MapPin size={12} className="opacity-40" />
                             {row.locationName}
                           </div>
@@ -709,11 +709,11 @@ export default function StockSituationListingPage() {
 
                           {/* Location */}
                           <TableCell 
-                            className="font-black text-slate-700 hover:text-[#7a9800] hover:underline cursor-pointer transition-all"
+                            className="font-black text-slate-700 hover:text-[#193A7B] hover:underline cursor-pointer transition-all"
                             onClick={() => router.push(`/supply-chain/stock-situation/view/${entry.id}`)}
                           >
                             <div className="flex items-center gap-1.5">
-                              <MapPin size={12} className="text-slate-400 group-hover:text-[#7a9800] transition-colors" />
+                              <MapPin size={12} className="text-slate-400 group-hover:text-[#193A7B] transition-colors" />
                               {entry.locationName || 'Unknown'}
                             </div>
                           </TableCell>

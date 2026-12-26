@@ -59,7 +59,7 @@ export function ERPPackingListPreview({ data, className }: ERPPackingListPreview
         </div>
 
         <div className="text-left sm:text-right space-y-1">
-          <span className="bg-[#7a9800]/10 text-[#7a9800] px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest inline-block mb-1">
+          <span className="bg-[#193A7B]/10 text-[#193A7B] px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest inline-block mb-1">
             Packing List
           </span>
           <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Document Number</p>
@@ -122,10 +122,10 @@ export function ERPPackingListPreview({ data, className }: ERPPackingListPreview
             <span className="col-span-2">{data.etd || '—'}</span>
 
             <span className="font-bold text-slate-400 uppercase tracking-wider text-[9px]">Net Weight:</span>
-            <span className="col-span-2 font-black text-[#7a9800]">{data.totalNetWeight?.toLocaleString()} kg</span>
+            <span className="col-span-2 font-black text-[#193A7B]">{data.totalNetWeight?.toLocaleString()} kg</span>
 
             <span className="font-bold text-slate-400 uppercase tracking-wider text-[9px]">Gross Weight:</span>
-            <span className="col-span-2 font-black text-[#7a9800]">{data.totalGrossWeight?.toLocaleString()} kg</span>
+            <span className="col-span-2 font-black text-[#193A7B]">{data.totalGrossWeight?.toLocaleString()} kg</span>
           </div>
         </div>
       </div>
@@ -188,7 +188,7 @@ export function ERPPackingListPreview({ data, className }: ERPPackingListPreview
           </div>
           <div className="border-t border-slate-200/80 pt-3 flex justify-between items-center text-[#2e1d52]">
             <span className="font-black uppercase tracking-wider text-[10px]">Total Gross Weight:</span>
-            <span className="text-lg font-black text-[#7a9800]">{data.totalGrossWeight?.toLocaleString() || 0} kg</span>
+            <span className="text-lg font-black text-[#193A7B]">{data.totalGrossWeight?.toLocaleString() || 0} kg</span>
           </div>
         </div>
       </div>
